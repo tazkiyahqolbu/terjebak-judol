@@ -15,6 +15,7 @@
   --bayang: 4px 4px 0 var(--tinta);
   --judul: "Bowlby One", "Arial Black", sans-serif;
   --tangan: "Mali", "Comic Sans MS", cursive;
+  --chat: "Nunito", system-ui, sans-serif;
   --sistem: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -117,7 +118,7 @@ body:not(.demo) .demo-saja { display: none !important; }
 .judul-pilihan { font: 700 13px var(--tangan); text-align: center; color: var(--tinta); background: var(--kertas); border: 2px solid var(--tinta); border-radius: 8px; padding: 4px 10px; align-self: center; }
 
 /* ============ Chat (tampilan HP sungguhan, font sistem) ============ */
-#v-chat { background: #e8e1d3; display: flex; flex-direction: column; font-family: var(--sistem); }
+#v-chat { background: #e8e1d3; display: flex; flex-direction: column; font-family: var(--chat); }
 .chat-kepala { display: flex; align-items: center; gap: 10px; padding: 56px 12px 10px; background: #fdfbf6; border-bottom: 1px solid #d8cfbe; color: #1a1a1a; }
 .chat-kembali { font-size: 26px; color: var(--hijau); padding: 0 2px; line-height: 1; }
 .chat-nama { flex: 1; display: flex; flex-direction: column; }
@@ -149,7 +150,8 @@ body:not(.demo) .demo-saja { display: none !important; }
 .chat-bantuan button { width: 100%; padding: 9px; border-radius: 10px; background: #fff; border: 2px solid var(--hijau); color: var(--hijau); font: 700 13px var(--sistem); }
 .chat-pilihan { display: flex; flex-direction: column; gap: 8px; padding: 0 10px; max-height: 55%; overflow-y: auto; }
 .chat-pilihan:not(:empty) { padding: 10px 10px 12px; border-top: 2px solid var(--tinta); background: var(--kertas); }
-.chat-pilihan .opsi { font-size: 14.5px; }
+.chat-pilihan .opsi { font: 600 14.5px/1.4 var(--chat); }
+.chat-pilihan .judul-pilihan { font-family: var(--chat); }
 .chat-kaki { display: flex; gap: 8px; align-items: center; padding: 8px 10px 14px; background: #f5f1e8; }
 .chat-input { flex: 1; padding: 10px 14px; border-radius: 20px; background: #fff; color: #8a8a8a; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chat-input.mengisi { color: #151515; }
