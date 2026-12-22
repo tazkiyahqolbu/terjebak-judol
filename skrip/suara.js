@@ -24,12 +24,36 @@ window.TJ = window.TJ || {};
     if (ctx.state === "suspended") ctx.resume().catch(() => {});
     return ctx;
   }
-  // Bunyi klik untuk semua tombol. Pilihan cerita (.opsi) dan bintang rating punya bunyi sendiri.
-  document.addEventListener("click", (e) => {
+  // Bunyi klik tombol: lewat Web Audio yang sudah dimuat duluan (tanpa jeda), mulai tepat di titik
+  // bunyinya (hening di awal file dilewati), dan dipicu saat jari menyentuh layar, bukan saat diangkat.
+  let klikBuf = null, klikMulai = 0;
+  async function siapkanKlik() {
+    if (klikBuf) return;
+    const c = konteks();
+    klikBuf = await c.decodeAudioData(await (await fetch("aset/suara/efek_klik.mp3")).arrayBuffer());
+    const d = klikBuf.getChannelData(0);
+    let n = 0; while (n < d.length && Math.abs(d[n]) < 0.03) n++;
+    klikMulai = Math.max(0, n / klikBuf.sampleRate - 0.004);
+  }
+  function bunyiKlik() {
+    if (!TJ.keadaan.data.suara || !klikBuf) return;
+    const kini = performance.now();
+    if (kini - (terakhir.klik || -1e9) < 70) return;
+    terakhir.klik = kini;
+    const c = konteks();
+    const src = c.createBufferSource(); src.buffer = klikBuf;
+    const g = c.createGain(); g.gain.value = 0.4;
+    src.connect(g).connect(c.destination);
+    src.start(0, klikMulai, 0.35);
+  }
+  document.addEventListener("pointerdown", (e) => {
+    siapkanKlik().catch(() => {});
     const b = e.target.closest("button, .km-baris");
     if (!b || b.disabled || b.matches(".opsi, .rating-bintang button")) return;
-    TJ.suara.putar("klik");
+    bunyiKlik();
   }, true);
+  // Muat lebih awal supaya ketukan pertama pun langsung bunyi.
+  setTimeout(() => { try { siapkanKlik().catch(() => {}); } catch (e) {} }, 500);
 
   // iPhone: buka kunci audio di ketukan pertama, dan tetap bunyi walau tombol senyap aktif.
   try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
