@@ -13,6 +13,11 @@ TJ.konfigurasi = {
   // Isi dengan tautan Saweria asli sebelum rilis. Kosong = tombol menampilkan "segera hadir".
   tautanSaweria: "",
 
+  // Jeda dukungan (pengganti iklan): muncul sekali per permainan setelah bab ini selesai.
+  jedaDukungSetelah: ["bab2", "bab4"],
+  // Tautan formulir penilaian (misalnya Google Form). Kosong = rating hanya disimpan di HP pemain.
+  tautanRating: "",
+
   kunciSimpan: "terjebak_judol_simpanan_v1",
 
   // Kecepatan teks (milidetik per huruf) dan jeda mengetik di chat.
