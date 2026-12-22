@@ -1,0 +1,7 @@
+# File sementara
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# Gambar mentah dari Gemini (ukuran besar, versi olahan ada di aset/gambar)
+aset/mentah/
