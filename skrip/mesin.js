@@ -239,7 +239,7 @@ window.TJ = window.TJ || {};
     cekToken(t);
     ind.remove(); status.textContent = statusLama;
     catatBalon({ tipe: "masuk", s: langkah.s, t: langkah.t, foto: langkah.foto, jam: adeganAktif.jam });
-    TJ.suara.putar("notif");
+    TJ.suara.putar("masuk");
     await tunda(700);
   }
 
