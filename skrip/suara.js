@@ -3,13 +3,13 @@ window.TJ = window.TJ || {};
 
 (function () {
   const cache = {};
-  const volume = { naik: 0.32, turun: 0.3, kalimat: 0.16, masuk: 0.5, notif: 0.3, kirim: 0.25, lanjut: 0.18, ketik: 0.06, pilih: 0.28, transisi: 0.14, diamond: 0.35, salah: 0.25, iklan: 0.3, judul: 0.3 };
+  const volume = { klik: 0.35, naik: 0.32, turun: 0.3, kalimat: 0.16, masuk: 0.5, notif: 0.3, kirim: 0.25, lanjut: 0.18, ketik: 0.06, pilih: 0.28, transisi: 0.14, diamond: 0.35, salah: 0.25, iklan: 0.3, judul: 0.3 };
   // Jeda minimum (ms) sebelum suara yang sama boleh diputar lagi, supaya tidak terdengar berulang-ulang.
-  const jedaMin = { naik: 600, turun: 600, kalimat: 120, masuk: 250, notif: 1500, kirim: 500, transisi: 1200, pilih: 300, diamond: 600, ketik: 85, iklan: 1500 };
+  const jedaMin = { klik: 80, naik: 600, turun: 600, kalimat: 120, masuk: 250, notif: 1500, kirim: 500, transisi: 1200, pilih: 300, diamond: 600, ketik: 85, iklan: 1500 };
   const terakhir = {};
   // Beberapa efek memakai file yang sama dengan nada berbeda (semua tetap file asli Kenney).
   const berkas = { masuk: "kirim" };
-  const berkasLain = {};
+  const berkasLain = { klik: "aset/suara/efek_klik.mp3" };
   const nada = { masuk: 0.78 };
 
   // Suara suasana & musik latar. Sumber & lisensi: aset/suara/suasana/sumber.txt, aset/suara/musik/sumber.txt
@@ -24,6 +24,13 @@ window.TJ = window.TJ || {};
     if (ctx.state === "suspended") ctx.resume().catch(() => {});
     return ctx;
   }
+  // Bunyi klik untuk semua tombol. Pilihan cerita (.opsi) dan bintang rating punya bunyi sendiri.
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button, .km-baris");
+    if (!b || b.disabled || b.matches(".opsi, .rating-bintang button")) return;
+    TJ.suara.putar("klik");
+  }, true);
+
   // iPhone: buka kunci audio di ketukan pertama, dan tetap bunyi walau tombol senyap aktif.
   try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
   ["pointerdown", "touchend", "click"].forEach((ev) => document.addEventListener(ev, () => { if (ctx && ctx.state === "suspended") ctx.resume(); }, { passive: true }));
