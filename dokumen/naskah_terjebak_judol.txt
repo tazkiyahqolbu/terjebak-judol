@@ -1,0 +1,731 @@
+JUDUL: Terjebak Judol
+SUBJUDUL: Naskah cerita, pilihan, dan poin (Draf 1 untuk direview)
+TANGGAL: 22 Desember 2026
+KAKI: Terjebak Judol · Naskah Draf 1
+
+# Cara membaca naskah ini
+
+Naskah ini berisi seluruh alur cerita dari prolog sampai ending: percakapan chat, adegan ketemu langsung, semua pilihan, dan akibat tiap pilihan ke poin tersembunyi. Pemain tidak melihat angka poin. Poin hanya dipakai game untuk menentukan reaksi tokoh dan ending.
+
+* [CHAT] artinya adegan berlangsung di aplikasi chat dalam HP.
+* [KETEMU] artinya adegan tatap muka bergaya visual novel: ada gambar tempat, gambar tokoh, kotak dialog, dan pilihan.
+* [LAYAR KUNCI] artinya tampilan lock screen HP pemain (jam, tanggal, notifikasi). Dipakai sebagai pergantian waktu.
+* Teks miring adalah narasi atau keterangan suasana.
+* Kotak abu-abu adalah catatan desain untuk pembuat game, tidak muncul di layar.
+* [Nama] diganti nama yang diketik pemain di awal.
+
+! Bahasa sengaja dibuat santai ala anak kos (gw/lu di chat, gue/lu kalau ngobrol langsung). Kalau menurut reviewer terlalu "Jakarta", boleh diganti ke gaya bahasa lain asal konsisten.
+
+## Sistem poin
+
+| Poin | Singkatan | Awal | Arti |
+| Kepercayaan Raka | KP | 5 | Seberapa Raka percaya dan mau terbuka ke kamu. Skala 0 sampai 10. |
+| Dorongan Main | DM | 4 | Seberapa kuat Raka ingin main judol lagi. Skala 0 sampai 10. Makin kecil makin baik. |
+| Mental Raka | MR | 6 | Kondisi batin Raka. Skala 0 sampai 10. |
+| Keluarga | KL | 4 | Seberapa keluarga Raka tahu dan terlibat membantu. Skala 0 sampai 10. |
+| Utang Raka | UT | 0 | Dalam juta rupiah. Kebanyakan diatur oleh kejadian cerita. |
+| Uangmu | UANG | 900 ribu | Uang bulananmu. Kalau habis, beberapa pilihan menolong dengan uang tertutup. |
+
+Selain poin, ada penanda (flag): catatan kecil bahwa sesuatu sudah terjadi, misalnya "tahu_awal" atau "cari_bantuan". Penanda membuka atau menutup pilihan tertentu di bab berikutnya.
+
+## Aturan pilihan salah dan jalur balik
+
+Beberapa pilihan ditandai PILIHAN SALAH. Biasanya pilihan yang menyudutkan, menghina, atau terlalu cepat menghakimi Raka. Setelah pemain memilihnya:
+
+* Raka bereaksi buruk dan KP turun.
+* Layar berikutnya hanya menampilkan SATU pilihan, yaitu JALUR BALIK. Pemain wajib memilihnya.
+* Jalur balik mengembalikan sebagian poin dan cerita kembali ke alur utama.
+
+Jadi pilihan salah tetap meninggalkan bekas (poin tidak pulih penuh), tapi pemain tidak tersesat dan tidak perlu mengulang bab.
+
+## Pilihan premium dan diamond
+
+* Pilihan premium ditandai PREMIUM beserta harganya dalam diamond.
+* Diamond tidak bisa dibeli. Didapat dari klaim harian (+10), misi, dan mini game (maksimal 100 diamond per hari dari mini game).
+* Pemain baru mendapat 50 diamond.
+* Pilihan premium membuka informasi, adegan tambahan, atau jalan yang lebih mulus. Ending terbaik tetap bisa dicapai tanpa satu pun pilihan premium.
+* Ringkasan semua pilihan premium ada di bagian akhir naskah.
+
+## Tokoh
+
+* KAMU ([Nama]): sahabat Raka sejak SMA. Baru pindah ke kos yang sama. Wajah tidak pernah digambar.
+* RAKA: 20 tahun, mahasiswa semester 3, anak sulung. Lucu, suka bercanda, gengsinya tinggi. Bapaknya meninggal dua tahun lalu, dan dia diam-diam merasa harus jadi tulang punggung keluarga.
+* KAK DINDA: 27 tahun, kakak sepupu Raka, kerja di kota yang sama. Tegas, blak-blakan, tapi paling sayang sama Raka.
+* BANG OJAN: penghuni kos paling lama. Sok akrab, selalu punya "info cuan". Dialah yang pertama kali mengenalkan Raka ke situs judol.
+* IBU RAKA: hanya muncul lewat chat dan telepon. Jualan kue di kampung. Polos, selalu bertanya "sudah makan?".
+* BU TINI: ibu kos. Muncul sesekali di grup chat kos.
+
+! Semua nama situs, akun, dan aplikasi di naskah ini fiktif. Tidak boleh ada nama situs judi asli, tautan asli, atau cara bermain judi di dalam game.
+
+# Prolog: Notifikasi
+
+## Adegan P.1 [LAYAR KUNCI] Malam pertama di kos, pukul 21.47
+
+~ Kamar kos baru. Kardus belum dibuka semua, kasur masih bau plastik. HP di atas kasur menyala. Notifikasi masuk satu per satu, pelan, dengan bunyi getar.
+
+@ BERITA: Perputaran dana judi online di Indonesia tembus ratusan triliun rupiah.
+@ SMS (+62 812-xxxx): SELAMAT!! Anda dapat BONUS NEW MEMBER 100%. Daftar sekarang, klik link!!
+@ BERITA: Pelajar dan mahasiswa termasuk kelompok yang paling banyak terpapar judi online.
+@ DM (@rejeki.malam88): kak, lagi gacor nih malam ini. mampir yuk
+@ RAKA: WOI udah nyampe kos belum??
+
+! Judul berita harus diganti dengan judul dan angka asli dari sumber resmi (misalnya PPATK atau Komdigi), lengkap dengan tanggalnya. Jangan pakai angka karangan. Sumber dicantumkan di layar penutup.
+
+### Pilihan P.0 (boleh dilewati): SMS bonus
+
+- A. Hapus SMS-nya.
+  = Tidak ada efek. Misi "Saring Spam" terbuka.
+- B. Buka link-nya.
+  = Penanda klik_iklan +1.
+  > (Layar penuh warna neon, angka berkedip, tombol besar DAFTAR SEKARANG. Pemain hanya bisa menutupnya.)
+  > Catatan: HP kamu akan lebih sering kebanjiran iklan sepanjang game.
+
+! Pemain baru bisa lanjut setelah menyentuh notifikasi dari Raka. Ini sekaligus tutorial membuka chat.
+
+## Adegan P.2 [CHAT] Raka
+
+@ RAKA: WOI udah nyampe kos belum??
+@ RAKA: kamar lu yg deket tangga apa yg deket kamar mandi
+
+### Pilihan P.1 (tutorial, efek kecil)
+
+- A. "udah nih. baru beres beresin baju"
+  = Tidak ada efek.
+- B. "belum, nyasar di gang wkwk. semua gangnya mirip"
+  = Tidak ada efek.
+  > RAKA: wkwk gang kelinci itu. belok kiri pas ada warung mbak sri
+- C. "deket kamar mandi. pas buat lu numpang mandi"
+  = KP +1
+  > RAKA: anjir tau aja. air kamar gw kecil banget kayak gaji
+
+@ RAKA: turun lah. gw di teras. laper parah
+
+## Adegan P.3 [KETEMU] Teras kos, malam
+
+~ Raka bersandar di tiang teras. Kaus band pudar, sandal jepit beda warna kiri dan kanan. Senyumnya masih sama seperti waktu SMA.
+
+@ RAKA: Akhirnya! Satu kos lagi kita. Kayak jaman PKL dulu.
+@ RAKA: Gimana, nyokap lu nangis nggak pas lepas lu?
+
+### Pilihan P.2
+
+- A. "Nangis lah. Sampe dibekelin rendang satu kotak."
+  = KP +1. Penanda rendang (dipakai sebagai candaan di Bab 1).
+  > RAKA: Bagi lah. Gue udah tiga hari makan mi.
+- B. "Biasa aja. Ibu lu gimana, sehat?"
+  = KP +1, KL +1
+  > RAKA: (diam sebentar) Sehat. Ya... ibu mah ngakunya sehat terus.
+  > RAKA: Udah, udah. Jangan bikin mellow malam pertama.
+- C. "Udah ah, jangan bahas nyokap. Ntar gue mewek."
+  = Tidak ada efek.
+  > RAKA: Cengeng lu dari dulu.
+
+~ Pintu kamar sebelah terbuka. Seorang pria berumur tiga puluhan keluar sambil menggaruk perut, HP di tangan.
+
+@ BANG OJAN: Wih, anak baru! Raka, ini temen lu yang dari kampung itu?
+@ RAKA: Iya, Bang. Ini [Nama].
+@ BANG OJAN: Sip. Eh Ka, ntar malem jam sebelas ya. Jam gacor.
+@ RAKA: (cepat) Iya, Bang, iya.
+
+~ Raka melirikmu sebentar, lalu buru-buru mengalihkan pandangan.
+
+### Pilihan P.3
+
+- A. "Jam gacor apaan, Bang?"
+  = Penanda curiga +1
+  > BANG OJAN: Wah, rahasia dapur. Nanti Raka yang ngajarin.
+  > RAKA: Game, game. Biasa lah Bang Ojan.
+- B. Diam saja.
+  = Tidak ada efek.
+- C. PREMIUM 20 diamond. Perhatikan layar HP Bang Ojan.
+  = Penanda tahu_awal. Membuka pilihan khusus di Bab 1.
+  > (Kamu sempat melihat layar penuh gambar buah, angka berputar, dan tulisan besar MAXWIN. Bang Ojan langsung mengunci HP-nya.)
+
+## Adegan P.4 [CHAT] Tengah malam
+
+@ RAKA: btw makasih ya udah mau satu kos
+@ RAKA: seneng aja ada temen dari rumah. kadang di sini sepi banget
+
+### Pilihan P.4
+
+- A. "sama sama. kalau ada apa apa bilang ya"
+  = KP +1
+- B. "iya lah. siapa lagi yg mau nampung lu"
+  = KP +1
+  > RAKA: wkwk sialan
+- C. "tidur ka. udah jam 12"
+  = Tidak ada efek.
+
+## Adegan P.5 [LAYAR KUNCI] Pukul 02.13
+
+~ Kamu terbangun karena haus. Di layar HP: status Raka "sedang online". Di bawahnya, satu iklan masuk lagi: "Deposit 10rb, bonus 50rb. Khusus malam ini!"
+
+! Akhir prolog. Klaim harian pertama dan mini game "Saring Spam" terbuka.
+
+# Bab 1: Cuma Iseng
+
+## Adegan 1.1 [CHAT] Pagi, hari pertama kuliah
+
+@ RAKA: BANGUN
+@ RAKA: gw traktir nasi padang. rezeki lagi bagus nih
+
+### Pilihan 1.1
+
+- A. "tumben. dapet duit dari mana?"
+  = Penanda tanya_duit
+  > RAKA: ada deh. nanti gw cerita
+- B. "gas. lauknya rendang ya"
+  = KP +1
+  > RAKA: rendang mulu. kemarin kan udah dibekelin nyokap lu (muncul kalau penanda rendang)
+- C. "lu belum bayar utang seblak minggu lalu loh"
+  = KP +1
+  > RAKA: makanya ini gw bayar pake nasi padang. lunas ya
+
+## Adegan 1.2 [KETEMU] Warung nasi padang depan kampus
+
+~ Meja kayu, kipas angin berputar pelan. Raka memesan dua lauk sekaligus, hal yang tidak pernah dia lakukan.
+
+@ RAKA: Semalem gue menang lima ratus rebu.
+@ RAKA: Iseng doang, sumpah. Depositnya cuma dua puluh rebu.
+
+### Pilihan 1.2 (penting)
+
+- A. "Serius? Mantap lah!"
+  = KP +1, DM +1
+  > RAKA: Kan! Lu emang ngerti gue.
+- B. "Menang dari apa? Judi online?"
+  = Tidak ada efek.
+  > RAKA: Ya... namanya hiburan. Bukan judi-judi amat lah. Cuma slot.
+- C. "Ka, itu judol. Berhenti sekarang sebelum kebablasan."
+  = PILIHAN SALAH. KP -2, DM +1
+  > RAKA: (meletakkan sendok) Ya ampun. Baru juga ketemu, udah ceramah. Lu kayak ibu-ibu komplek.
+  >> JALUR BALIK: "Sori, sori. Gue kaget aja. Makan dulu deh."
+  >> = KP +1
+  >> RAKA: ...Iya, iya. Abisin tuh perkedel.
+- D. PREMIUM 20 diamond. "Wih. Terus menangnya udah lu pake buat apa aja?"
+  = KP +1. Penanda motif_ibu.
+  > RAKA: Sebagian gue kirim ke ibu. Biar ibu nggak usah ngutang ke warung lagi.
+  > RAKA: (tersenyum kecil) Pertama kali gue bisa kirim duit ke rumah, tau.
+- E. (Hanya muncul kalau punya penanda tahu_awal) "Itu yang Bang Ojan bilang jam gacor, ya?"
+  = DM -1. Penanda sumber_ojan.
+  > RAKA: Lu liat? ...Iya. Bang Ojan yang ngajarin. Katanya ada pola jamnya. Jam sebelas sama jam tiga pagi.
+
+@ RAKA: Tenang. Gue tau batas. Kalau udah dapet sejuta, gue berhenti.
+
+### Pilihan 1.3
+
+- A. "Janji, ya?"
+  = KP +1. Penanda janji_sejuta (diungkit lagi di Bab 2).
+  > RAKA: Janji. Sumpah pramuka.
+- B. "Semua orang juga ngomongnya gitu, Ka."
+  = KP -1, DM -1
+  > RAKA: Gue bukan semua orang.
+- C. Ganti topik: "Eh, dosen statistik lu siapa?"
+  = Tidak ada efek.
+
+## Adegan 1.3 [CHAT] Grup "Kos Bu Tini Lt. 1", malam
+
+@ BANG OJAN: (kirim gambar: tangkapan layar saldo "WD 1.200.000")
+@ BANG OJAN: malem ini rezeki anak soleh. siapa mau diajarin, japri
+@ PENGHUNI KAMAR 4: wih bang
+@ RAKA: mantap bang
+
+### Pilihan 1.4
+
+- A. Tidak membalas.
+  = Tidak ada efek.
+- B. "bang jangan ngajak ngajak lah. ini grup kos"
+  = KP -1, DM -1
+  > BANG OJAN: yaelah anak baru udah sok suci
+  > RAKA: (japri ke kamu) santai aja napa
+- C. PREMIUM 20 diamond. Japri Bang Ojan: "bang, emang beneran untung terus?"
+  = Penanda rahasia_ojan
+  > BANG OJAN: untung mah kadang. tapi yg pasti tiap ada yg daftar lewat link gw, gw dapet komisi
+  > BANG OJAN: utang gw aja 8 juta, makanya nyari temen. jangan bilang raka ya
+
+## Adegan 1.4 [LAYAR KUNCI] Pukul 03.12
+
+~ Story Raka: foto layar laptop gelap, caption "dikit lagi". Di HP kamu, iklan baru: "Akun kamu dapat FREEBET 25rb. Klaim sekarang!"
+
+### Pilihan 1.5
+
+- A. Abaikan.
+  = Tidak ada efek.
+- B. Klaim freebet.
+  = Penanda klik_iklan +1. Uangmu tidak berkurang, tapi iklan makin sering muncul.
+- C. Balas story Raka: "dikit lagi apaan? tidur woi"
+  = KP +1
+  > RAKA: wkwk iya iya. 5 menit lagi
+
+! Akhir Bab 1. Mini game "Shift Warkop" terbuka.
+
+# Bab 2: Balik Modal
+
+## Adegan 2.1 [CHAT] Siang
+
+~ Pagi tadi Raka tidak membalas chat. Siangnya pesan masuk.
+
+@ RAKA: bro
+@ RAKA: ada duit nggak. pinjem 300 dulu. besok gw ganti sumpah
+
+### Pilihan 2.1 (penting)
+
+- A. Kirim 300 ribu.
+  = UANG -300 ribu, KP +1, DM +2. Penanda pinjam_uang.
+  > RAKA: lu emang paling the best. besok gw balikin
+  ! Uang ini dipakai Raka untuk deposit lagi. Pemain tidak diberi tahu sekarang, baru terungkap di Bab 3.
+- B. "buat apa dulu?"
+  = Tidak ada efek. Lanjut ke pilihan 2.1b.
+  > RAKA: buat makan lah. sama kuota
+- C. "nggak ada ka. gw juga ngepas"
+  = KP -1
+  > RAKA: oke
+- D. "buat deposit lagi kan? nggak, ka."
+  = PILIHAN SALAH. KP -2
+  > RAKA: anjir. lu pikir gw separah itu?
+  > (Raka offline.)
+  >> JALUR BALIK: "maaf, gw kebawa pikiran. gw beliin makan aja ya?"
+  >> = KP +1, DM -1
+  >> RAKA: ...nasi goreng depan. pedes
+- E. PREMIUM 30 diamond. "gw bantu, tapi lu jujur dulu. udah kalah berapa?"
+  = KP +1, DM -1, UANG -100 ribu. Penanda tahu_kalah.
+  > RAKA: ...
+  > RAKA: 2,3 juta. tiga hari
+  > RAKA: termasuk duit kiriman ibu
+  > (Kamu mengirim 100 ribu, khusus untuk makan.)
+
+### Pilihan 2.1b (muncul kalau memilih B)
+
+- A. Kirim 300 ribu.
+  = Sama seperti 2.1 A.
+- B. "gw beliin makan aja ya. bukan duit"
+  = KP +1, DM -1, UANG -25 ribu
+  > RAKA: ...yaudah. nasi goreng depan ya
+
+## Adegan 2.2 [KETEMU] Kamar Raka, malam
+
+~ Lampu kamar mati. Satu-satunya cahaya berasal dari laptop. Bungkus mi instan menumpuk di pojok. Mata Raka merah.
+
+@ RAKA: Lagi rungkad, bro. Sial terus dari kemarin.
+@ RAKA: (kalau penanda janji_sejuta) Iya, iya, gue tau gue janji berhenti di sejuta. Tapi kan belum sempet dapet sejuta.
+@ RAKA: Gue cuma perlu balik modal. Abis itu udah, gue uninstall.
+
+### Pilihan 2.2 (penting)
+
+- A. "Gimana kalau berhenti sekarang? Anggap aja duitnya uang sekolah."
+  = DM -1, MR -1
+  > RAKA: Uang sekolah apaan? Itu duit ibu gue!
+  > RAKA: (terdiam, sadar apa yang baru dia ucapkan)
+- B. "Coba kita itung. Total udah keluar berapa?"
+  = KP +1, DM -2, MR -1. Penanda catatan_kalah.
+  > (Raka membuka catatan di HP dan mulai mengetik angka. Makin lama makin pelan.)
+  > RAKA: ...Tiga koma delapan. Gue kira nggak sampe segini.
+- C. "Yaudah, main sekali lagi aja. Abis itu beneran udah."
+  = KP +1, DM +2. Penanda ikut_mendukung.
+  > RAKA: Nah, gitu dong. Temen sejati.
+- D. "Lu bego apa gimana sih?"
+  = PILIHAN SALAH. KP -3, MR -1
+  > RAKA: (menutup laptop keras) Keluar.
+  >> JALUR BALIK: "Gue marah karena gue peduli, Ka. Bukan karena gue nganggep lu bego."
+  >> = KP +2
+  >> RAKA: (lama diam) ...Duduk. Jangan berdiri di pintu kayak satpam.
+- E. PREMIUM 40 diamond. Ceritakan soal komisi Bang Ojan. (Kalau tidak punya penanda rahasia_ojan, pilihan ini diganti: "Ka, lu tau nggak kenapa namanya bandar? Karena yang pasti untung cuma dia.")
+  = KP +1, DM -2. Penanda jauhi_ojan.
+  > RAKA: Jadi tiap gue deposit lewat link dia, dia dapet duit?
+  > RAKA: Pantesan dia baik banget sama gue.
+
+## Adegan 2.3 [CHAT] Ibu Raka mengirim pesan ke kamu
+
+@ IBU RAKA: Assalamualaikum Nak [Nama]. Ini ibunya Raka.
+@ IBU RAKA: Raka sehat? Telpon ibu jarang diangkat.
+@ IBU RAKA: Ibu kirim uang SPP kemarin. Sudah sampai belum ya, Nak?
+
+### Pilihan 2.3
+
+- A. "Waalaikumsalam, Bu. Sehat kok. Lagi banyak tugas aja."
+  = KP +1, KL -1
+  ! Raka berterima kasih di adegan berikutnya, tapi keluarganya makin tidak tahu.
+- B. "Waalaikumsalam, Bu. Sehat. Nanti saya bilang ke Raka buat telpon Ibu, ya."
+  = KL +1
+- C. "Bu, sebenarnya Raka lagi ada masalah..."
+  = PILIHAN SALAH (bagi Raka). KL +2, KP -2
+  > IBU RAKA: Masalah apa, Nak? Ya Allah...
+  > RAKA (chat, satu jam kemudian): LU NGADU KE IBU GW?
+  >> JALUR BALIK: "gw nggak cerita soal judi. gw cuma bilang lu lagi capek. ibu lu khawatir, ka"
+  >> = KP +1
+  >> RAKA: ...oke. jangan sampe ibu tau ya. please
+- D. PREMIUM 20 diamond. "Waalaikumsalam, Bu. Kalau boleh tahu, Raka pernah cerita soal kebutuhan di rumah?"
+  = KL +1. Penanda motif_keluarga.
+  > IBU RAKA: Sejak bapaknya nggak ada, Raka itu kayak ngerasa harus jadi kepala keluarga, Nak.
+  > IBU RAKA: Adiknya mau masuk SMP. Ibu jualan kue, cukup kok sebenarnya.
+  > IBU RAKA: Tapi Raka nggak pernah percaya kalau ibu bilang cukup.
+
+## Adegan 2.4 [LAYAR KUNCI] Pukul 04.20
+
+~ Raka masih online. Story-nya yang kemarin sudah dihapus. Di grup kos, Bu Tini mengingatkan pembayaran kos bulan ini.
+
+! Kalau penanda klik_iklan bernilai 2 atau lebih, muncul DM di HP kamu: "Akun kamu terdaftar sebagai member VIP. Deposit pertama bonus 200%". Hanya bisa dihapus. Ini menunjukkan iklan makin agresif setelah diklik.
+
+! Akhir Bab 2. Mini game "Atur Uang Bulanan" terbuka (rencana versi berikutnya).
+
+# Bab 3: Pinjol
+
+## Adegan 3.1 [CHAT] Nomor tidak dikenal
+
+@ NOMOR TIDAK DIKENAL: Selamat siang. Apakah Anda kerabat Sdr. RAKA?
+@ NOMOR TIDAK DIKENAL: Yang bersangkutan menunggak di aplikasi kami. Mohon diingatkan.
+@ NOMOR TIDAK DIKENAL: Jika tidak dibayar hari ini, data dan foto yang bersangkutan akan kami sebarkan ke seluruh kontak.
+
+! Utang Raka (UT) otomatis menjadi 4,7 juta di awal bab ini. Tambah 0,3 kalau penanda pinjam_uang (uangmu juga sudah habis dipakai deposit).
+
+### Pilihan 3.1
+
+- A. "Saya bukan keluarganya! Jangan ganggu saya!"
+  = Tidak ada efek.
+  > (Pesan teror makin banyak, sekarang disertai foto KTP Raka yang diburamkan.)
+- B. Tangkap layar semua pesannya, lalu blokir nomornya.
+  = Penanda bukti_teror.
+- C. "Berapa utangnya?"
+  = Penanda tahu_utang.
+  > NOMOR TIDAK DIKENAL: Rp4.700.000. Bunga dan denda bertambah setiap hari.
+- D. PREMIUM 20 diamond. Cari tahu apakah aplikasi pinjamannya resmi.
+  = Penanda pinjol_ilegal.
+  > (Kamu mengecek nama aplikasinya di daftar resmi. Tidak ada. Aplikasi ini ilegal.)
+  ! Wording dan cara cek harus disesuaikan dengan cara resmi yang berlaku (misalnya lewat OJK). Dicek sebelum rilis.
+
+## Adegan 3.2 [KETEMU] Kamar Raka, sore
+
+~ Meja Raka kosong. Laptopnya tidak ada. Raka duduk di lantai, bersandar ke kasur.
+
+@ RAKA: Gue jual. Buat nutup pinjol yang satunya.
+@ RAKA: Kemarin UTS gue juga nggak dateng. Kesiangan. Atau... ya, nggak sanggup aja ke kampus.
+
+### Pilihan 3.2 (penting)
+
+- A. "Kenapa lu nggak bilang dari awal?"
+  = KP +1
+  > RAKA: Malu, anjir. Gue yang tiap hari bilang gue baik-baik aja.
+- B. "Lu nyebarin nomor gue ke pinjol, ya?!"
+  = PILIHAN SALAH. KP -2, MR -1
+  > RAKA: ...Gue nggak tau mereka bakal sejauh itu. Sori.
+  >> JALUR BALIK: "Udah. Itu urusan belakangan. Sekarang yang penting lu."
+  >> = KP +1
+- C. "Ayo kita lapor. Pinjol ilegal bisa dilaporin."
+  = Kalau punya penanda bukti_teror atau pinjol_ilegal: KP +1, MR +1, penanda lapor_pinjol (teror berhenti, utang tidak bertambah lagi).
+  = Kalau tidak punya: tidak ada efek.
+  > RAKA (kalau tidak punya bukti): Lapor pake apa? Chatnya udah gue hapus semua.
+- D. "Gue bantu cicil, deh."
+  = UANG -200 ribu, UT -0,2, KP +2, DM +1. Penanda bantu_cicil.
+  ! Raka merasa ada jaring pengaman, jadi dorongan mainnya naik sedikit.
+- E. PREMIUM 40 diamond. Duduk di sebelahnya. Tidak bilang apa-apa.
+  = KP +3, MR +1. Penanda raka_terbuka.
+  > (Lama hening. Lalu bahu Raka mulai bergetar.)
+  > RAKA: Gue capek, [Nama].
+  > RAKA: Tiap kalah, gue pengen main lagi. Biar lupa kalahnya.
+  > RAKA: Bego banget, kan?
+
+## Adegan 3.3 [CHAT] Kak Dinda
+
+@ KAK DINDA: Halo, kamu temennya Raka kan? Aku Dinda, sepupunya.
+@ KAK DINDA: Raka pinjem duit ke aku 2 juta, katanya buat bayar kos.
+@ KAK DINDA: Bener nggak sih? Soalnya dia aneh banget belakangan.
+
+### Pilihan 3.3
+
+- A. "Iya, Kak. Buat kos."
+  = KP +1, KL -2, UT +2. Penanda bohong_dinda.
+  ! Kak Dinda mengirim uangnya, dan Raka memakainya untuk main.
+- B. "Kak, jangan dikasih dulu. Nanti aku jelasin."
+  = KL +1, KP -1. Penanda dinda_curiga.
+- C. Ceritakan semuanya ke Kak Dinda.
+  = KL +3, KP -2 (Raka tahu di Bab 4). Penanda lapor_dinda.
+- D. PREMIUM 30 diamond. "Kak, bisa ketemu? Aku nggak mau bahas ini lewat chat."
+  = KL +2. Penanda ketemu_dinda (membuka Adegan 3.4).
+
+## Adegan 3.4 [KETEMU] Kafe kecil dekat kantor Kak Dinda (hanya dengan penanda ketemu_dinda)
+
+~ Kak Dinda datang masih pakai seragam kantor. Kopinya dibiarkan dingin.
+
+@ KAK DINDA: Jadi beneran judi?
+@ KAK DINDA: Ya Allah, Raka...
+@ KAK DINDA: Aku pengen nampar dia, jujur. Tapi kalau aku dateng marah-marah, dia pasti kabur.
+
+### Pilihan 3.4
+
+- A. "Makanya, Kak. Kita ngomong bareng. Aku yang buka, Kakak yang dengerin dulu."
+  = KL +1. Penanda rencana_bareng (konfrontasi di Bab 4 jauh lebih mulus).
+- B. "Kakak marahin aja. Biar dia kapok."
+  = KL +1, KP -1
+- C. PREMIUM 20 diamond. "Kak, Raka main karena dia ngerasa harus nanggung ibunya sendirian." (butuh penanda motif_ibu atau motif_keluarga)
+  = KL +2. Penanda dinda_paham.
+  > KAK DINDA: (lama diam) Dia nggak pernah minta tolong. Dari kecil gitu.
+
+## Adegan 3.5 [LAYAR KUNCI] Malam
+
+~ DM baru masuk ke HP kamu dari akun "Admin Cuan Harian": "Lagi butuh duit kak? Gabung jadi agen, komisi harian, kerja dari HP." Status Raka: terakhir dilihat 2 jam lalu.
+
+! DM ini pertanda untuk ending "Dari Korban Jadi Pelaku". Raka menerima DM yang sama.
+
+# Bab 4: Titik Terendah
+
+## Adegan 4.1 [CHAT] Grup kos
+
+@ BU TINI: Mas Raka, kos sudah telat 2 bulan ya. Tolong segera, Ibu juga butuh.
+@ BANG OJAN: wkwk raka lagi seret bu
+@ (Raka keluar dari grup.)
+
+## Adegan 4.2 [KETEMU] Warkop dekat kampus, malam
+
+~ Kamu, Raka, dan Kak Dinda duduk di satu meja. Bunyi motor lewat dan sendok beradu gelas. Raka tidak mau menatap siapa pun.
+
+! Kalau punya penanda rencana_bareng, Kak Dinda bicara pelan dan menunggu Raka selesai. Kalau tidak, dia langsung meledak. Dialog di bawah versi tanpa rencana.
+
+@ KAK DINDA: Dua juta itu tabungan nikah aku, Ka.
+@ RAKA: Ya nanti gue ganti! Kenapa sih semua orang ngurusin hidup gue?
+@ KAK DINDA: Karena hidup kamu lagi berantakan!
+
+### Pilihan 4.1 (penting)
+
+- A. Bela Raka: "Kak, Raka lagi susah. Jangan dipojokin."
+  = KP +2, KL -1, DM +1
+- B. Dukung Kak Dinda: "Kak Dinda bener, Ka."
+  = PILIHAN SALAH. KP -2, KL +2
+  > RAKA: Oh. Jadi kalian sekongkol.
+  >> JALUR BALIK: "Kita di sini bukan buat ngehakimin lu. Kita di sini karena takut kehilangan lu."
+  >> = KP +2
+  >> RAKA: (menunduk) ...Lanjut.
+- C. Tengahi: "Udah. Kita bahas cara keluarnya, bukan salah siapa."
+  = KP +1, KL +1, DM -1
+- D. PREMIUM 40 diamond. "Kak, Raka main karena dia ngerasa harus nanggung ibu sama adiknya sendirian." (butuh penanda motif_ibu atau motif_keluarga)
+  = KP +2, KL +3, DM -1. Penanda keluarga_tahu.
+  > KAK DINDA: Kenapa nggak bilang, Ka? Kita ini keluarga.
+  > RAKA: (suara pecah) Karena gue yang harusnya nolong, Kak. Bukan ditolong.
+- E. Diam saja.
+  = KP -1, KL -1
+
+! Kalau setelah pilihan ini KP kurang dari 6, Raka pergi meninggalkan warkop. Kalau KP 6 atau lebih, Raka tetap duduk, dan Adegan 4.3 diganti obrolan singkat yang lebih tenang, lalu lompat ke Adegan 4.4 di teras kos.
+
+## Adegan 4.3 [CHAT] Malam, Raka hilang kabar
+
+~ Raka tidak pulang ke kos. Chat-chatmu tercentang satu. Pukul 00.40, satu pesan masuk.
+
+@ RAKA: maaf ya
+@ RAKA: gw emang cuma nyusahin semua orang
+
+! Pesan ini tanda bahaya. Adegan tidak boleh menggambarkan menyakiti diri dalam bentuk apa pun. Raka ditemukan dalam keadaan aman di Adegan 4.4. Di pojok layar ditampilkan tombol kecil "Butuh bantuan?" yang membuka info layanan bantuan resmi (dicek sebelum rilis).
+
+### Pilihan 4.2 (penting)
+
+- A. Telepon dia terus sampai diangkat.
+  = KP +1, MR +1
+- B. "lu di mana? gw ke sana sekarang. gw nggak marah"
+  = KP +2, MR +1
+- C. Kabari Kak Dinda, lalu cari bareng.
+  = KL +1, MR +1. Penanda cari_bareng.
+- D. "yaudah. istirahat aja dulu"
+  = PILIHAN SALAH. MR -2
+  >> JALUR BALIK: (Kamu membaca ulang pesannya. Ada yang nggak beres.) "Ka, lu di mana? Gw ke sana."
+  >> = MR +1
+
+## Adegan 4.4 [KETEMU] Teras minimarket 24 jam, pukul 01.15
+
+~ Raka duduk di teras minimarket, memeluk lutut. Di sebelahnya sebotol air mineral yang belum dibuka. (Kalau penanda cari_bareng, Kak Dinda ikut datang dan berdiri agak jauh.)
+
+@ RAKA: Gue udah hapus aplikasinya tiga kali.
+@ RAKA: Tiga kali juga gue install lagi.
+@ RAKA: Gue nggak tau caranya berhenti, [Nama].
+
+### Pilihan 4.3 (penting)
+
+- A. "Lu nggak harus sembuh sendirian. Ada konselor di kampus. Gue temenin."
+  = KP +1. Kalau KP 6 atau lebih: penanda cari_bantuan.
+- B. "Mulai besok, tiap malem HP lu gue pegang."
+  = DM -2, KP -1. Penanda pegang_hp.
+- C. "Ayo bilang ke ibu lu. Bareng gue."
+  = KL +2. KP +1 kalau punya penanda keluarga_tahu, kalau tidak KP -1.
+- D. PREMIUM 60 diamond. Ceritakan rahasiamu sendiri: Om kamu dulu habis-habisan karena judi.
+  = KP +3, DM -2, MR +1. Penanda cari_bantuan dan cerita_om (syarat ending rahasia).
+  > KAMU: Rumah nenek gue dijual gara-gara Om gue, Ka. Dia juga bilang cuma iseng. Juga bilang tinggal balik modal.
+  > KAMU: Gue nggak mau liat itu kejadian lagi. Apalagi ke lu.
+  > RAKA: ...Lu nggak pernah cerita.
+  > KAMU: Gue nggak pernah sanggup.
+  > (Kalau penanda klik_iklan bernilai 1 atau lebih, tambahan: "Gue juga sempet kegoda klik iklannya, tau. Gampang banget.")
+
+@ RAKA: (lama diam) ...Temenin gue, ya.
+
+# Bab 5: Pulang
+
+## Adegan 5.1 [CHAT] Pagi
+
+@ RAKA (kalau penanda cari_bantuan): jam 10 gw ada jadwal ketemu konselor kampus. lu bisa anter?
+@ RAKA (kalau tidak): gw kayaknya mau pulang kampung dulu. kepala gw penuh
+
+### Pilihan 5.1
+
+- A. "bisa. gw tungguin di luar"
+  = KP +1
+- B. "gw bolos kelas pagi aja. santai"
+  = KP +1, penanda nemenin_full
+- C. PREMIUM 20 diamond. Kirim foto lama kalian berdua waktu SMA, tanpa kata-kata.
+  = KP +1, MR +2
+  > RAKA: anjir jelek banget kita
+  > RAKA: makasih
+
+## Adegan 5.2 [KETEMU] Kamar Raka, video call dengan Ibu Raka
+
+! Hanya kalau penanda keluarga_tahu, lapor_dinda, atau KL 6 atau lebih. Kalau tidak, adegan diganti Raka menelepon ibunya sendirian di luar dan kamu hanya mendengar dari jauh.
+
+~ Layar HP Raka bersandar di gelas. Wajah ibunya memenuhi layar, kerudung cokelat, di belakangnya tumpukan toples kue.
+
+@ RAKA: Bu... Raka mau ngomong. Tapi Ibu jangan marah, ya.
+@ (Raka bercerita. Kamera hanya memperlihatkan tangan Raka yang meremas celana.)
+@ IBU RAKA: (lama diam) Nak.
+@ IBU RAKA: Uang bisa dicari. Kamu jangan hilang.
+
+### Pilihan 5.2
+
+- A. Pegang bahu Raka, tidak bicara.
+  = KP +1
+- B. "Bu, Raka udah mau berubah. Saya saksinya."
+  = KL +1
+- C. PREMIUM 20 diamond. "Bu, Raka kecil dulu kayak gimana?"
+  = MR +2
+  > IBU RAKA: (tertawa sambil menangis) Dulu dia nabung di celengan ayam. Setahun. Katanya buat beliin ibu kerudung lebaran.
+  > RAKA: Ibu ngapain cerita itu...
+
+## Adegan 5.3 [KETEMU] Kamar Raka, malam terakhir
+
+~ Semuanya terasa lebih ringan. Kalian makan martabak di lantai kamar. Lalu HP Raka berbunyi.
+
+@ NOTIFIKASI: Kangen kamu! Deposit 10rb bonus 50rb. Khusus member lama, malam ini saja!
+
+~ Raka menatap layar. Lama.
+
+### Pilihan 5.3 (penentu)
+
+- A. "Ka."
+  = Berhasil kalau KP 8 atau lebih: Raka menghapus notifikasinya dan memblokir nomornya.
+  = Kalau KP kurang dari 8: tidak ada efek, game melihat DM.
+- B. Ambil HP-nya.
+  = Kalau punya penanda pegang_hp: DM -2 (Raka sudah setuju sejak awal).
+  = Kalau tidak: KP -2.
+- C. "Mau begadang? Kita main game beneran aja. Yang nggak pake duit."
+  = DM -1
+- D. Diam. Lihat apa yang dia lakukan.
+  = Tidak ada efek. Hasilnya murni ditentukan DM.
+- E. PREMIUM 30 diamond. "Lu masih simpen catatan yang kemarin?" (butuh penanda catatan_kalah)
+  = DM -3
+  > (Raka membuka catatannya. 3,8 juta. Di bawahnya dia menambahkan satu baris: "Berhenti. Hari ke-1.")
+
+# Ending
+
+! Ending ditentukan setelah Adegan 5.3, diperiksa berurutan dari atas. Ending pertama yang syaratnya terpenuhi yang dipakai.
+
+| Urutan | Ending | Syarat |
+| 1 | Dari Korban Jadi Pelaku | UT 7 atau lebih, KP 5 atau kurang, tanpa penanda lapor_pinjol dan keluarga_tahu |
+| 2 | Menjauh | KP 3 atau kurang |
+| 3 | Pulih | KP 8 atau lebih, DM 3 atau kurang, punya penanda cari_bantuan |
+| 4 | Pulih tapi Pahit | KP 6 atau lebih, DM 5 atau kurang |
+| 5 | Kambuh | Selain di atas |
+| Bonus | Rahasia: Dari Mata Raka | Setelah mendapat Pulih atau Pulih tapi Pahit, punya penanda cerita_om, bayar 60 diamond |
+
+## Ending 1: Pulih
+
+~ [LAYAR KUNCI] Enam bulan kemudian, pukul 07.02. Satu chat masuk.
+
+@ RAKA: bro
+@ RAKA: hari ke-180 nggak main
+@ RAKA: utang tinggal 1,2. bulan depan lunas insyaallah
+@ RAKA: (kirim foto: Raka di depan meja penuh toples kue, papan kecil bertulisan "Kue Ibu, Pesan Online")
+@ RAKA: makasih ya. serius
+
+~ Kalimat penutup di layar: "Dia tidak sembuh dalam semalam. Tapi dia tidak sendirian."
+
+## Ending 2: Pulih tapi Pahit
+
+~ [KETEMU] Terminal bus, pagi. Raka menenteng tas besar.
+
+@ RAKA: Gue cuti dulu. Kerja di bengkel om gue, bayar utang.
+@ RAKA: Kampus nanti dulu. Yang penting gue nggak main lagi.
+@ RAKA: Jangan nangis lu. Malu dilihat orang.
+
+~ Kalimat penutup: "Tidak semua yang hilang bisa kembali. Tapi Raka masih ada."
+
+## Ending 3: Kambuh
+
+~ [LAYAR KUNCI] Seminggu kemudian. Semuanya terlihat baik. Raka kembali ke kampus, kembali bercanda di grup.
+
+~ Pukul 02.47. Layar HP Raka, sekilas: "Deposit berhasil."
+
+~ Layar hitam. Tidak ada musik. Kalimat penutup: "Berhenti itu bukan sekali. Tapi setiap hari."
+
+## Ending 4: Menjauh
+
+~ [CHAT] Pesanmu ke Raka tercentang satu. Foto profilnya hilang.
+
+~ Beberapa minggu kemudian, kamu melihat story Raka lewat akun teman: foto langit malam, tanpa caption.
+
+~ Kalimat penutup: "Kadang orang yang paling butuh ditolong adalah yang paling keras menolak."
+
+## Ending 5: Dari Korban Jadi Pelaku
+
+~ [LAYAR KUNCI] Tiga bulan kemudian. Notifikasi berita: "Polisi amankan jaringan admin judi online. Beberapa pelaku masih berstatus mahasiswa."
+
+~ [KETEMU] Ruang kunjungan. Raka kurus, rambutnya dipotong pendek.
+
+@ RAKA: Awalnya cuma disuruh nyebar link. Komisinya gede. Utang gue lunas dalam sebulan.
+@ RAKA: Terus gue sadar. Gue jadi Bang Ojan.
+
+~ Kalimat penutup: "Judol tidak cuma mengambil uang. Dia juga mengubah korban jadi perekrut berikutnya."
+
+## Ending Rahasia: Dari Mata Raka (60 diamond)
+
+~ Diceritakan ulang dari sudut pandang Raka, dalam bentuk catatan harian singkat:
+
+* Hari pertama kamu datang ke kos: "Akhirnya ada yang kenal gue sebelum gue jadi kayak gini."
+* Malam di warung nasi padang: "Gue pengen dia bilang stop. Tapi gue juga pengen dia bilang mantap."
+* Malam di teras minimarket: "Dia cerita soal Om-nya. Pertama kali gue ngerasa bukan satu-satunya orang bego di dunia."
+* Catatan terakhir: "Kalau lu baca ini, makasih udah nggak pergi."
+
+# Layar penutup (semua ending)
+
+* Tiga sampai empat fakta singkat soal judi online di Indonesia, masing-masing dengan sumber resmi dan tanggal. (Diisi dan dicek sebelum rilis.)
+* Ke mana mencari bantuan: layanan konseling, layanan kesehatan jiwa, dan cara melaporkan situs judol serta pinjol ilegal. (Nomor dan alamat resmi dicek sebelum rilis, tidak boleh dikarang.)
+* Tombol dukungan Saweria: "Suka game ini? Dukung pembuatnya."
+* Kalimat terakhir: "Mungkin ada Raka di sekitarmu."
+
+# Ringkasan pilihan premium
+
+| Adegan | Pilihan | Harga | Hasil |
+| P.3 | Perhatikan layar HP Bang Ojan | 20 | Tahu sejak awal. Membuka pilihan khusus di Bab 1. |
+| 1.2 | Tanya uangnya dipakai buat apa | 20 | Tahu motif Raka (kirim uang ke ibu). |
+| 1.3 | Japri Bang Ojan | 20 | Tahu Bang Ojan dapat komisi dan punya utang. |
+| 2.1 | Bantu asal Raka jujur | 30 | Tahu total kalah. |
+| 2.2 | Bongkar komisi Bang Ojan | 40 | DM turun besar, Raka menjauhi Bang Ojan. |
+| 2.3 | Tanya kebutuhan di rumah ke ibu | 20 | Tahu latar keluarga Raka. |
+| 3.1 | Cek legalitas pinjol | 20 | Bisa melapor pinjol. |
+| 3.2 | Duduk diam di sebelah Raka | 40 | KP naik besar, Raka terbuka. |
+| 3.3 | Ajak Kak Dinda ketemu | 30 | Membuka adegan tambahan 3.4. |
+| 3.4 | Jelaskan motif Raka ke Kak Dinda | 20 | Kak Dinda lebih paham. |
+| 4.1 | Ungkap motif Raka di warkop | 40 | Keluarga tahu, konfrontasi berakhir baik. |
+| 4.3 | Ceritakan rahasia Om | 60 | Membuka ending rahasia. |
+| 5.1 | Kirim foto lama | 20 | MR naik. |
+| 5.2 | Tanya masa kecil Raka | 20 | MR naik. |
+| 5.3 | Buka catatan kekalahan | 30 | DM turun besar di ujian terakhir. |
+| Ending | Dari Mata Raka | 60 | Epilog sudut pandang Raka. |
+
+! Total semua premium sekitar 490 diamond. Dengan 50 diamond awal, klaim harian, dan batas 100 per hari dari mini game, pemain rajin bisa membuka semuanya dalam sekitar 4 sampai 5 hari main. Angka masih bisa diatur setelah uji coba.
+
+# Catatan untuk reviewer
+
+Bagian yang paling butuh masukan:
+
+* Apakah bahasa percakapannya terasa natural? Ada kalimat yang kaku atau terlalu "dibuat-buat"?
+* Apakah Raka terasa seperti orang nyata, bukan sekadar contoh kasus?
+* Apakah ada pilihan yang jawabannya terlalu gampang ditebak (pemain langsung tahu mana yang benar)?
+* Adegan 4.3 dan 4.4 (Raka hilang kabar) sudah cukup hati-hati atau perlu dilunakkan?
+* Ending mana yang paling kena, dan mana yang terasa lemah?
+* Ada adegan yang terlalu panjang atau terlalu pendek?
+* Ada ide adegan, kejadian, atau pilihan yang perlu ditambah?
+
+Silakan coret langsung, tulis komentar di pinggir, atau tulis ulang dialognya.

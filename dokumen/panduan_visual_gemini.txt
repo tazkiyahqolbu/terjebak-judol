@@ -1,0 +1,207 @@
+JUDUL: Terjebak Judol
+SUBJUDUL: Panduan visual dan prompt Gemini (gaya webtoon Indonesia)
+TANGGAL: 22 Desember 2026
+KAKI: Terjebak Judol · Panduan Visual
+
+# Cara pakai panduan ini
+
+Panduan ini berisi semua gambar yang dibutuhkan game, urutan membuatnya, dan prompt yang tinggal disalin ke Gemini. Semua prompt sudah memuat gaya yang sama, jadi gambar-gambarnya tidak campur aduk.
+
+* Kotak kuning adalah prompt. Salin seluruh isinya ke Gemini (mode "Buat gambar").
+* Bagian [GAYA] sudah termasuk di dalam setiap prompt. Jangan dihapus walaupun terasa berulang. Bagian itu yang menjaga semua gambar tetap satu gaya.
+* Setiap gambar punya nama file. Simpan dengan nama itu supaya gampang dipasang ke game.
+* Mode chat (tampilan HP, gelembung chat, iklan judol palsu) dibuat lewat kode, jadi tidak perlu gambar.
+
+! Kalau gambar tidak cocok, minta ulang di chat yang sama dengan koreksi singkat, misalnya "ulang, sandalnya harus beda warna kiri biru kanan merah" atau "ulang, jangan ada tulisan apa pun". Jangan pindah ke chat baru di tengah jalan, supaya Gemini ingat gaya sebelumnya.
+
+## Urutan kerja (penting)
+
+* Langkah 1: buat lembar karakter (character sheet) untuk tiap tokoh. Ini patokan wajah dan baju.
+* Langkah 2: pilih satu hasil terbaik per tokoh, simpan, dan unggah ulang sebagai lampiran setiap kali membuat gambar yang memuat tokoh itu.
+* Langkah 3: buat gambar tokoh setengah badan dengan berbagai ekspresi.
+* Langkah 4: buat gambar tempat (latar).
+* Langkah 5: buat ilustrasi khusus (adegan emosional dan ending).
+* Langkah 6: buat foto profil chat dan foto story.
+* Langkah 7: buat gambar sampul untuk halaman itch.io.
+
+## Ukuran dan format
+
+| Jenis | Rasio di Gemini | Latar belakang | Folder simpan |
+| Lembar karakter | 16:9 | Putih polos | aset/mentah/lembar_karakter/ |
+| Tokoh setengah badan | 3:4 | Hijau polos rata | aset/mentah/tokoh/ |
+| Latar tempat | 9:16 (tegak) | Penuh | aset/mentah/latar/ |
+| Ilustrasi khusus | 9:16 (tegak) | Penuh | aset/mentah/ilustrasi/ |
+| Foto profil dan story | 1:1 | Penuh | aset/mentah/foto/ |
+| Sampul itch.io | 16:9 | Penuh | aset/mentah/sampul/ |
+
+! Kenapa tokoh pakai latar hijau polos: supaya nanti latarnya bisa dihapus otomatis dan tokoh bisa ditempel di atas gambar tempat mana pun. Bagian penghapusan latar nanti aku yang kerjakan. Kenapa latar tempat tegak 9:16: game dimainkan di HP dengan layar tegak, mirip membaca webtoon.
+
+## Blok gaya (sudah ada di setiap prompt)
+
+$ [GAYA] Ilustrasi gaya webtoon Indonesia. Garis outline hitam tegas dan bersih, pewarnaan cel shading 2 tingkat (warna dasar + satu bayangan), warna cerah dan hangat, ekspresi wajah kuat dan hidup. Detail latar khas Indonesia sehari-hari. Tanpa tulisan, tanpa huruf, tanpa logo, tanpa watermark. Bukan foto, bukan 3D, bukan lukisan cat air, tanpa efek glow dan blur berlebihan, kulit tidak mengilap.
+
+# Langkah 1: Lembar karakter
+
+## Raka (tokoh utama)
+
+Ciri tetap: cowok 20 tahun, kulit sawo matang, rambut hitam agak gondrong berantakan belah samping, alis tebal, tahi lalat kecil di dagu kiri, badan kurus agak tinggi. Kaus abu-abu tua pudar tanpa tulisan, kemeja flanel kotak hijau tua tidak dikancing, celana jeans biru belel, sandal jepit beda warna (kiri biru, kanan merah), gelang karet hitam di tangan kanan.
+
+$ Buatkan lembar karakter (character sheet) untuk tokoh game bernama Raka. [GAYA] Ilustrasi gaya webtoon Indonesia. Garis outline hitam tegas dan bersih, pewarnaan cel shading 2 tingkat, warna cerah dan hangat, ekspresi wajah kuat. Tanpa tulisan, tanpa logo, tanpa watermark. Bukan foto, bukan 3D, tanpa glow, kulit tidak mengilap.
+$ Isi lembar: tampak depan seluruh badan, tampak samping, tampak belakang, dan 6 ekspresi wajah close-up (senyum lebar, ketawa, kesal defensif, sedih, menangis, kaget). Latar putih polos, rasio 16:9.
+$ Raka: cowok Indonesia 20 tahun, kulit sawo matang, rambut hitam agak gondrong berantakan belah samping, alis tebal, tahi lalat kecil di dagu kiri, badan kurus agak tinggi. Kaus abu-abu tua pudar tanpa tulisan, kemeja flanel kotak hijau tua tidak dikancing, celana jeans biru belel, sandal jepit beda warna (kiri biru, kanan merah), gelang karet hitam di tangan kanan.
+
+## Kak Dinda
+
+Ciri tetap: perempuan 27 tahun, kulit kuning langsat, wajah oval, kacamata tipis bingkai hitam, hijab segi empat warna bata (terracotta). Kemeja kerja putih, blazer biru dongker, celana bahan hitam, tas selempang cokelat, jam tangan kecil.
+
+$ Buatkan lembar karakter (character sheet) untuk tokoh game bernama Dinda. [GAYA] Ilustrasi gaya webtoon Indonesia. Garis outline hitam tegas dan bersih, pewarnaan cel shading 2 tingkat, warna cerah dan hangat, ekspresi wajah kuat. Tanpa tulisan, tanpa logo, tanpa watermark. Bukan foto, bukan 3D, tanpa glow, kulit tidak mengilap.
+$ Isi lembar: tampak depan seluruh badan, tampak samping, tampak belakang, dan 5 ekspresi wajah close-up (tenang, marah, kecewa, menangis, lega tersenyum). Latar putih polos, rasio 16:9.
+$ Dinda: perempuan Indonesia 27 tahun, kulit kuning langsat, wajah oval, kacamata tipis bingkai hitam, hijab segi empat warna bata (terracotta) yang rapi. Kemeja kerja putih, blazer biru dongker, celana bahan hitam, tas selempang cokelat, jam tangan kecil.
+
+## Bang Ojan
+
+Ciri tetap: pria 33 tahun, badan agak gempal, kulit sawo matang gelap, rambut cepak, kumis tipis, senyum nyengir. Kaus singlet putih agak kekecilan, celana pendek kotak-kotak, kalung rantai tipis, selalu memegang HP.
+
+$ Buatkan lembar karakter (character sheet) untuk tokoh game bernama Bang Ojan. [GAYA] Ilustrasi gaya webtoon Indonesia. Garis outline hitam tegas dan bersih, pewarnaan cel shading 2 tingkat, warna cerah dan hangat, ekspresi wajah kuat. Tanpa tulisan, tanpa logo, tanpa watermark. Bukan foto, bukan 3D, tanpa glow, kulit tidak mengilap.
+$ Isi lembar: tampak depan seluruh badan, tampak samping, dan 4 ekspresi wajah close-up (nyengir sok akrab, pamer bangga, gugup, kesal). Latar putih polos, rasio 16:9.
+$ Bang Ojan: pria Indonesia 33 tahun, badan agak gempal, kulit sawo matang gelap, rambut cepak, kumis tipis, senyum nyengir. Kaus singlet putih agak kekecilan, celana pendek kotak-kotak, kalung rantai tipis, tangan memegang HP.
+
+## Ibu Raka
+
+Ciri tetap: perempuan 48 tahun, wajah lembut tapi lelah, kerutan halus di mata, hijab bergo cokelat susu, daster batik motif bunga cokelat-krem. Dia hanya muncul lewat video call, jadi cukup tubuh bagian atas.
+
+$ Buatkan lembar karakter (character sheet) untuk tokoh game bernama Ibu Raka. [GAYA] Ilustrasi gaya webtoon Indonesia. Garis outline hitam tegas dan bersih, pewarnaan cel shading 2 tingkat, warna cerah dan hangat, ekspresi wajah kuat. Tanpa tulisan, tanpa logo, tanpa watermark. Bukan foto, bukan 3D, tanpa glow, kulit tidak mengilap.
+$ Isi lembar: tampak depan setengah badan, dan 4 ekspresi wajah close-up (senyum hangat, khawatir, menangis haru, tertawa sambil menangis). Latar putih polos, rasio 16:9.
+$ Ibu Raka: perempuan Indonesia 48 tahun dari kampung, wajah lembut tapi lelah, kerutan halus di sudut mata, hijab bergo cokelat susu, daster batik motif bunga cokelat-krem.
+
+! Tokoh pemain (kamu) tidak pernah digambar wajahnya. Kalau perlu muncul, cukup tangan atau punggung, misalnya tangan memegang bahu Raka.
+
+# Langkah 3: Tokoh setengah badan
+
+Setiap prompt di bawah memakai pola yang sama. Lampirkan lembar karakter tokoh yang bersangkutan, lalu ganti bagian EKSPRESI sesuai daftar.
+
+$ Pakai tokoh dari gambar lampiran, wajah dan baju harus sama persis. [GAYA] Ilustrasi gaya webtoon Indonesia. Garis outline hitam tegas dan bersih, pewarnaan cel shading 2 tingkat, warna cerah dan hangat, ekspresi wajah kuat. Tanpa tulisan, tanpa logo, tanpa watermark. Bukan foto, bukan 3D, tanpa glow, kulit tidak mengilap.
+$ Gambar setengah badan (dari pinggang ke atas), menghadap depan sedikit miring, untuk sprite game visual novel. Latar belakang hijau terang polos rata (#00FF00) tanpa bayangan, tanpa lantai. Rasio 3:4.
+$ EKSPRESI: (isi sesuai daftar di bawah)
+
+## Daftar ekspresi Raka
+
+| Nama file | Isi bagian EKSPRESI |
+| raka_biasa.png | Senyum santai, tangan di saku. |
+| raka_ketawa.png | Tertawa lebar sampai mata menyipit, satu tangan menggaruk kepala. |
+| raka_pamer.png | Nyengir bangga, mengangkat HP ke arah penonton (layar HP tidak terlihat). |
+| raka_defensif.png | Kesal defensif, alis mengerut, tangan terlipat di dada. |
+| raka_malu.png | Menunduk, mengusap tengkuk, tidak berani menatap. |
+| raka_capek.png | Mata merah, kantung mata, rambut makin berantakan, bahu turun. |
+| raka_sedih.png | Mata berkaca-kaca, bibir menahan tangis. |
+| raka_nangis.png | Menangis, air mata mengalir, satu tangan menutup sebagian wajah. |
+| raka_kaget.png | Kaget, mata melebar, mulut sedikit terbuka. |
+| raka_lega.png | Senyum tipis lega, mata masih sembap, bahu rileks. |
+
+## Daftar ekspresi Kak Dinda
+
+| Nama file | Isi bagian EKSPRESI |
+| dinda_biasa.png | Tenang, sedikit tersenyum, tangan memegang tali tas. |
+| dinda_marah.png | Marah, alis menukik, satu tangan menunjuk ke depan. |
+| dinda_kecewa.png | Kecewa, memijat kening di balik kacamata. |
+| dinda_nangis.png | Menangis menahan isak, kacamata diangkat, mengusap mata. |
+| dinda_lega.png | Tersenyum lega, mata berkaca-kaca. |
+
+## Daftar ekspresi Bang Ojan
+
+| Nama file | Isi bagian EKSPRESI |
+| ojan_nyengir.png | Nyengir sok akrab, alis naik turun, memegang HP. |
+| ojan_pamer.png | Pamer bangga, menyodorkan HP ke depan (layar tidak terlihat). |
+| ojan_gugup.png | Gugup, menyembunyikan HP di belakang badan, senyum dipaksakan. |
+
+# Langkah 4: Latar tempat
+
+Semua latar tanpa tokoh. Rasio 9:16 (tegak). Tidak perlu lampiran.
+
+$ [GAYA] Ilustrasi gaya webtoon Indonesia. Garis outline hitam tegas dan bersih, pewarnaan cel shading 2 tingkat, warna cerah dan hangat. Detail latar khas Indonesia sehari-hari. Tanpa tulisan, tanpa huruf, tanpa logo, tanpa watermark. Bukan foto, bukan 3D, tanpa glow berlebihan.
+$ Gambar latar tempat untuk game visual novel, tanpa orang sama sekali, rasio 9:16 tegak. Sisakan ruang kosong di bagian tengah bawah untuk tokoh berdiri.
+$ TEMPAT: (isi sesuai daftar di bawah)
+
+| Nama file | Dipakai di | Isi bagian TEMPAT |
+| teras_kos_malam.png | Prolog | Teras kos dua lantai sederhana malam hari. Lantai keramik, tiang teras bercat putih mengelupas, deretan pintu kamar bernomor tanpa angka terbaca, sandal berserakan, jemuran handuk, lampu neon putih kekuningan, motor parkir. |
+| warung_padang_siang.png | Bab 1 | Dalam warung nasi padang kecil depan kampus siang hari. Etalase kaca berisi piring lauk bertumpuk, meja kayu panjang, kursi plastik, kipas angin dinding, kerupuk dalam kaleng. |
+| kamar_raka_gelap.png | Bab 2 | Kamar kos sempit malam hari dengan lampu mati. Satu-satunya cahaya dari layar laptop di meja yang menerangi ruangan kebiruan. Bungkus mi instan menumpuk di pojok, kasur tipis di lantai, baju bergantung di paku. |
+| kamar_raka_kosong.png | Bab 3 | Kamar kos yang sama sore hari, cahaya jingga dari jendela. Meja kosong tanpa laptop, hanya bekas kabel charger. Suasana sepi dan berantakan. |
+| kafe_kantor.png | Bab 3 | Kafe kecil sederhana dekat perkantoran sore hari. Meja kayu bundar, dua gelas kopi, jendela kaca besar ke jalan, tanaman pot. |
+| warkop_malam.png | Bab 4 | Warung kopi pinggir jalan malam hari. Gerobak dengan sachet kopi bergelantungan, bangku kayu panjang, lampu bohlam kuning, motor lewat samar di belakang. |
+| teras_minimarket.png | Bab 4 | Teras minimarket 24 jam dini hari. Lantai keramik putih, cahaya putih terang dari dalam toko, jalan sepi dan gelap di depan, satu lampu jalan kuning. Papan nama toko tanpa tulisan. |
+| kamar_raka_hangat.png | Bab 5 | Kamar kos yang sama malam hari tapi lampu menyala hangat dan sudah rapi. Kotak martabak terbuka di lantai, dua gelas teh, gitar bersandar di dinding. |
+| terminal_bus.png | Ending 2 | Terminal bus antarkota pagi hari. Bus warna-warni parkir, pedagang asongan, kursi tunggu besi, langit pagi cerah. |
+| ruang_kunjungan.png | Ending 5 | Ruang kunjungan sederhana dan dingin. Meja panjang, kursi plastik, dinding hijau pucat, jendela berteralis, cahaya neon. |
+| kamar_kamu_malam.png | Wallpaper lock screen | Kamar kos baru malam hari, kardus belum dibuka, kasur dengan seprai polos, jendela memperlihatkan atap rumah dan langit kota. |
+
+# Langkah 5: Ilustrasi khusus
+
+Ilustrasi penuh untuk momen paling emosional. Lampirkan lembar karakter tokoh yang muncul. Rasio 9:16.
+
+$ Pakai tokoh dari gambar lampiran, wajah dan baju harus sama persis. [GAYA] Ilustrasi gaya webtoon Indonesia. Garis outline hitam tegas dan bersih, pewarnaan cel shading 2 tingkat, warna hangat, ekspresi wajah kuat dan emosional. Tanpa tulisan, tanpa logo, tanpa watermark. Bukan foto, bukan 3D, tanpa glow berlebihan.
+$ Ilustrasi adegan untuk game cerita, rasio 9:16 tegak.
+$ ADEGAN: (isi sesuai daftar di bawah)
+
+| Nama file | Dipakai di | Lampiran | Isi bagian ADEGAN |
+| ilustrasi_raka_lantai.png | Bab 3, pilihan duduk diam | Raka | Raka duduk di lantai kamar kos yang sore dan sepi, bersandar ke kasur, memeluk lutut, menangis tanpa suara. Di sebelahnya tangan orang lain (wajah tidak terlihat) diletakkan pelan di bahunya. |
+| ilustrasi_minimarket.png | Bab 4 | Raka | Raka duduk di teras minimarket 24 jam dini hari, memeluk lutut, wajah lelah diterangi cahaya putih dari dalam toko. Botol air mineral belum dibuka di sebelahnya. Jalan gelap dan sepi. |
+| ilustrasi_video_call.png | Bab 5 | Raka, Ibu Raka | Dari belakang bahu Raka: HP bersandar di gelas di lantai kamar, layarnya menampilkan wajah Ibu Raka menangis haru dengan latar tumpukan toples kue. Tangan Raka meremas celana. |
+| ilustrasi_hari_pertama.png | Bab 5, pilihan catatan | Raka | Close-up tangan Raka memegang HP yang layarnya menampilkan aplikasi catatan berisi baris-baris angka (angka tidak terbaca). Wajah Raka di atasnya, tersenyum tipis dengan mata sembap. |
+| ending_pulih.png | Ending 1 | Raka | Raka tersenyum cerah di depan meja penuh toples kue kering di teras rumah kampung, memegang HP untuk memotret dagangan. Pagi hari, cahaya hangat. |
+| ending_terminal.png | Ending 2 | Raka | Raka di terminal bus pagi menenteng tas besar, menoleh ke belakang sambil tersenyum dan melambai. |
+| ending_kambuh.png | Ending 3 | Raka | Kamar gelap dini hari. Wajah Raka diterangi cahaya layar HP berwarna neon, ekspresi kosong. |
+| ending_kunjungan.png | Ending 5 | Raka | Raka berambut cepak dan lebih kurus duduk di ruang kunjungan, menunduk, tangan di atas meja. |
+
+# Langkah 6: Foto profil dan foto story
+
+Foto profil chat berbentuk persegi 1:1. Lampirkan lembar karakter untuk foto yang memuat tokoh.
+
+$ Pakai tokoh dari gambar lampiran, wajah dan baju harus sama persis. [GAYA] Ilustrasi gaya webtoon Indonesia. Garis outline hitam tegas dan bersih, pewarnaan cel shading 2 tingkat, warna cerah dan hangat. Tanpa tulisan, tanpa logo, tanpa watermark. Bukan foto, bukan 3D.
+$ Gambar untuk foto profil atau foto story di aplikasi chat, rasio 1:1.
+$ ISI: (isi sesuai daftar di bawah)
+
+| Nama file | Isi bagian ISI |
+| profil_raka.png | Raka selfie nyengir dengan dua jari peace, latar langit sore. |
+| profil_dinda.png | Dinda tersenyum sopan, latar dinding kantor polos, seperti foto profesional. |
+| profil_ojan.png | Bang Ojan nyengir sambil memegang kunci motor, latar motor modifikasi. |
+| profil_ibu.png | Ibu Raka tersenyum memegang toples kue, latar dapur sederhana. |
+| profil_bu_tini.png | Ibu kos 55 tahun berhijab kuning, senyum ramah, latar teras kos dengan pot tanaman. Tanpa lampiran. |
+| profil_grup_kos.png | Gambar bangunan kos dua lantai sederhana dari depan, siang hari. Tanpa lampiran. |
+| story_laptop.png | Layar laptop gelap di meja kamar malam hari, tangan memegang mouse, kaleng minuman energi. Tanpa tokoh. |
+| story_mi_instan.png | Tumpukan bungkus mi instan kosong di pojok kamar kos. Tanpa tokoh. |
+| story_langit.png | Langit malam kota dari atap kos, tiang listrik dan kabel kusut. Tanpa tokoh. |
+| foto_sma.png | Raka dan seorang teman (wajah teman tidak jelas, membelakangi atau terpotong) berseragam SMA putih abu-abu, tertawa di depan gerbang sekolah. Seperti foto lama yang agak pudar. |
+
+# Langkah 7: Sampul itch.io
+
+$ Pakai tokoh dari gambar lampiran, wajah dan baju harus sama persis. [GAYA] Ilustrasi gaya webtoon Indonesia. Garis outline hitam tegas dan bersih, pewarnaan cel shading 2 tingkat, ekspresi wajah kuat. Tanpa tulisan, tanpa logo, tanpa watermark. Bukan foto, bukan 3D.
+$ Gambar sampul game, rasio 16:9. Kamar kos gelap malam hari. Raka duduk di kasur menatap layar HP yang memancarkan cahaya neon ungu-hijau mencolok ke wajahnya. Di sisi kiri gambar, pintu kamar terbuka sedikit dan cahaya hangat kuning dari luar masuk, dengan siluet seseorang berdiri di pintu. Kontras antara cahaya neon dingin dan cahaya hangat. Sisakan ruang kosong di bagian atas untuk judul game.
+
+! Judul "Terjebak Judol" nanti ditambahkan lewat kode atau aplikasi desain, bukan dari Gemini, karena Gemini sering salah menulis huruf.
+
+# Cek setiap gambar sebelum disimpan
+
+* Wajah sama dengan lembar karakter? Tahi lalat Raka, kacamata Dinda, kumis Ojan.
+* Baju sama? Sandal jepit Raka beda warna, hijab bata Dinda.
+* Tidak ada tulisan, logo, atau angka yang terbaca? Hapus atau ulang kalau ada.
+* Jari tangan normal (lima jari)?
+* Tidak ada logo situs judi atau merek asli?
+* Latar tokoh benar-benar hijau polos tanpa bayangan?
+
+! Setelah semua gambar terkumpul di folder aset/mentah/, aku yang merapikan: menghapus latar hijau, memotong, mengecilkan ukuran untuk web, dan menyeragamkan warnanya kalau ada yang belang.
+
+# Daftar periksa
+
+| Jenis | Jumlah | Prioritas |
+| Lembar karakter | 4 | Wajib, paling pertama |
+| Raka setengah badan | 10 | Wajib |
+| Dinda setengah badan | 5 | Wajib |
+| Ojan setengah badan | 3 | Wajib |
+| Latar tempat | 11 | Wajib |
+| Ilustrasi khusus | 8 | Penting |
+| Foto profil dan story | 10 | Penting |
+| Sampul itch.io | 1 | Sebelum rilis |
+| Total | 52 | |
+
+! Untuk versi pertama (Prolog dan Bab 1), cukup: 4 lembar karakter, raka_biasa, raka_ketawa, raka_pamer, raka_defensif, raka_malu, ojan_nyengir, ojan_gugup, teras_kos_malam, warung_padang_siang, kamar_kamu_malam, profil_raka, profil_ojan, profil_grup_kos, dan story_laptop. Totalnya 18 gambar.
