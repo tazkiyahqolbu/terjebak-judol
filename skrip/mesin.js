@@ -66,7 +66,6 @@ window.TJ = window.TJ || {};
     tutupGerbang();
     gambarKotakMasuk();
     $("#v-chat").classList.remove("dibuka");
-    TJ.suara.putar("transisi");
   }
   function tutupKotakMasuk() {
     $("#v-chat").classList.add("dibuka");
@@ -80,7 +79,7 @@ window.TJ = window.TJ || {};
   }
   function ketuk() {
     if (sedangMengetik) { lewatiKetik = true; return; }
-    if (resolverKetuk) { const r = resolverKetuk; resolverKetuk = null; TJ.suara.putar("lanjut"); r(); }
+    if (resolverKetuk) { const r = resolverKetuk; resolverKetuk = null; r(); }
   }
   document.addEventListener("DOMContentLoaded", () => {
     $("#layar").addEventListener("click", (e) => {
@@ -98,7 +97,6 @@ window.TJ = window.TJ || {};
     for (let i = 0; i < teks.length; i++) {
       if (lewatiKetik) { el.textContent = teks; break; }
       el.textContent += teks[i];
-      if (i % 3 === 0 && teks[i] !== " ") TJ.suara.putar("ketik");
       await tunda(cfg.kecepatanKetik);
       if (t !== token) { sedangMengetik = false; throw BATAL; }
     }
@@ -245,10 +243,10 @@ window.TJ = window.TJ || {};
     await tunda(700);
   }
 
-  async function pesanKeluar(teks, t, foto) {
+  async function pesanKeluar(teks, t, foto, langsung = false) {
     await tungguGerbang(); cekToken(t);
     const input = $("#chat-input");
-    if (!foto) {
+    if (!foto && !langsung) {
       input.classList.add("mengisi");
       const isiTeks = ganti(teks);
       for (let i = 0; i <= isiTeks.length; i += 2) { input.textContent = isiTeks.slice(0, i); await tunda(12); cekToken(t); }
@@ -372,7 +370,6 @@ window.TJ = window.TJ || {};
         const input = $("#chat-input");
         input.textContent = "Ketuk untuk membalas…";
         input.classList.add("ajak");
-        TJ.suara.putar("ketik");
       }
       daftar.forEach((o, i) => {
         const b = document.createElement("button");
@@ -387,10 +384,10 @@ window.TJ = window.TJ || {};
             if (!K.pakaiDiamond(o.premium)) { b.classList.add("goyang"); setTimeout(() => b.classList.remove("goyang"), 400); kurangDiamond(o.premium); return; }
             UI.terbangDiamond(b, o.premium, true);
           }
-          TJ.suara.putar("pilih");
+          if (adeganAktif.mode !== "chat") TJ.suara.putar("pilih");
           [...wadah.querySelectorAll(".opsi")].forEach((x) => x.classList.add(x === b ? "terpilih" : "pudar"));
-          await tunda(320);
-          if (adeganAktif.mode === "chat") { tutupLaci(); await tunda(300); }
+          if (adeganAktif.mode === "chat") { tutupLaci(); await tunda(150); }
+          else await tunda(320);
           wadah.innerHTML = "";
           if (adeganAktif.mode === "chat") $("#chat-input").textContent = "Ketik pesan";
           pilih(o);
@@ -443,7 +440,7 @@ window.TJ = window.TJ || {};
   async function ucapkanPilihan(opsi, t) {
     if (opsi.aksi) return;
     const teks = teksUcapan(opsi);
-    if (adeganAktif.mode === "chat") await pesanKeluar(teks, t);
+    if (adeganAktif.mode === "chat") await pesanKeluar(teks, t, null, true);
     else if (adeganAktif.mode === "ketemu") await dialogVN(K.cerita.nama, TJ.tokoh.KAMU.warna, teks, false, t);
   }
 
@@ -560,17 +557,34 @@ window.TJ = window.TJ || {};
       else if (l.bantuan) { $("#chat-bantuan").classList.remove("tersembunyi"); }
       else if (l.catatan) {
         const p = document.createElement("p"); p.textContent = l.catatan; $("#catatan-isi").appendChild(p);
-        TJ.suara.putar("lanjut"); await tungguKetuk();
+        await tungguKetuk();
       } else if (l.selesai_bab) { K.data.babSelesai[l.selesai_bab] = true; K.selesaikanMisi(l.selesai_bab); K.simpan(); }
       else if (l.ke) throw { ke: l.ke };
       else if (l.ending) throw { ending: true };
     }
   }
 
+  let hariTerakhir = null;
+  const BULAN = { januari: "Jan", februari: "Feb", maret: "Mar", april: "Apr", mei: "Mei", juni: "Jun", juli: "Jul", agustus: "Agu", september: "Sep", oktober: "Okt", november: "Nov", desember: "Des" };
+  function lembarKalender(hari) {
+    // "Sabtu, 14 September" -> nama hari, tanggal, bulan
+    const m = String(hari || "").match(/^([^,]+),?\s*(\d+)?\s*(\w+)?/);
+    const nama = m?.[1] || hari || "", tgl = m?.[2] || "", bln = BULAN[(m?.[3] || "").toLowerCase()] || m?.[3] || "";
+    return `<div class="lembar"><i class="ring"></i><small>${bln}</small><b>${tgl || "&middot;"}</b><span>${nama}</span></div>`;
+  }
+
   async function kartuPindah(a, t) {
     const o = $("#o-pindah");
+    const gantiHari = a.hari && a.hari !== hariTerakhir;
+    const kal = $("#pindah-kalender");
+    if (gantiHari) {
+      kal.innerHTML = (hariTerakhir ? lembarKalender(hariTerakhir).replace('class="lembar"', 'class="lembar lama"') : "") + lembarKalender(a.hari).replace('class="lembar"', 'class="lembar baru"');
+      kal.classList.add("tampil");
+    } else kal.classList.remove("tampil");
+    o.classList.toggle("ganti-hari", !!gantiHari);
+    if (a.hari) hariTerakhir = a.hari;
     const tempat = a.mode === "chat" ? `Chat dengan ${TJ.kontak[a.kontak]?.nama || ""}` : a.mode === "kunci" ? "Layar HP-mu" : a.mode === "catatan" ? "Buku catatan Raka" : TJ.latar[a.latar]?.label || "";
-    $("#pindah-jam").textContent = [a.hari, a.jam].filter(Boolean).join(" · ") || "Beberapa saat kemudian";
+    $("#pindah-jam").textContent = (a.hari && a.hari !== hariTerakhir ? a.jam : [a.jam].filter(Boolean).join("")) || "Beberapa saat kemudian";
     $("#pindah-tempat").textContent = tempat;
     o.classList.remove("tersembunyi");
     void o.offsetWidth;
@@ -579,7 +593,8 @@ window.TJ = window.TJ || {};
     await tunda(450);
     cekToken(t);
     siapkanLayar(a);
-    await Promise.race([tunda(1400), new Promise((r) => { o.onclick = r; })]);
+    if (gantiHari) { setTimeout(() => TJ.suara.putar("lanjut"), 500); }
+    await Promise.race([tunda(gantiHari ? 2300 : 1400), new Promise((r) => { o.onclick = r; })]);
     o.classList.remove("tampil");
     await tunda(450);
     o.classList.add("tersembunyi");
@@ -627,6 +642,7 @@ window.TJ = window.TJ || {};
   async function mainkanDari(id) {
     const t = ++token;
     resolverKetuk = null;
+    hariTerakhir = null;
     babAktif = cariBab(id);
     let i = indeksAdegan(id);
     try {

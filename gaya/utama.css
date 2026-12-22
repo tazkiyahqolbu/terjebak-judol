@@ -396,3 +396,19 @@ body:not(.demo) .demo-saja { display: none !important; }
 /* Ruang untuk meter kedekatan di bawah HUD */
 .chat-kepala { padding-top: 86px; }
 .kotak-masuk { padding-top: 82px; }
+
+/* Kalender sobek saat ganti hari */
+.kalender { display: none; position: relative; width: 120px; height: 132px; margin: 0 auto 18px; }
+.kalender.tampil { display: block; }
+.lembar { position: absolute; inset: 0; background: #fffdf7; border: 3px solid var(--tinta); border-radius: 10px; box-shadow: 4px 4px 0 #000; text-align: center; overflow: hidden; color: var(--tinta); }
+.lembar small { display: block; background: var(--merah); color: #fff; font: 400 14px var(--judul); letter-spacing: .06em; padding: 7px 0 5px; border-bottom: 3px solid var(--tinta); }
+.lembar b { display: block; font: 400 52px/1 var(--judul); margin-top: 8px; }
+.lembar span { display: block; font: 700 14px var(--tangan); margin-top: 2px; }
+.lembar .ring { position: absolute; top: -2px; left: 50%; width: 46px; height: 8px; transform: translateX(-50%); border-left: 3px solid var(--tinta); border-right: 3px solid var(--tinta); }
+.lembar.baru { z-index: 1; }
+.lembar.lama { z-index: 2; transform-origin: 50% 0; }
+#o-pindah.tampil .lembar.lama { animation: sobek 1s cubic-bezier(.5, 0, .7, .4) .75s forwards; }
+#o-pindah.tampil .lembar.baru b { animation: tanggal-muncul .5s ease 1.35s both; }
+@keyframes sobek { 0% { transform: none; } 25% { transform: rotate(-4deg) translateY(4px); } 100% { transform: translate(-40px, 260px) rotate(-38deg); opacity: 0; } }
+@keyframes tanggal-muncul { from { transform: scale(.6); opacity: 0; } }
+#o-pindah { align-content: center; gap: 0; }
