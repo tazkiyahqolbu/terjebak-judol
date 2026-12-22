@@ -176,7 +176,7 @@ window.TJ = window.TJ || {};
 
   async function pesanMasuk(langkah, t) {
     const isi = $("#chat-isi");
-    const tunggu = cfg.jedaMengetikMin + Math.min(1800, (langkah.t || "").length * cfg.jedaMengetikPerHuruf);
+    const tunggu = cfg.jedaMengetikMin + Math.min(2600, (langkah.t || "").length * cfg.jedaMengetikPerHuruf);
     const ind = document.createElement("div");
     ind.className = "mengetik"; ind.innerHTML = "<i></i><i></i><i></i>";
     isi.appendChild(ind); isi.scrollTop = isi.scrollHeight;
@@ -189,7 +189,7 @@ window.TJ = window.TJ || {};
     ind.remove(); status.textContent = statusLama;
     catatBalon({ tipe: "masuk", s: langkah.s, t: langkah.t, foto: langkah.foto, jam: adeganAktif.jam });
     TJ.suara.putar("notif");
-    await tunda(250);
+    await tunda(700);
   }
 
   async function pesanKeluar(teks, t, foto) {
@@ -204,7 +204,7 @@ window.TJ = window.TJ || {};
     input.textContent = "Ketik pesan"; input.classList.remove("mengisi");
     catatBalon({ tipe: "keluar", t: teks, foto, jam: adeganAktif.jam });
     TJ.suara.putar("kirim");
-    await tunda(350);
+    await tunda(800);
   }
 
   // ================= KETEMU =================
@@ -327,11 +327,35 @@ window.TJ = window.TJ || {};
     });
   }
 
+  // Label kecil setiap kali poin berubah, supaya pemain tahu efek pilihannya.
+  const LABEL_POIN = {
+    KP: [(n) => `Raka makin percaya +${n}`, (n) => `Raka jadi defensif ${n}`],
+    DM: [(n) => `Dorongan main Raka naik +${n}`, (n) => `Dorongan main Raka turun ${n}`],
+    MR: [(n) => `Mental Raka membaik +${n}`, (n) => `Mental Raka memburuk ${n}`],
+    KL: [(n) => `Keluarga makin dekat +${n}`, (n) => `Keluarga makin jauh ${n}`],
+    UT: [(n) => `Utang Raka bertambah ${n} jt`, (n) => `Utang Raka berkurang ${-n} jt`],
+    UANG: [(n) => `Uangmu +${n} rb`, (n) => `Uangmu ${n} rb`],
+  };
+  const BAIK = { KP: 1, DM: -1, MR: 1, KL: 1, UT: -1, UANG: 1 };
   function umpanBalik(perubahan, opsi) {
-    if (perubahan.KP > 0) UI.toast("Raka akan mengingat itu.", "baik");
-    else if (perubahan.KP < 0) UI.toast("Raka tidak suka itu.", "buruk");
-    if (opsi?.premium) UI.toast("Jalan cerita khusus terbuka.", "emas");
+    let jeda = 0;
+    for (const [k, n] of Object.entries(perubahan || {})) {
+      if (!n || !LABEL_POIN[k]) continue;
+      const teks = LABEL_POIN[k][n > 0 ? 0 : 1](n);
+      const jenis = Math.sign(n) === BAIK[k] ? "baik" : "buruk";
+      setTimeout(() => UI.toast(teks, jenis), jeda);
+      jeda += 350;
+    }
+    if (opsi?.premium) setTimeout(() => UI.toast("Jalan cerita khusus terbuka.", "emas"), jeda);
+    perbaruiMeter(perubahan?.KP);
     UI.perbaruiPoin();
+  }
+  function perbaruiMeter(ubahKP) {
+    const c = K.cerita, m = $("#meter-kp");
+    if (!c) return;
+    const isi = m.querySelector(".meter-isi");
+    isi.innerHTML = Array.from({ length: 10 }, (_, i) => `<i class="${i < c.poin.KP ? "isi" : ""}"></i>`).join("");
+    if (ubahKP) { m.classList.remove("naik", "turun"); void m.offsetWidth; m.classList.add(ubahKP > 0 ? "naik" : "turun"); }
   }
 
   async function ucapkanPilihan(opsi, t) {
@@ -416,27 +440,27 @@ window.TJ = window.TJ || {};
       else if (l.n !== undefined || l.notif_ketemu) {
         const teks = l.n ?? l.notif_ketemu;
         if (mode === "ketemu") await dialogVN("", "", teks, true, t);
-        else if (mode === "chat") { catatBalon({ tipe: "sistem", t: teks }); await tunda(900); }
+        else if (mode === "chat") { catatBalon({ tipe: "sistem", t: teks }); await tunda(1800); }
         else { const el = $("#kunci-teks"); el.textContent = ganti(teks); $("#kunci-petunjuk").classList.add("tampil"); await tungguKetuk(); $("#kunci-petunjuk").classList.remove("tampil"); el.textContent = ""; }
       } else if (l.s) {
         if (mode === "chat") await pesanMasuk(l, t);
         else if (mode === "ketemu") {
           if (TJ.tokoh[l.s]?.sprite) aturTokoh(l.s, l.e);
           await dialogVN(TJ.tokoh[l.s]?.nama, TJ.tokoh[l.s]?.warna, l.t, false, t);
-        } else { tambahNotif({ dari: TJ.tokoh[l.s]?.nama, t: l.t, tokoh: l.s }); await tunda(900); }
+        } else { tambahNotif({ dari: TJ.tokoh[l.s]?.nama, t: l.t, tokoh: l.s }); await tunda(1700); }
       } else if (l.k !== undefined) {
         if (mode === "chat") await pesanKeluar(l.k, t);
         else if (mode === "ketemu") await dialogVN(K.cerita.nama, TJ.tokoh.KAMU.warna, l.k, false, t);
-      } else if (l.notif) { tambahNotif(l.notif); await tunda(950); }
+      } else if (l.notif) { tambahNotif(l.notif); await tunda(1700); }
       else if (l.foto) {
         if (l.s === "KAMU") await pesanKeluar("", t, l.foto);
         else { await pesanMasuk({ s: l.s, t: "", foto: l.foto }, t); }
       } else if (l.sistem) {
-        if (mode === "chat") { catatBalon({ tipe: "sistem", t: l.sistem }); await tunda(900); }
+        if (mode === "chat") { catatBalon({ tipe: "sistem", t: l.sistem }); await tunda(1600); }
         else if (mode === "ketemu") await dialogVN("", "", l.sistem, true, t);
       } else if (l.pilih) await jalankanPilihan(l, t);
       else if (l.jika !== undefined) await jalankanLangkah(K.syarat(l.jika) ? l.maka || [] : l.lain || [], t);
-      else if (l.efek) { K.terapkanEfek(l.efek); UI.perbaruiPoin(); }
+      else if (l.efek) umpanBalik(K.terapkanEfek(l.efek));
       else if (l.flag) K.setFlag(l.flag);
       else if (l.latar) siapkanKetemu({ ...adeganAktif, latar: l.latar });
       else if (l.tokoh !== undefined) aturTokoh(l.tokoh, l.e);
@@ -460,15 +484,29 @@ window.TJ = window.TJ || {};
     }
   }
 
+  async function kartuPindah(a, t) {
+    const o = $("#o-pindah");
+    const tempat = a.mode === "chat" ? `Chat dengan ${TJ.kontak[a.kontak]?.nama || ""}` : a.mode === "kunci" ? "Layar HP-mu" : a.mode === "catatan" ? "Buku catatan Raka" : TJ.latar[a.latar]?.label || "";
+    $("#pindah-jam").textContent = [a.hari, a.jam].filter(Boolean).join(" · ") || "Beberapa saat kemudian";
+    $("#pindah-tempat").textContent = tempat;
+    o.classList.remove("tersembunyi");
+    TJ.suara.putar("transisi");
+    await Promise.race([tunda(1700), new Promise((r) => { o.onclick = r; })]);
+    o.classList.add("tersembunyi");
+    cekToken(t);
+  }
+
   async function mainkanAdegan(a, t) {
     adeganAktif = a;
     perbaruiHud();
-    TJ.suara.putar("transisi");
+    $("#meter-kp").classList.toggle("tersembunyi", a.mode === "catatan");
+    perbaruiMeter();
+    await kartuPindah(a, t);
     if (a.mode === "kunci") siapkanKunci(a);
     else if (a.mode === "chat") siapkanChat(a);
     else if (a.mode === "catatan") { UI.tampilkan("v-catatan"); $("#catatan-isi").innerHTML = ""; }
     else siapkanKetemu(a);
-    await tunda(450);
+    await tunda(700);
     await jalankanLangkah(a.langkah, t);
     if (a.mode === "kunci" || a.mode === "chat") {
       // Beri jeda di akhir adegan supaya pemain sempat membaca.

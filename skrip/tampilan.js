@@ -58,7 +58,7 @@ window.TJ = window.TJ || {};
       t.className = `toast ${jenis}`;
       t.textContent = teks;
       $("#toast-wadah").appendChild(t);
-      setTimeout(() => t.remove(), 2900);
+      setTimeout(() => t.remove(), 3800);
     },
 
     perbaruiDiamond(perubahan = 0) {
