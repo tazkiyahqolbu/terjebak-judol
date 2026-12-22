@@ -26,7 +26,7 @@ TJ.cerita = [
     id: "p1", batin: "Akhirnya pindah juga. Sekos sama Raka, sahabatku dari SMA.", mode: "kunci", jam: "21.47", hari: "Sabtu, 14 September",
     langkah: [
       { bab: { nomor: "Prolog", judul: "Notifikasi" } },
-      N("Malam pertama di kos baru. Kardus belum kubuka semua, kasur masih bau plastik."),
+      N("Malam pertama di kos baru. Kardus masih numpuk di pojok, kasurnya masih bau plastik."),
       { notif: { dari: "Kabar Kini", ikon: "📰", t: "Perputaran dana judi online di Indonesia tembus ratusan triliun rupiah. [judul & angka resmi menyusul]" } },
       { notif: { dari: "+62 812-xxxx-3310", ikon: "✉️", t: "SELAMAT!! Anda dapat BONUS NEW MEMBER 100%. Daftar sekarang, klik link!!" } },
       { notif: { dari: "Kabar Kini", ikon: "📰", t: "Pelajar dan mahasiswa termasuk kelompok yang paling banyak terpapar judi online. [sumber resmi menyusul]" } },
@@ -36,12 +36,12 @@ TJ.cerita = [
         pilih: {
           judul: "Ada SMS promo nyelip. Mau diapain?",
           opsi: [
-            { t: "Hapus SMS-nya", aksi: true, flag: "saring_spam", balas: [N("Kuhapus. Notif lain masih numpuk.")] },
+            { t: "Hapus SMS-nya", aksi: true, flag: "saring_spam", balas: [N("Kuhapus. Belum sempat lega, notif lain udah numpuk lagi.")] },
             {
               t: "Buka link-nya", aksi: true, efek: { klik_iklan: 1 },
               balas: [
                 { iklan: { judul: "BONUS NEW MEMBER 100%", teks: "Deposit 10RB langsung MAXWIN!! 🔥🔥 Ribuan member sudah JP hari ini!" } },
-                N("Langsung kututup. Tapi sejak itu, iklan kayak gitu makin sering nongol di HP-ku."),
+                N("Buru-buru kututup. Tapi sejak malam itu, iklan sejenis makin rajin nongol di HP-ku."),
               ],
             },
             { t: "Abaikan, buka chat Raka", aksi: true, balas: [] },
@@ -68,10 +68,10 @@ TJ.cerita = [
     ],
   },
   {
-    id: "p3", batin: "Aku turun ke teras. Raka udah nunggu di sana.", mode: "ketemu", latar: "teras_kos_malam", jam: "21.55",
+    id: "p3", batin: "Aku turun lewat tangga yang lampunya kedap-kedip. Raka udah nunggu di teras.", mode: "ketemu", latar: "teras_kos_malam", jam: "21.55",
     langkah: [
       N("Raka bersandar di tiang teras. Kaus pudar, sandal jepit beda warna kiri-kanan. Senyumnya masih sama kayak waktu SMA."),
-      R("Akhirnya! Sekos lagi kita. Kayak zaman PKL dulu.", "ketawa"),
+      R("Akhirnya nyampe juga lu! Serumah lagi kita, kayak pas PKL dulu.", "ketawa"),
       R("Nyokap lu nangis nggak pas lu berangkat?", "biasa"),
       {
         pilih: {
@@ -82,7 +82,7 @@ TJ.cerita = [
           ],
         },
       },
-      N("Pintu kamar sebelah terbuka. Seorang pria berumur tiga puluhan keluar sambil menggaruk perut, HP di tangan."),
+      N("Pintu kamar sebelah kebuka. Keluar cowok umur tiga puluhan, kaus singlet, satu tangan garuk perut, satu lagi megang HP."),
       O("Wih, anak baru! Raka, ini temen lu yang dari kampung itu?", "nyengir"),
       R("Iya, Bang. Ini [Nama].", "biasa"),
       O("Sip. Eh Ka, ntar malem jam sebelas ya. Jam gacor.", "nyengir"),
@@ -95,7 +95,7 @@ TJ.cerita = [
             { t: "Diam saja", aksi: true },
             {
               t: "Perhatikan layar HP Bang Ojan", aksi: true, premium: 20, flag: "tahu_awal",
-              balas: [O("...", "gugup"), N("Sekilas aku lihat layarnya: gambar buah, angka muter, tulisan besar MAXWIN. Bang Ojan langsung mengunci HP-nya.")],
+              balas: [O("...", "gugup"), N("Sekilas kelihatan layarnya: buah-buahan berputar, angka berkedip, tulisan MAXWIN gede-gede. Bang Ojan buru-buru mengunci HP.")],
             },
           ],
         },
@@ -105,7 +105,7 @@ TJ.cerita = [
     ],
   },
   {
-    id: "p4", batin: "Udah hampir tengah malam. Raka masih chat.", mode: "chat", kontak: "raka", jam: "23.58",
+    id: "p4", batin: "Udah mau tengah malam. Baru mau merem, Raka chat lagi.", mode: "chat", kontak: "raka", jam: "23.58",
     langkah: [
       R("btw makasih ya lu mau ngekos di sini bareng gw"),
       R("seneng aja ada temen sekampung. kadang di sini sepi banget"),
@@ -121,9 +121,9 @@ TJ.cerita = [
     ],
   },
   {
-    id: "p5", batin: "Tengah malam aku kebangun.", mode: "kunci", jam: "02.13", hari: "Minggu, 15 September",
+    id: "p5", batin: "Jam dua pagi. Entah kenapa aku kebangun.", mode: "kunci", jam: "02.13", hari: "Minggu, 15 September",
     langkah: [
-      N("Aku kebangun gara-gara haus."),
+      N("Aku kebangun, tenggorokan kering. Pas ngambil minum, layar HP-ku nyala."),
       { notif: { dari: "Raka", ikon: "🟢", t: "sedang online", tokoh: "RAKA" } },
       { notif: { dari: "Promo Malam", ikon: "🎰", t: "Deposit 10rb, bonus 50rb. Khusus malam ini!" } },
       { selesai_bab: "prolog" },
@@ -151,7 +151,7 @@ TJ.cerita = [
   {
     id: "b1_2", batin: "Siangnya dia beneran nraktir. Aku masih penasaran duitnya dari mana.", mode: "ketemu", latar: "warung_padang_siang", jam: "12.20",
     langkah: [
-      N("Meja kayu, kipas angin muter pelan. Raka pesan dua lauk sekaligus. Biasanya dia cuma berani satu."),
+      N("Kipas angin di pojok warung muter malas. Raka nunjuk rendang, terus ayam pop juga. Padahal biasanya dia mikir lama cuma buat milih satu lauk."),
       R("Semalem gue menang lima ratus rebu.", "pamer"),
       R("Iseng doang, sumpah. Depositnya cuma dua puluh rebu.", "ketawa"),
       {
@@ -161,12 +161,12 @@ TJ.cerita = [
             { t: "\"Menang dari apa? Judi online?\"", balas: [R("Ya... namanya hiburan. Bukan judi-judi amat lah. Cuma slot.", "malu")] },
             {
               t: "\"Ka, itu judol. Berhenti sekarang sebelum kebablasan.\"", salah: true, efek: { KP: -2, DM: 1 },
-              balas: [N("Raka meletakkan sendoknya."), R("Yaelah. Baru juga duduk udah diceramahin. Kayak ibu-ibu komplek lu.", "defensif")],
+              balas: [N("Sendok Raka berhenti di udara, lalu ditaruh pelan ke piring."), R("Yaelah. Baru juga duduk udah diceramahin. Kayak ibu-ibu komplek lu.", "defensif")],
               balik: { t: "\"Sori, sori. Gue kaget aja. Makan dulu deh.\"", efek: { KP: 1 }, balas: [R("...Iya, iya. Abisin tuh perkedel.", "biasa")] },
             },
             {
               t: "\"Wih. Terus duitnya lu pake buat apa?\"", premium: 20, efek: { KP: 1 }, flag: "motif_ibu",
-              balas: [R("Sebagian gue kirim ke ibu. Biar ibu nggak usah ngutang ke warung lagi.", "lega"), N("Raka tersenyum kecil."), R("Pertama kali gue bisa kirim duit ke rumah, tau.", "lega")],
+              balas: [R("Sebagian gue kirim ke ibu. Biar ibu nggak usah ngutang ke warung lagi.", "lega"), N("Raka senyum. Kecil, kayak malu sendiri."), R("Pertama kali gue bisa kirim duit ke rumah, tau.", "lega")],
             },
             {
               t: "\"Itu yang Bang Ojan bilang jam gacor, ya?\"", syarat: "f.tahu_awal", efek: { DM: -1 }, flag: "sumber_ojan",
@@ -181,14 +181,14 @@ TJ.cerita = [
           opsi: [
             { t: "\"Janji, ya?\"", efek: { KP: 1 }, flag: "janji_sejuta", balas: [R("Janji. Sumpah pramuka.", "ketawa")] },
             { t: "\"Semua orang juga ngomongnya gitu, Ka.\"", efek: { KP: -1, DM: -1 }, balas: [R("Gue bukan semua orang.", "defensif")] },
-            { t: "\"Yaudah. Eh, statistik lu dosennya siapa?\"", balas: [R("Pak Harun. Killer. Udah, jangan bahas, nafsu makan gue ilang.", "capek")] },
+            { t: "\"Yaudah. Eh, statistik lu dosennya siapa?\"", balas: [R("Pak Harun. Killer. Udah ah, jangan dibahas. Nafsu makan gue ilang.", "capek")] },
           ],
         },
       },
     ],
   },
   {
-    id: "b1_3", batin: "Malamnya grup kos rame.", mode: "chat", kontak: "grup_kos", jam: "20.31",
+    id: "b1_3", batin: "Malamnya grup kos mendadak rame. Bang Ojan lagi pamer.", mode: "chat", kontak: "grup_kos", jam: "20.31",
     langkah: [
       { foto: "wd_ojan", s: "OJAN" },
       { s: "OJAN", t: "malem ini rezeki anak soleh. siapa mau diajarin, japri 😎" },
@@ -201,7 +201,7 @@ TJ.cerita = [
             { t: "bang jangan ngajak ngajak lah. ini grup kos", efek: { KP: -1, DM: -1 }, balas: [{ s: "OJAN", t: "yaelah anak baru udah sok suci" }, { sistem: "Raka japri kamu: \"santai aja napa\"" }] },
             {
               t: "Japri Bang Ojan: \"bang, emang beneran untung terus?\"", premium: 20, flag: "rahasia_ojan",
-              balas: [{ sistem: "Chat pribadi dengan Bang Ojan" }, { s: "OJAN", t: "untung mah kadang. tapi yg pasti tiap ada yg daftar lewat link gw, gw dapet komisi" }, { s: "OJAN", t: "utang gw aja 8 juta, makanya nyari temen. jangan bilang raka ya" }],
+              balas: [{ sistem: "Chat pribadi dengan Bang Ojan" }, { s: "OJAN", t: "untung mah kadang. tapi yg pasti tiap ada yg daftar lewat link gw, gw dapet komisi" }, { s: "OJAN", t: "utang gw aja 8 juta. makanya gw nyari orang buat daftar. jangan bilang raka ya" }],
             },
           ],
         },
@@ -209,7 +209,7 @@ TJ.cerita = [
     ],
   },
   {
-    id: "b1_4", batin: "Jam segini story Raka masih muncul.", mode: "kunci", jam: "03.12", hari: "Senin, 16 September",
+    id: "b1_4", batin: "Jam tiga pagi. Story Raka baru aja diunggah.", mode: "kunci", jam: "03.12", hari: "Senin, 16 September",
     langkah: [
       { notif: { dari: "Story Raka", ikon: "🖼️", t: "Foto layar laptop di kamar gelap, tulisannya \"dikit lagi\"", tokoh: "RAKA", foto: "story_laptop" } },
       { notif: { dari: "Promo Malam", ikon: "🎰", t: "Akun kamu dapat FREEBET 25rb. Klaim sekarang!" } },
@@ -217,7 +217,7 @@ TJ.cerita = [
         pilih: {
           opsi: [
             { t: "Abaikan", aksi: true },
-            { t: "Klaim freebet", aksi: true, efek: { klik_iklan: 1 }, balas: [{ iklan: { judul: "FREEBET 25RB AKTIF!", teks: "Saldo bonus masuk! Main sekarang sebelum hangus dalam 59:59 ⏰" } }, N("Kututup. Duitku aman, tapi iklannya makin sering datang.")] },
+            { t: "Klaim freebet", aksi: true, efek: { klik_iklan: 1 }, balas: [{ iklan: { judul: "FREEBET 25RB AKTIF!", teks: "Saldo bonus masuk! Main sekarang sebelum hangus dalam 59:59 ⏰" } }, N("Kututup. Saldoku nggak kepotong sepeser pun. Tapi besoknya, iklan serupa datang lebih sering.")] },
             { t: "Balas story Raka: \"dikit lagi apaan? tidur woi\"", aksi: true, efek: { KP: 1 }, balas: [{ notif: { dari: "Raka", ikon: "💬", t: "wkwk iya iya. 5 menit lagi", tokoh: "RAKA" } }] },
           ],
         },
@@ -228,7 +228,7 @@ TJ.cerita = [
 
   // ================= BAB 2 =================
   {
-    id: "b2_1", batin: "Dari pagi Raka susah dihubungi.", mode: "chat", kontak: "raka", jam: "13.04",
+    id: "b2_1", batin: "Dari pagi chatku nggak dibales. Kelas pun dia nggak masuk.", mode: "chat", kontak: "raka", jam: "13.04",
     langkah: [
       { bab: { nomor: "Bab 2", judul: "Balik Modal" } },
       { k: "ka, lu masuk kelas pagi?", jam: "08.05", belumDibaca: true },
@@ -272,14 +272,14 @@ TJ.cerita = [
   {
     id: "b2_2", batin: "Malamnya aku mampir ke kamar Raka. Lampunya mati.", mode: "ketemu", latar: "kamar_raka_gelap", jam: "22.40",
     langkah: [
-      N("Lampu kamar mati. Satu-satunya cahaya berasal dari laptop. Bungkus mi instan menumpuk di pojok. Mata Raka merah."),
+      N("Kamar gelap. Cuma layar laptop yang nyala, bikin muka Raka kebiruan. Bungkus mi instan numpuk di pojok. Matanya merah, kayak belum tidur dua hari."),
       R("Lagi rungkad, bro. Sial terus dari kemarin.", "capek"),
       { jika: "f.janji_sejuta", maka: [R("Iya, gue tau gue janji berhenti di sejuta. Tapi sejutanya kan belum dapet.", "defensif")] },
       R("Gue cuma perlu balik modal. Abis itu udah, gue uninstall.", "capek"),
       {
         pilih: {
           opsi: [
-            { t: "\"Udahan aja sekarang. Anggep aja duitnya buat bayar pelajaran.\"", efek: { DM: -1, MR: -1 }, balas: [R("Bayar pelajaran apaan? Itu duit ibu gue!", "defensif"), N("Raka terdiam, kaget sama omongannya sendiri."), { tokoh: "RAKA", e: "sedih" }] },
+            { t: "\"Udahan aja sekarang. Anggep aja duitnya buat bayar pelajaran.\"", efek: { DM: -1, MR: -1 }, balas: [R("Bayar pelajaran apaan? Itu duit ibu gue!", "defensif"), N("Raka langsung diam. Kayak baru dengar omongannya sendiri."), { tokoh: "RAKA", e: "sedih" }] },
             {
               t: "\"Coba kita itung. Total udah keluar berapa?\"", efek: { KP: 1, DM: -2, MR: -1 }, flag: "catatan_kalah",
               balas: [N("Raka buka catatan di HP dan mulai ngetik angka. Makin lama makin pelan."), R("...Tiga koma delapan juta. Gue kira nggak nyampe segini.", "kaget")],
@@ -287,8 +287,8 @@ TJ.cerita = [
             { t: "\"Yaudah, main sekali lagi aja. Abis itu beneran udah.\"", efek: { KP: 1, DM: 2 }, flag: "ikut_mendukung", balas: [R("Nah, gitu dong. Temen sejati.", "pamer")] },
             {
               t: "\"Lu bego apa gimana sih?\"", salah: true, efek: { KP: -3, MR: -1 },
-              balas: [N("Raka menutup laptopnya keras."), R("Keluar.", "defensif")],
-              balik: { t: "\"Gue marah karena gue peduli, Ka. Bukan karena gue nganggep lu bego.\"", efek: { KP: 2 }, balas: [N("Lama diam."), R("...Duduk. Jangan berdiri di pintu kayak satpam.", "malu")] },
+              balas: [N("Raka nutup laptop sampai bunyi brak."), R("Keluar.", "defensif")],
+              balik: { t: "\"Gue marah karena gue peduli, Ka. Bukan karena gue nganggep lu bego.\"", efek: { KP: 2 }, balas: [N("Hening lama. Cuma kipas angin yang bunyi."), R("...Duduk. Jangan berdiri di pintu kayak satpam.", "malu")] },
             },
             {
               t: "Ceritakan soal komisi Bang Ojan", aksi: true, premium: 40, syarat: "f.rahasia_ojan", efek: { KP: 1, DM: -2 }, flag: "jauhi_ojan",
@@ -296,7 +296,7 @@ TJ.cerita = [
             },
             {
               t: "\"Ka, di judi yang pasti untung cuma bandarnya. Bukan lu.\"", premium: 40, syarat: "!f.rahasia_ojan", efek: { KP: 1, DM: -2 }, flag: "jauhi_ojan",
-              balas: [R("...", "malu"), R("Bang Ojan juga bilang gitu sih dulu. Terus dia tetep main.", "sedih"), R("Gue nggak mau kayak dia.", "sedih")],
+              balas: [R("...", "malu"), R("Bang Ojan dulu juga pernah ngomong gitu. Tapi dia tetep main.", "sedih"), R("Gue nggak mau kayak dia.", "sedih")],
             },
           ],
         },
@@ -304,7 +304,7 @@ TJ.cerita = [
     ],
   },
   {
-    id: "b2_3", batin: "Pagi-pagi ada chat dari nomor yang nggak kukenal.", mode: "chat", kontak: "ibu", jam: "06.15",
+    id: "b2_3", batin: "Subuh-subuh ada chat dari nomor yang nggak kusimpan. Foto profilnya ibu-ibu berkerudung.", mode: "chat", kontak: "ibu", jam: "06.15",
     langkah: [
       I("Assalamualaikum Nak [Nama]. Ini ibunya Raka."),
       I("Raka sehat? Telpon ibu jarang diangkat."),
@@ -363,7 +363,7 @@ TJ.cerita = [
   {
     id: "b3_2", batin: "Sorenya aku langsung ke kamar Raka.", mode: "ketemu", latar: "kamar_raka_kosong", jam: "16.45",
     langkah: [
-      N("Meja Raka kosong. Laptopnya tidak ada. Raka duduk di lantai, bersandar ke kasur."),
+      N("Meja Raka kosong. Laptop yang biasanya nyala sampai subuh udah nggak ada. Raka duduk di lantai, punggungnya nyender ke kasur."),
       R("Gue jual. Buat nutup pinjol yang satunya.", "capek"),
       R("Kemarin UTS gue juga nggak dateng. Kesiangan. Atau... ya, nggak sanggup aja ke kampus.", "sedih"),
       {
@@ -382,7 +382,7 @@ TJ.cerita = [
             { t: "\"Gue bantu cicil, deh.\"", efek: { UANG: -200, UT: -0.2, KP: 2, DM: 1 }, flag: "bantu_cicil", balas: [R("Serius? Lu emang... makasih banget.", "lega")] },
             {
               t: "Duduk di sebelahnya. Tidak bilang apa-apa", aksi: true, premium: 40, efek: { KP: 3, MR: 1 }, flag: "raka_terbuka",
-              balas: [{ ilustrasi: "raka_lantai" }, N("Lama hening. Lalu bahu Raka mulai bergetar."), R("Gue capek, [Nama].", "nangis"), R("Tiap kalah, gue pengen main lagi. Biar lupa kalahnya.", "nangis"), R("Bego banget, kan?", "nangis"), { ilustrasi: null }],
+              balas: [{ ilustrasi: "raka_lantai" }, N("Kami diam lama. Terus bahu Raka mulai gemetar."), R("Gue capek, [Nama].", "nangis"), R("Tiap kalah, gue pengen main lagi. Biar lupa kalahnya.", "nangis"), R("Bego banget, kan?", "nangis"), { ilustrasi: null }],
             },
           ],
         },
@@ -390,7 +390,7 @@ TJ.cerita = [
     ],
   },
   {
-    id: "b3_3", batin: "Malamnya, giliran orang lain yang nyari Raka.", mode: "chat", kontak: "dinda", jam: "19.10",
+    id: "b3_3", batin: "Malamnya ada orang lain yang nyari Raka. Kali ini lewat aku.", mode: "chat", kontak: "dinda", jam: "19.10",
     langkah: [
       D("Halo, kamu temennya Raka kan? Aku Dinda, sepupunya."),
       D("Raka pinjem duit ke aku 2 juta, katanya buat bayar kos."),
@@ -410,7 +410,7 @@ TJ.cerita = [
   {
     id: "b3_4", batin: "Besok sorenya aku ketemu Kak Dinda.", mode: "ketemu", latar: "kafe_kantor", jam: "17.20", syarat: "f.ketemu_dinda",
     langkah: [
-      N("Kak Dinda datang masih pakai seragam kantor. Kopinya dibiarkan dingin."),
+      N("Kak Dinda datang masih pakai seragam kantor, ID card belum dilepas. Kopi pesanannya nggak disentuh sampai dingin."),
       D("Jadi beneran judi?", "kaget"),
       D("Ya Allah, Raka...", "kecewa"),
       D("Aku pengen nampar dia, jujur. Tapi kalau aku dateng marah-marah, dia pasti kabur.", "marah"),
@@ -418,10 +418,10 @@ TJ.cerita = [
         pilih: {
           opsi: [
             { t: "\"Makanya, Kak. Kita ngomong bareng. Aku yang buka, Kakak yang dengerin dulu.\"", efek: { KL: 1 }, flag: "rencana_bareng", balas: [D("Oke. Aku coba tahan emosi.", "biasa")] },
-            { t: "\"Kakak marahin aja. Biar dia kapok.\"", efek: { KL: 1, KP: -1 }, balas: [D("Pasti. Anak itu harus dengar.", "marah")] },
+            { t: "\"Kakak marahin aja. Biar dia kapok.\"", efek: { KL: 1, KP: -1 }, balas: [D("Pasti. Sekali-kali anak itu emang harus dimarahin.", "marah")] },
             {
               t: "\"Kak, Raka main karena dia ngerasa harus nanggung ibunya sendirian.\"", premium: 20, syarat: "f.motif_ibu || f.motif_keluarga", efek: { KL: 2 }, flag: "dinda_paham",
-              balas: [N("Kak Dinda lama diam."), D("Dia nggak pernah minta tolong. Dari kecil gitu.", "nangis")],
+              balas: [N("Kak Dinda lama nggak ngomong. Matanya lari ke luar jendela."), D("Dia nggak pernah minta tolong. Dari kecil gitu.", "nangis")],
             },
           ],
         },
@@ -429,7 +429,7 @@ TJ.cerita = [
     ],
   },
   {
-    id: "b3_5", batin: "Seharian Raka hilang dari chat.", mode: "kunci", jam: "23.11", hari: "Jumat, 20 September",
+    id: "b3_5", batin: "Seharian Raka nggak kelihatan. Kamarnya juga dikunci.", mode: "kunci", jam: "23.11", hari: "Jumat, 20 September",
     langkah: [
       { notif: { dari: "Admin Cuan Harian", ikon: "💰", t: "Lagi butuh duit kak? Gabung jadi agen, komisi harian, kerja dari HP." } },
       { notif: { dari: "Raka", ikon: "⚪", t: "terakhir dilihat 2 jam lalu", tokoh: "RAKA" } },
@@ -463,7 +463,7 @@ TJ.cerita = [
             {
               t: "Dukung Kak Dinda: \"Kak Dinda bener, Ka.\"", salah: true, efek: { KP: -2, KL: 2 },
               balas: [R("Oh. Jadi kalian sekongkol.", "defensif")],
-              balik: { t: "\"Kita di sini bukan buat ngehakimin lu. Kita di sini karena takut kehilangan lu.\"", efek: { KP: 2 }, balas: [N("Raka menunduk."), R("...Lanjut.", "malu")] },
+              balik: { t: "\"Kita di sini bukan buat ngehakimin lu. Kita di sini karena takut kehilangan lu.\"", efek: { KP: 2 }, balas: [N("Raka menunduk."), R("...Oke. Gue dengerin.", "malu")] },
             },
             { t: "Tengahi: \"Udah. Kita bahas cara keluarnya, bukan salah siapa.\"", efek: { KP: 1, KL: 1, DM: -1 }, balas: [{ s: "DINDA", t: "...Oke. Kamu bener.", e: "biasa" }] },
             {
@@ -474,7 +474,7 @@ TJ.cerita = [
           ],
         },
       },
-      { jika: "p.KP < 6", maka: [N("Raka berdiri tiba-tiba, menyambar jaketnya, dan pergi tanpa bilang apa-apa."), { tokoh: null }, { ke: "b4_3" }] },
+      { jika: "p.KP < 6", maka: [N("Kursi Raka bergeser kasar. Dia nyambar jaket dan pergi tanpa nengok."), { tokoh: null }, { ke: "b4_3" }] },
       R("...Gue nggak tau harus mulai dari mana.", "sedih"),
       { s: "DINDA", t: "Kita mulai pelan-pelan. Bareng.", e: "lega" },
       { ke: "b4_4" },
@@ -507,7 +507,7 @@ TJ.cerita = [
     id: "b4_4", batin: "Aku nyari dia ke mana-mana. Ketemu di teras minimarket.", mode: "ketemu", latar: "teras_minimarket", jam: "01.15",
     langkah: [
       { ilustrasi: "minimarket" },
-      N("Raka duduk di teras minimarket, memeluk lutut. Di sebelahnya sebotol air mineral yang belum dibuka."),
+      N("Raka duduk di teras minimarket, meluk lutut. Di sebelahnya ada sebotol air mineral, segelnya belum dibuka."),
       { jika: "f.cari_bareng", maka: [N("Kak Dinda ikut datang, berdiri agak jauh, ngasih kami ruang.")] },
       { ilustrasi: null },
       R("Gue udah hapus aplikasinya tiga kali.", "capek"),
@@ -516,13 +516,13 @@ TJ.cerita = [
       {
         pilih: {
           opsi: [
-            { t: "\"Lu nggak harus sembuh sendirian. Ada konselor di kampus. Gue temenin.\"", efek: { KP: 1 }, balas: [{ jika: "p.KP >= 6", maka: [{ flag: "cari_bantuan" }, R("...Konselor? Emang mereka ngurusin yang kayak gini?", "kaget"), K("Ngurusin. Dan lu nggak bakal sendirian di sana.")], lain: [R("Ntar mereka laporin ke kampus. Nggak lah.", "defensif")] }] },
+            { t: "\"Lu nggak harus sembuh sendirian. Ada konselor di kampus. Gue temenin.\"", efek: { KP: 1 }, balas: [{ jika: "p.KP >= 6", maka: [{ flag: "cari_bantuan" }, R("...Konselor? Emang mereka ngurusin yang kayak gini?", "kaget"), K("Ngurusin. Gue anter, gue tungguin di luar.")], lain: [R("Ntar mereka laporin ke kampus. Nggak lah.", "defensif")] }] },
             { t: "\"Mulai besok, tiap malem HP lu gue pegang.\"", efek: { DM: -2, KP: -1 }, flag: "pegang_hp", balas: [R("...Kayak anak SD aja gue. Tapi... oke.", "malu")] },
             { t: "\"Ayo bilang ke ibu lu. Bareng gue.\"", efek: { KL: 2 }, balas: [{ jika: "f.keluarga_tahu", maka: [{ efek: { KP: 1 } }, R("Kak Dinda juga bilang gitu. ...Iya. Udah waktunya.", "sedih")], lain: [{ efek: { KP: -1 } }, R("Jangan. Ibu bisa sakit kalau tau.", "defensif")] }] },
             {
               t: "Ceritakan rahasiamu sendiri: Om kamu dulu habis-habisan karena judi", aksi: true, premium: 60, efek: { KP: 3, DM: -2, MR: 1 }, flag: ["cari_bantuan", "cerita_om"],
               balas: [
-                K("Rumah nenek gue dijual gara-gara Om gue, Ka. Dia juga bilang cuma iseng. Juga bilang tinggal balik modal."),
+                K("Rumah nenek gue dijual gara-gara om gue, Ka. Dulu dia juga bilang cuma iseng. Terus bilang tinggal balik modal."),
                 K("Gue nggak mau liat itu kejadian lagi. Apalagi ke lu."),
                 { jika: "p.klik_iklan >= 1", maka: [K("Gue juga sempet kegoda klik iklannya, tau. Gampang banget.")] },
                 R("...Lu nggak pernah cerita.", "kaget"),
@@ -561,10 +561,10 @@ TJ.cerita = [
         jika: "f.keluarga_tahu || f.lapor_dinda || p.KL >= 6",
         maka: [
           { ilustrasi: "video_call" },
-          N("HP Raka bersandar di gelas. Wajah ibunya memenuhi layar, di belakangnya tumpukan toples kue."),
+          N("HP Raka disandarin ke gelas. Wajah ibunya memenuhi layar, di belakangnya toples-toples kue berjejer."),
           { ilustrasi: null },
           R("Bu... Raka mau ngomong. Tapi Ibu jangan marah, ya.", "sedih"),
-          N("Raka bercerita. Tangannya meremas celana."),
+          N("Raka mulai cerita. Suaranya pelan, tangannya meremas ujung celana."),
           I("(lama diam) Nak."),
           I("Uang bisa dicari. Kamu jangan hilang."),
           {
@@ -586,15 +586,15 @@ TJ.cerita = [
     langkah: [
       N("Semuanya terasa lebih ringan. Kami makan martabak di lantai kamar."),
       R("Martabak paling enak se-kota nih. Sumpah.", "ketawa"),
-      N("Lalu HP Raka berbunyi."),
+      N("Terus HP Raka bunyi."),
       { iklan: { judul: "KANGEN KAMU! 💜", teks: "Deposit 10rb bonus 50rb. Khusus member lama, malam ini saja!" } },
-      N("Raka menatap layar. Lama."),
+      N("Raka natap layar. Lama banget."),
       { tokoh: "RAKA", e: "kaget" },
       {
         pilih: {
           judul: "Ini penentuannya.",
           opsi: [
-            { t: "\"Ka.\"", balas: [{ jika: "p.KP >= 8", maka: [{ efek: { DM: -3 } }, N("Raka menarik napas. Dia menghapus notifikasinya, lalu memblokir nomornya."), R("Makasih udah manggil.", "lega")], lain: [N("Raka tidak menoleh.")] }] },
+            { t: "\"Ka.\"", balas: [{ jika: "p.KP >= 8", maka: [{ efek: { DM: -3 } }, N("Raka narik napas panjang. Notifnya dia hapus, nomornya dia blokir."), R("Makasih udah manggil.", "lega")], lain: [N("Raka nggak nengok. Jempolnya udah gerak.")] }] },
             { t: "Ambil HP-nya", aksi: true, balas: [{ jika: "f.pegang_hp", maka: [{ efek: { DM: -2 } }, R("Iya, iya. Kan udah janji.", "malu")], lain: [{ efek: { KP: -2 } }, R("Woi! Balikin!", "defensif")] }] },
             { t: "\"Mau begadang? Kita main game beneran aja. Yang nggak pake duit.\"", efek: { DM: -1 }, balas: [R("...Boleh. Tapi gue yang pilih game-nya.", "biasa")] },
             { t: "Diam. Lihat apa yang dia lakukan", aksi: true },
@@ -635,7 +635,7 @@ TJ.adeganEnding = {
   kambuh: {
     mode: "kunci", jam: "02.47", hari: "Seminggu kemudian",
     langkah: [
-      N("Semuanya terlihat baik. Raka kembali ke kampus, kembali bercanda di grup."),
+      N("Kelihatannya semua baik-baik aja. Raka balik ngampus, balik ngelawak di grup."),
       { notif: { dari: "Notifikasi di HP Raka", ikon: "✅", t: "Deposit berhasil." } },
     ],
   },
