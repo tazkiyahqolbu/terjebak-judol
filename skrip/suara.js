@@ -9,12 +9,12 @@ window.TJ = window.TJ || {};
   const terakhir = {};
   // Beberapa efek memakai file yang sama dengan nada berbeda (semua tetap file asli Kenney).
   const berkas = { masuk: "kirim" };
-  const berkasLain = { kalimat: "aset/suara/efek_kalimat.ogg" };
+  const berkasLain = {};
   const nada = { masuk: 0.78 };
 
   // Suara suasana & musik latar. Sumber & lisensi: aset/suara/suasana/sumber.txt, aset/suara/musik/sumber.txt
-  const SUASANA = { jangkrik: "jangkrik_malam.mp3", jalan: "jalan_raya.ogg", warung: "warung_ramai.ogg", hujan: "hujan_teras.ogg" };
-  const MUSIK = { pembuka: "piano_cahaya_pertama.mp3", sedih: "ingin_pulang.mp3", hangat: "hal_kecil.ogg" };
+  const SUASANA = { jangkrik: "jangkrik_malam.mp3", jalan: "jalan_raya.wav", warung: "warung_ramai.mp3", hujan: "hujan_teras.mp3" };
+  const MUSIK = { pembuka: "piano_cahaya_pertama.mp3", sedih: "ingin_pulang.mp3", hangat: "hal_kecil.mp3" };
 
   // Diputar lewat Web Audio: loop tanpa celah (ujung & awal di-crossfade), masuk/keluar pelan.
   let ctx = null;
@@ -24,7 +24,9 @@ window.TJ = window.TJ || {};
     if (ctx.state === "suspended") ctx.resume().catch(() => {});
     return ctx;
   }
-  document.addEventListener("pointerdown", () => { if (ctx && ctx.state === "suspended") ctx.resume(); });
+  // iPhone: buka kunci audio di ketukan pertama, dan tetap bunyi walau tombol senyap aktif.
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+  ["pointerdown", "touchend", "click"].forEach((ev) => document.addEventListener(ev, () => { if (ctx && ctx.state === "suspended") ctx.resume(); }, { passive: true }));
   async function muat(url) {
     if (buffer[url]) return buffer[url];
     const c = konteks();
@@ -85,7 +87,7 @@ window.TJ = window.TJ || {};
       terakhir[nama] = kini;
       try {
         let a = cache[nama];
-        if (!a) { a = new Audio(berkasLain[nama] || `aset/suara/efek_${berkas[nama] || nama}.ogg`); cache[nama] = a; }
+        if (!a) { a = new Audio(berkasLain[nama] || `aset/suara/efek_${berkas[nama] || nama}.wav`); cache[nama] = a; }
         const klon = a.cloneNode();
         klon.volume = volume[nama] ?? 0.4;
         klon.playbackRate = nama === "ketik" ? 0.95 + Math.random() * 0.15 : (nada[nama] || 1);

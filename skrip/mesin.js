@@ -12,6 +12,7 @@ window.TJ = window.TJ || {};
   let lewatiKetik = false;
   let adeganAktif = null;
   let babAktif = "Prolog";
+  let adeganSebelumnya = false;
   let tokohTampil = { kode: null, e: null };
 
   // Warna tokoh pengganti selama gambar sprite belum ada.
@@ -304,7 +305,8 @@ window.TJ = window.TJ || {};
         lama.querySelector(".tp-kepala").classList.add("lompat");
       }
     };
-    img.src = `aset/gambar/tokoh/${info.sprite}_${ekspresi}.png`;
+    // Ekspresi tanpa gambar sendiri memakai gambar yang paling mirip (lihat alias di data/tokoh.js).
+    img.src = `aset/gambar/tokoh/${info.sprite}_${info.alias?.[ekspresi] || ekspresi}.png`;
   }
 
   function buatPengganti(kode, e) {
@@ -509,7 +511,8 @@ window.TJ = window.TJ || {};
     UI.bukaPanel((p) => {
       p.insertAdjacentHTML("beforeend", `<h2>Kamu tidak sendirian</h2>
         <p class="sub">Kalau kamu atau temanmu sedang kesulitan karena judi online, utang, atau merasa ingin menyakiti diri sendiri, bicaralah dengan orang yang kamu percaya dan cari bantuan profesional.</p>
-        <div class="kartu"><h3>Layanan bantuan</h3><ul><li>Nomor layanan kesehatan jiwa resmi: <i>[diisi & dicek sebelum rilis]</i></li><li>Layanan konseling kampus atau puskesmas terdekat</li><li>Kanal resmi pelaporan situs judi online dan pinjol ilegal: <i>[diisi & dicek sebelum rilis]</i></li></ul></div>`);
+        ${TJ.bantuanHTML()}
+        <p class="catatan-kecil">Kalau ada bahaya langsung terhadap nyawa, hubungi 112.</p>`);
     });
   }
 
@@ -562,7 +565,16 @@ window.TJ = window.TJ || {};
       else if (l.catatan) {
         const p = document.createElement("p"); p.textContent = l.catatan; $("#catatan-isi").appendChild(p);
         await tungguKetuk();
-      } else if (l.selesai_bab) { K.data.babSelesai[l.selesai_bab] = true; K.selesaikanMisi(l.selesai_bab); K.simpan(); }
+      } else if (l.selesai_bab) {
+        K.data.babSelesai[l.selesai_bab] = true; K.selesaikanMisi(l.selesai_bab); K.simpan();
+        // Jeda dukungan, sekali per permainan.
+        const c = K.cerita;
+        if ((cfg.jedaDukungSetelah || []).includes(l.selesai_bab) && !c.jedaDukung?.[l.selesai_bab]) {
+          c.jedaDukung = { ...(c.jedaDukung || {}), [l.selesai_bab]: true }; K.simpan();
+          await tunda(600); cekToken(t);
+          await TJ.menu.jedaDukung(l.selesai_bab); cekToken(t);
+        }
+      }
       else if (l.ke) throw { ke: l.ke };
       else if (l.ending) throw { ending: true };
     }
@@ -591,19 +603,23 @@ window.TJ = window.TJ || {};
     $("#pindah-jam").textContent = (a.hari && a.hari !== hariTerakhir ? a.jam : [a.jam].filter(Boolean).join("")) || "Beberapa saat kemudian";
     $("#pindah-tempat").textContent = tempat;
     $("#pindah-batin").textContent = a.batin ? ganti(a.batin) : "";
+    // Beri napas dulu setelah kalimat terakhir, baru layar menggelap pelan.
+    if (adeganSebelumnya) await tunda(900);
+    cekToken(t);
     o.classList.remove("tersembunyi");
     void o.offsetWidth;
     o.classList.add("tampil");
     TJ.suara.putar("transisi");
-    await tunda(450);
+    await tunda(1050);
     cekToken(t);
     siapkanLayar(a);
     if (gantiHari) { setTimeout(() => TJ.suara.putar("lanjut"), 500); }
     const lama = (gantiHari ? 2300 : 1400) + (a.batin ? Math.min(3200, a.batin.length * 45) : 0);
     await Promise.race([tunda(lama), new Promise((r) => { o.onclick = r; })]);
     o.classList.remove("tampil");
-    await tunda(450);
+    await tunda(1050);
     o.classList.add("tersembunyi");
+    adeganSebelumnya = true;
     cekToken(t);
   }
 
@@ -662,6 +678,7 @@ window.TJ = window.TJ || {};
     const t = ++token;
     resolverKetuk = null;
     hariTerakhir = null;
+    adeganSebelumnya = false;
     babAktif = cariBab(id);
     let i = indeksAdegan(id);
     try {
@@ -702,8 +719,45 @@ window.TJ = window.TJ || {};
     K.simpan();
     const a = { id: `ending_${kunci}`, ...TJ.adeganEnding[kunci] };
     babAktif = "Ending";
-    try { await mainkanAdegan(a, t); } catch (s) { if (s === BATAL) return; throw s; }
+    try { await mainkanAdegan(a, t); await tampilkanPenutup(t); } catch (s) { if (s === BATAL) return; throw s; }
     TJ.menu.tampilkanEnding(kunci);
+  }
+
+  // Penutup: layar gelap, kalimat diketik pelan satu per satu. Ketuk untuk mempercepat / lanjut.
+  async function tampilkanPenutup(t) {
+    const o = document.createElement("div");
+    o.className = "penutup-akhir";
+    o.innerHTML = `<div class="penutup-isi"></div><span class="pembuka-ketuk">ketuk untuk lanjut</span><button class="pembuka-lewati">Lewati</button>`;
+    $("#layar").appendChild(o);
+    TJ.suara.suasana(null);
+    TJ.suara.musik("pembuka", 0.14);
+    const isi = o.querySelector(".penutup-isi");
+    let lewati = false, cepat = false, lanjut = null;
+    o.querySelector(".pembuka-lewati").onclick = (e) => { e.stopPropagation(); lewati = true; if (lanjut) lanjut(); };
+    o.onclick = () => { if (lanjut) lanjut(); else cepat = true; };
+    try {
+      await tunda(900);
+      for (const kalimat of TJ.penutup) {
+        if (lewati) break;
+        cekToken(t);
+        const p = document.createElement("p");
+        isi.appendChild(p);
+        cepat = false;
+        for (let i = 1; i <= kalimat.length; i++) {
+          if (cepat || lewati) { p.textContent = kalimat; break; }
+          p.textContent = kalimat.slice(0, i);
+          await tunda(/[.,:]/.test(kalimat[i - 1]) ? 260 : 34);
+        }
+        // Sisakan tiga kalimat terakhir di layar supaya tidak penuh.
+        [...isi.children].slice(0, -3).forEach((el) => el.classList.add("redup"));
+        if (lewati) break;
+        await new Promise((r) => { lanjut = r; setTimeout(r, 2600 + kalimat.length * 25); });
+        lanjut = null;
+      }
+    } finally {
+      o.classList.add("pudar");
+      setTimeout(() => o.remove(), 800);
+    }
   }
 
   async function mainkanRahasia() {
