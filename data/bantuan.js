@@ -43,16 +43,16 @@ TJ.bantuan = [
 // Teks penutup setelah ending, diketik pelan satu per satu.
 TJ.penutup = [
   "Ini cuma cerita. Raka nggak pernah ada.",
-  `Tapi sepanjang 2025, PPATK mencatat ${TJ.fakta.penyetor2025} orang di Indonesia menyetor uang ke judi online.`,
+  `Tapi sepanjang 2025, PPATK mencatat ${TJ.fakta.penyetor2025} orang di Indonesia nyetor uang ke judi online.`,
   `Uang yang berputar: ${TJ.fakta.perputaran2025}. Dari ${TJ.fakta.transaksi2025} kali transaksi.`,
-  "Di balik angka sebesar itu, ada kamar-kamar kos yang lampunya mati sampai subuh. Ada ibu yang nanya \"udah makan, Nak?\" dan dijawab bohong.",
-  "Dan hampir semuanya mulai dari kalimat yang sama: cuma iseng.",
-  "Kalau kamu sedang di posisi Raka: kamu bukan orang bego. Mesin itu memang dibuat supaya rumahnya yang selalu menang, bukan kamu.",
-  "Berhenti nggak harus langsung sempurna. Hapus aplikasinya, jatuh lagi, hapus lagi. Hari ke-1 tetap hitungan. Hari ke-1 yang kesekian kali juga.",
-  "Ceritakan ke satu orang. Satu aja cukup. Beban yang dibagi dua nggak pernah seberat yang dipikul sendirian.",
-  "Kalau kamu sedang di posisi aku: jangan pergi. Kadang yang dia butuhin bukan ceramah, tapi seseorang yang duduk di sebelahnya dan nggak beranjak.",
-  "Mungkin ada Raka di sekitarmu. Atau mungkin, Raka itu kamu.",
-  "Dan kalau iya, pintunya belum terkunci.",
+  "Di balik angka itu ada kamar kos yang lampunya mati sampai subuh. Ada ibu yang nanya \"udah makan, Nak?\" dan dijawab bohong.",
+  "Banyak yang mulainya dari kalimat yang sama: cuma iseng.",
+  "Kalau kamu lagi di posisi Raka: kamu bukan orang bego. Permainannya memang dibuat supaya bandar yang menang.",
+  "Berhentinya nggak harus langsung berhasil. Hapus aplikasinya. Kalau jatuh lagi, hapus lagi. Mulai dari hari ke-1 lagi juga nggak apa-apa.",
+  "Ceritain ke satu orang dulu. Satu aja cukup buat mulai.",
+  "Kalau kamu di posisi aku: jangan pergi. Kadang dia nggak butuh diceramahin, cuma butuh ditemenin.",
+  "Mungkin ada Raka di sekitarmu. Mungkin juga Raka itu kamu.",
+  "Kalau iya, masih belum terlambat.",
 ];
 
 // Kartu bantuan dalam HTML (dipakai di panel bantuan dan layar ending).

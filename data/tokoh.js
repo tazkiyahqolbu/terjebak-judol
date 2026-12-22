@@ -73,10 +73,10 @@ TJ.foto = {
 };
 
 TJ.ending = {
-  pelaku: { judul: "Dari Korban Jadi Pelaku", nomor: 5, penutup: "Judol tidak cuma mengambil uang. Dia juga mengubah korban jadi perekrut berikutnya." },
-  menjauh: { judul: "Menjauh", nomor: 4, penutup: "Kadang orang yang paling butuh ditolong adalah yang paling keras menolak." },
-  pulih: { judul: "Pulih", nomor: 1, penutup: "Dia tidak sembuh dalam semalam. Tapi dia tidak sendirian." },
-  pahit: { judul: "Pulih tapi Pahit", nomor: 2, penutup: "Tidak semua yang hilang bisa kembali. Tapi Raka masih ada." },
-  kambuh: { judul: "Kambuh", nomor: 3, penutup: "Berhenti itu bukan sekali. Tapi setiap hari." },
+  pelaku: { judul: "Dari Korban Jadi Pelaku", nomor: 5, penutup: "Judol nggak cuma ngambil duit. Korbannya bisa dijadiin pencari korban baru." },
+  menjauh: { judul: "Menjauh", nomor: 4, penutup: "Kadang yang paling butuh ditolong justru yang paling keras nolak." },
+  pulih: { judul: "Pulih", nomor: 1, penutup: "Butuh waktu lama, dan dia nggak ngejalaninnya sendirian." },
+  pahit: { judul: "Pulih tapi Pahit", nomor: 2, penutup: "Nggak semuanya bisa balik. Tapi Raka masih ada." },
+  kambuh: { judul: "Kambuh", nomor: 3, penutup: "Berhenti sekali ternyata belum cukup. Besoknya harus berhenti lagi." },
   rahasia: { judul: "Dari Mata Raka", nomor: 6, penutup: "Kalau lu baca ini, makasih udah nggak pergi." },
 };

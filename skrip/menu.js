@@ -217,13 +217,13 @@ window.TJ = window.TJ || {};
 
   // ---------- pembuka cerita: beberapa kalimat batin, lalu menulis nama di buku penghuni kos ----------
   const KALIMAT_PEMBUKA = [
-    "Katanya, kota ini nggak pernah benar-benar tidur.",
-    "Bus terakhir nurunin aku di pinggir jalan besar. Gerimis. Lampu jalannya kuning redup, persis kayak di film-film sedih.",
-    "Di tas: baju seadanya, rendang titipan Ibu, dan alamat kos dari seseorang yang dulu duduk sebangku denganku.",
-    "Dia yang ketawanya paling keras se-angkatan. Yang selalu bilang, \"Santai, semua bisa diatur.\"",
-    "Di chat, dia selalu bilang baik-baik aja. Pakai emoji ketawa, kayak payung yang sengaja dibuka lebar biar nggak ada yang lihat bajunya basah.",
-    "Dan aku percaya. Kayak orang yang percaya langit cerah, padahal awan hitam udah ngumpul di balik gedung.",
-    "Waktu itu aku belum tahu, ada orang yang tenggelam tanpa teriak. Airnya naik pelan-pelan, sejengkal demi sejengkal, dan dia kira itu cuma genangan.",
+    "Orang bilang kota ini nggak pernah tidur.",
+    "Bus terakhir nurunin aku di pinggir jalan. Udah malam, gerimis pula.",
+    "Aku cuma bawa tas isi baju, rendang dari Ibu, sama alamat kos dari teman sebangkuku waktu SMA.",
+    "Raka. Anaknya paling berisik seangkatan. Apa-apa dijawab, \"Santai, bisa diatur.\"",
+    "Sebelum berangkat aku sempat nanya, di sana dia gimana. \"Aman, santai aja 😂\" katanya.",
+    "Dari dulu dia emang begitu. Jadi aku percaya.",
+    "Aku belum tahu kalau dia lagi nggak aman sama sekali. Dia sendiri juga belum mau ngaku.",
   ];
 
   function bukaPembuka() {
