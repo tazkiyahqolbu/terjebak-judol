@@ -3,7 +3,7 @@ window.TJ = window.TJ || {};
 
 (function () {
   const cache = {};
-  const volume = { naik: 0.32, turun: 0.3, kalimat: 0.16, masuk: 0.5, notif: 0.3, kirim: 0.25, lanjut: 0.18, ketik: 0.08, pilih: 0.28, transisi: 0.22, diamond: 0.35, salah: 0.25, iklan: 0.3, judul: 0.3 };
+  const volume = { naik: 0.32, turun: 0.3, kalimat: 0.16, masuk: 0.5, notif: 0.3, kirim: 0.25, lanjut: 0.18, ketik: 0.08, pilih: 0.28, transisi: 0.14, diamond: 0.35, salah: 0.25, iklan: 0.3, judul: 0.3 };
   // Jeda minimum (ms) sebelum suara yang sama boleh diputar lagi, supaya tidak terdengar berulang-ulang.
   const jedaMin = { naik: 600, turun: 600, kalimat: 120, masuk: 250, notif: 1500, kirim: 500, transisi: 1200, pilih: 300, diamond: 600, ketik: 120, iklan: 1500 };
   const terakhir = {};

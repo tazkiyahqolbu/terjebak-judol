@@ -245,7 +245,6 @@ window.TJ = window.TJ || {};
       setTimeout(() => {
         teks.textContent = KALIMAT_PEMBUKA[i];
         teks.classList.add("tampil");
-        if (i > 0) TJ.suara.putar("kalimat");
         setTimeout(() => { siap = true; }, 700);
       }, i === 0 ? 900 : 450);
     };
