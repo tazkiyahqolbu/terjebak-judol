@@ -107,8 +107,8 @@ TJ.cerita = [
   {
     id: "p4", mode: "chat", kontak: "raka", jam: "23.58",
     langkah: [
-      R("btw makasih ya udah mau satu kos"),
-      R("seneng aja ada temen dari rumah. kadang di sini sepi banget"),
+      R("btw makasih ya lu mau ngekos di sini bareng gw"),
+      R("seneng aja ada temen sekampung. kadang di sini sepi banget"),
       {
         pilih: {
           opsi: [
