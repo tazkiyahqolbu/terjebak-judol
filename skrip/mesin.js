@@ -746,6 +746,7 @@ window.TJ = window.TJ || {};
         for (let i = 1; i <= kalimat.length; i++) {
           if (cepat || lewati) { p.textContent = kalimat; break; }
           p.textContent = kalimat.slice(0, i);
+          if (kalimat[i - 1] !== " ") TJ.suara.putar("ketik");
           await tunda(/[.,:]/.test(kalimat[i - 1]) ? 260 : 34);
         }
         // Sisakan tiga kalimat terakhir di layar supaya tidak penuh.
