@@ -413,3 +413,9 @@ body:not(.demo) .demo-saja { display: none !important; }
 @keyframes tanggal-muncul { from { transform: scale(.6); opacity: 0; } }
 #o-pindah { align-content: center; gap: 0; }
 .balon .centang.abu { color: #9a9a9a; }
+
+/* Suara batin pemain di kartu pindah adegan */
+.pindah-batin { max-width: 290px; margin: 18px auto 0; font: italic 600 16px/1.55 var(--tangan); color: var(--kertas); opacity: 0; transform: translateY(6px); transition: opacity .6s ease .55s, transform .6s ease .55s; }
+.pindah-batin:empty { display: none; }
+#o-pindah.tampil .pindah-batin { opacity: .92; transform: none; }
+.pindah-batin::before { content: "\201C"; } .pindah-batin::after { content: "\201D"; }

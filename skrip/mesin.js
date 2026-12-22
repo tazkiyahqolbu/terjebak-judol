@@ -587,6 +587,7 @@ window.TJ = window.TJ || {};
     const tempat = a.mode === "chat" ? `Chat dengan ${TJ.kontak[a.kontak]?.nama || ""}` : a.mode === "kunci" ? "Layar HP-mu" : a.mode === "catatan" ? "Buku catatan Raka" : TJ.latar[a.latar]?.label || "";
     $("#pindah-jam").textContent = (a.hari && a.hari !== hariTerakhir ? a.jam : [a.jam].filter(Boolean).join("")) || "Beberapa saat kemudian";
     $("#pindah-tempat").textContent = tempat;
+    $("#pindah-batin").textContent = a.batin ? ganti(a.batin) : "";
     o.classList.remove("tersembunyi");
     void o.offsetWidth;
     o.classList.add("tampil");
@@ -595,7 +596,8 @@ window.TJ = window.TJ || {};
     cekToken(t);
     siapkanLayar(a);
     if (gantiHari) { setTimeout(() => TJ.suara.putar("lanjut"), 500); }
-    await Promise.race([tunda(gantiHari ? 2300 : 1400), new Promise((r) => { o.onclick = r; })]);
+    const lama = (gantiHari ? 2300 : 1400) + (a.batin ? Math.min(3200, a.batin.length * 45) : 0);
+    await Promise.race([tunda(lama), new Promise((r) => { o.onclick = r; })]);
     o.classList.remove("tampil");
     await tunda(450);
     o.classList.add("tersembunyi");
