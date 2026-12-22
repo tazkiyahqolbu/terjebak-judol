@@ -23,13 +23,13 @@ const N = (t) => ({ n: t });
 TJ.cerita = [
   // ================= PROLOG =================
   {
-    id: "p1", musik: null, batin: "Akhirnya pindah juga. Sekos sama Raka, sahabatku dari SMA.", mode: "kunci", jam: "21.47", hari: "Sabtu, 14 September",
+    id: "p1", musik: null, batin: "Kos baru. Kota baru. Hidup baru. Katanya sih gitu.", mode: "kunci", jam: "21.47", hari: "Sabtu, 14 September",
     langkah: [
       { bab: { nomor: "Prolog", judul: "Notifikasi" } },
       N("Malam pertama di kos baru. Kardus masih numpuk di pojok, kasurnya masih bau plastik."),
-      { notif: { dari: "Kabar Kini", ikon: "📰", t: "Perputaran dana judi online di Indonesia tembus ratusan triliun rupiah. [judul & angka resmi menyusul]" } },
+      { notif: { dari: "Kabar Kini", ikon: "📰", t: "PPATK: perputaran dana judi online sepanjang 2024 capai Rp359,81 triliun." } },
       { notif: { dari: "+62 812-xxxx-3310", ikon: "✉️", t: "SELAMAT!! Anda dapat BONUS NEW MEMBER 100%. Daftar sekarang, klik link!!" } },
-      { notif: { dari: "Kabar Kini", ikon: "📰", t: "Pelajar dan mahasiswa termasuk kelompok yang paling banyak terpapar judi online. [sumber resmi menyusul]" } },
+      { notif: { dari: "Kabar Kini", ikon: "📰", t: "Jutaan orang tercatat menyetor uang ke situs judi online. Banyak di antaranya anak muda." } },
       { notif: { dari: "@rejeki.malam88", ikon: "📩", t: "kak, lagi gacor nih malam ini. mampir yuk 🔥" } },
       { notif: { dari: "Raka", ikon: "💬", t: "WOI udah nyampe kos belum??", tokoh: "RAKA" } },
       {
@@ -101,6 +101,9 @@ TJ.cerita = [
         },
       },
       O("Yaudah, gue cabut dulu. Selamat datang di kos paling adem se-kecamatan!", "nyengir"),
+      { tokoh: "RAKA", e: "biasa" },
+      R("Udah, masuk sana. Beresin kamar lu. Ntar gue chat.", "biasa"),
+      N("Raka balik ke kamarnya. Sebelum pintunya ketutup, sempat kulihat layar HP-nya nyala terang di tangan."),
       { tokoh: null },
     ],
   },
@@ -146,6 +149,8 @@ TJ.cerita = [
           ],
         },
       },
+      R("jam 12 ya. warung padang depan kampus"),
+      R("jangan telat. gw udah laper dari subuh"),
     ],
   },
   {
@@ -185,6 +190,8 @@ TJ.cerita = [
           ],
         },
       },
+      N("Raka yang bayar. Dompetnya tebal, isinya lembaran merah semua. Aku cuma bisa ngeliatin."),
+      R("Santai. Rezeki mah dibagi.", "pamer"),
     ],
   },
   {
@@ -301,6 +308,8 @@ TJ.cerita = [
           ],
         },
       },
+      R("Udah, lu tidur sana. Besok kuliah pagi, kan?", "capek"),
+      N("Aku balik ke kamar lewat tengah malam. Dari balik dinding, masih kedengeran bunyi klik pelan dari kamar Raka."),
     ],
   },
   {
@@ -326,6 +335,7 @@ TJ.cerita = [
           ],
         },
       },
+      I("Ibu doain kalian berdua sehat ya, Nak. Jangan lupa makan."),
     ],
   },
   {
@@ -387,6 +397,7 @@ TJ.cerita = [
           ],
         },
       },
+      N("Sore itu nggak ada yang beres. Kami cuma duduk di lantai, sampai azan magrib kedengeran dari musala ujung gang."),
     ],
   },
   {
@@ -405,6 +416,7 @@ TJ.cerita = [
           ],
         },
       },
+      D("Tolong jagain dia ya. Aku kenal Raka dari kecil. Dia nggak gini."),
     ],
   },
   {
@@ -426,6 +438,8 @@ TJ.cerita = [
           ],
         },
       },
+      D("Minggu ini kita ajak dia ketemu. Bertiga.", "biasa"),
+      N("Kak Dinda pamit duluan. Sebelum pergi, dia bilang pelan, \"Makasih ya, udah nggak ninggalin dia.\""),
     ],
   },
   {
@@ -445,6 +459,7 @@ TJ.cerita = [
       { s: "BU_TINI", t: "Mas Raka, kos sudah telat 2 bulan ya. Tolong segera, Ibu juga butuh 🙏" },
       { s: "OJAN", t: "siap bu, nanti saya ingetin raka 🙏" },
       { sistem: "Raka keluar dari grup." },
+      { s: "BU_TINI", t: "Lho, Mas Raka kok keluar? 😟" },
     ],
   },
   {
@@ -533,6 +548,7 @@ TJ.cerita = [
         },
       },
       R("...Temenin gue, ya.", "lega"),
+      N("Kami jalan pulang berdua. Nggak ada yang ngomong. Tapi kali ini diamnya nggak berat."),
       { selesai_bab: "bab4" },
     ],
   },
@@ -552,6 +568,7 @@ TJ.cerita = [
           ],
         },
       },
+      R("nanti malem gw mau nelpon ibu. lu di kamar gw aja ya"),
     ],
   },
   {
@@ -579,6 +596,8 @@ TJ.cerita = [
         ],
         lain: [N("Raka nelepon ibunya sendirian di luar kamar. Aku cuma dengar suaranya dari jauh, pelan, putus-putus."), R("(dari luar) ...iya, Bu. Raka baik-baik aja.", "sedih")],
       },
+      N("Telepon ditutup. Raka lama natap layar yang udah gelap. Terus dia narik napas, panjang, kayak baru selesai lari jauh."),
+      R("Laper. Martabak, yuk. Gue yang beli, pake duit jajan. Duit beneran.", "lega"),
     ],
   },
   {
