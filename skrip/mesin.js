@@ -74,7 +74,7 @@ window.TJ = window.TJ || {};
     latar.innerHTML = "";
     const img = new Image();
     img.onerror = () => img.remove();
-    img.src = "aset/gambar/latar/kamar_kamu_malam.png";
+    img.src = "aset/gambar/latar/kamar_kamu_malam.jpg";
     latar.appendChild(img);
   }
 
@@ -237,7 +237,11 @@ window.TJ = window.TJ || {};
     const img = new Image();
     img.alt = info.nama;
     const pengganti = buatPengganti(kode, ekspresi);
-    img.onload = () => { wadah.innerHTML = ""; wadah.appendChild(img); };
+    img.onload = () => {
+      wadah.innerHTML = ""; wadah.appendChild(img);
+      if (!gantiTokoh) { img.classList.add("lompat"); }
+      if (["kaget", "marah"].includes(ekspresi)) { const v = $("#v-ketemu"); v.classList.remove("goyang"); void v.offsetWidth; v.classList.add("goyang"); }
+    };
     img.onerror = () => {
       if (gantiTokoh || !wadah.querySelector(".tokoh-pengganti")) { wadah.innerHTML = ""; wadah.appendChild(pengganti); }
       else {

@@ -162,7 +162,7 @@ body:not(.demo) .demo-saja { display: none !important; }
 .vn-latar { position: absolute; inset: 0; transition: opacity .5s ease; }
 
 .vn-label { position: absolute; top: 60px; left: 14px; font: 700 13px var(--tangan); padding: 4px 10px; background: var(--kuning); border: var(--garis); box-shadow: 2px 2px 0 var(--tinta); transform: rotate(-1.5deg); white-space: nowrap; }
-.vn-tokoh { position: absolute; left: 0; right: 0; bottom: 150px; height: 62%; display: flex; justify-content: center; align-items: flex-end; pointer-events: none; }
+.vn-tokoh { position: absolute; left: 0; right: 0; bottom: 100px; height: 62%; display: flex; justify-content: center; align-items: flex-end; pointer-events: none; }
 .vn-tokoh > * { animation: tokoh-masuk .3s ease both; }
 .vn-tokoh img { max-height: 100%; max-width: 100%; object-fit: contain; }
 @keyframes tokoh-masuk { from { opacity: 0; transform: translateY(12px); } }
