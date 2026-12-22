@@ -604,7 +604,19 @@ window.TJ = window.TJ || {};
     cekToken(t);
   }
 
+  // Suasana per tempat: { nama, vol }. Adegan bisa menimpa lewat a.suasana.
+  const SUASANA_LATAR = {
+    teras_kos_malam: ["jangkrik", 0.22], warung_padang_siang: ["warung", 0.16], kamar_raka_gelap: ["hujan", 0.2],
+    kamar_raka_kosong: ["hujan", 0.24], kafe_kantor: ["warung", 0.1], warkop_malam: ["jalan", 0.12],
+    teras_minimarket: ["jalan", 0.16], kamar_raka_hangat: ["jangkrik", 0.12], terminal_bus: ["jalan", 0.2],
+  };
+  function aturSuasana(a) {
+    const pilih = a.suasana !== undefined ? a.suasana : (a.mode === "ketemu" ? SUASANA_LATAR[a.latar] : null);
+    if (!pilih) TJ.suara.suasana(null); else TJ.suara.suasana(pilih[0], pilih[1]);
+  }
+
   function siapkanLayar(a) {
+    aturSuasana(a);
     if (a.mode === "kunci") siapkanKunci(a);
     else if (a.mode === "chat") siapkanChat(a);
     else if (a.mode === "catatan") { UI.tampilkan("v-catatan"); $("#catatan-isi").innerHTML = ""; }
@@ -710,7 +722,7 @@ window.TJ = window.TJ || {};
       mainkanDari(c.adegan);
     },
     ulangAdegan() { TJ.mesin.lanjutkan(); },
-    hentikan() { token++; resolverKetuk = null; adeganAktif = null; bukaGerbang(); },
+    hentikan() { token++; resolverKetuk = null; adeganAktif = null; bukaGerbang(); TJ.suara.suasana(null); },
     mainkanRahasia,
     bukaBantuan,
     tentukanEnding,

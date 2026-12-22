@@ -119,7 +119,7 @@ window.TJ = window.TJ || {};
         <div class="baris-misi"><span class="nama">Efek suara</span><button id="at-suara" class="bisa">${K.data.suara ? "Nyala" : "Mati"}</button></div>
         <div class="baris-misi"><span class="nama">Hapus semua progres, misi, dan ending</span><button id="at-reset">Hapus</button></div>
         <p class="sub">Progres tersimpan otomatis di browser ini. Tidak perlu akun.</p>`);
-      p.querySelector("#at-suara").onclick = (e) => { K.data.suara = !K.data.suara; K.simpan(); e.target.textContent = K.data.suara ? "Nyala" : "Mati"; };
+      p.querySelector("#at-suara").onclick = (e) => { K.data.suara = !K.data.suara; K.simpan(); e.target.textContent = K.data.suara ? "Nyala" : "Mati"; if (!K.data.suara) TJ.suara.suasana(null); };
       const r = p.querySelector("#at-reset");
       r.onclick = () => {
         if (r.dataset.yakin) { K.reset(); tutup(); keMenu(); UI.toast("Progres dihapus."); return; }

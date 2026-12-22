@@ -11,7 +11,40 @@ window.TJ = window.TJ || {};
   const berkas = { masuk: "kirim" };
   const nada = { masuk: 0.78 };
 
+  // Suara suasana (loop) per tempat. Sumber & lisensi: aset/suara/suasana/sumber.txt
+  const SUASANA = {
+    jangkrik: "jangkrik_malam.mp3", jalan: "jalan_raya.ogg", warung: "warung_ramai.ogg", hujan: "hujan_teras.ogg",
+  };
+  let latarAktif = { nama: null, el: null };
+  function pudar(el, ke, ms, selesai) {
+    const dari = el.volume, mulai = performance.now();
+    const langkah = (k) => {
+      const r = Math.min(1, (k - mulai) / ms);
+      el.volume = Math.max(0, Math.min(1, dari + (ke - dari) * r));
+      if (r < 1) requestAnimationFrame(langkah); else if (selesai) selesai();
+    };
+    requestAnimationFrame(langkah);
+  }
+
   TJ.suara = {
+    // nama: kunci SUASANA atau null untuk diam. vol: 0..1
+    suasana(nama, vol = 0.18) {
+      if (!TJ.keadaan.data.suara) nama = null;
+      if (latarAktif.nama === nama) { if (latarAktif.el) pudar(latarAktif.el, vol, 800); return; }
+      const lama = latarAktif.el;
+      if (lama) pudar(lama, 0, 1200, () => { lama.pause(); });
+      latarAktif = { nama, el: null };
+      if (!nama || !SUASANA[nama]) return;
+      try {
+        const el = new Audio(`aset/suara/suasana/${SUASANA[nama]}`);
+        el.loop = true; el.volume = 0;
+        const mulai = () => el.play().then(() => pudar(el, vol, 1500));
+        // Browser menahan audio sampai pemain mengetuk; coba lagi di ketukan berikutnya.
+        mulai().catch(() => document.addEventListener("pointerdown", () => { if (latarAktif.el === el) mulai().catch(() => {}); }, { once: true }));
+        latarAktif.el = el;
+      } catch (e) { /* abaikan */ }
+    },
+
     putar(nama) {
       if (!TJ.keadaan.data.suara) return;
       const kini = performance.now();
