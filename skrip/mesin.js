@@ -79,7 +79,7 @@ window.TJ = window.TJ || {};
   }
   function ketuk() {
     if (sedangMengetik) { lewatiKetik = true; return; }
-    if (resolverKetuk) { const r = resolverKetuk; resolverKetuk = null; r(); }
+    if (resolverKetuk) { const r = resolverKetuk; resolverKetuk = null; TJ.suara.putar("kalimat"); r(); }
   }
   document.addEventListener("DOMContentLoaded", () => {
     $("#layar").addEventListener("click", (e) => {
@@ -425,6 +425,9 @@ window.TJ = window.TJ || {};
       setTimeout(() => UI.toast(teks, jenis), jeda);
       jeda += 350;
     }
+    // Satu bunyi per umpan balik: naik kalau perubahan terpentingnya baik, turun kalau buruk.
+    const utama = ["KP", "DM", "MR", "KL", "UT", "UANG"].find((k) => perubahan?.[k] && LABEL_POIN[k]);
+    if (utama) TJ.suara.putar(Math.sign(perubahan[utama]) === BAIK[utama] ? "naik" : "turun");
     if (opsi?.premium) setTimeout(() => UI.toast("Jalan cerita khusus terbuka.", "emas"), jeda);
     perbaruiMeter(perubahan?.KP);
     UI.perbaruiPoin();
@@ -606,13 +609,14 @@ window.TJ = window.TJ || {};
 
   // Suasana per tempat: { nama, vol }. Adegan bisa menimpa lewat a.suasana.
   const SUASANA_LATAR = {
-    teras_kos_malam: ["jangkrik", 0.22], warung_padang_siang: ["warung", 0.16], kamar_raka_gelap: ["hujan", 0.2],
-    kamar_raka_kosong: ["hujan", 0.24], kafe_kantor: ["warung", 0.1], warkop_malam: ["jalan", 0.12],
-    teras_minimarket: ["jalan", 0.16], kamar_raka_hangat: ["jangkrik", 0.12], terminal_bus: ["jalan", 0.2],
+    teras_kos_malam: ["jangkrik", 0.06], warung_padang_siang: ["warung", 0.08], kamar_raka_gelap: ["hujan", 0.1],
+    kamar_raka_kosong: ["hujan", 0.12], kafe_kantor: ["warung", 0.05], warkop_malam: ["jalan", 0.06],
+    teras_minimarket: ["jalan", 0.07], kamar_raka_hangat: ["jangkrik", 0.04], terminal_bus: ["jalan", 0.09],
   };
   function aturSuasana(a) {
     const pilih = a.suasana !== undefined ? a.suasana : (a.mode === "ketemu" ? SUASANA_LATAR[a.latar] : null);
-    if (!pilih) TJ.suara.suasana(null); else TJ.suara.suasana(pilih[0], pilih[1]);
+    if (!pilih) TJ.suara.suasana(null); else TJ.suara.suasana(pilih[0], pilih[1]);    // Musik hanya di adegan yang perlu rasa: a.musik = ["sedih", 0.12] atau null.
+    if (a.musik !== undefined) { if (a.musik) TJ.suara.musik(a.musik[0], a.musik[1]); else TJ.suara.musik(null); }
   }
 
   function siapkanLayar(a) {
@@ -690,8 +694,8 @@ window.TJ = window.TJ || {};
     return "kambuh";
   }
 
-  async function mainkanEnding(t) {
-    const kunci = tentukanEnding();
+  async function mainkanEnding(t, paksa) {
+    const kunci = paksa || tentukanEnding();
     K.cerita.endingTerakhir = kunci;
     K.cerita.selesai = true;
     if (!K.data.endingDidapat.includes(kunci)) K.data.endingDidapat.push(kunci);
@@ -722,7 +726,22 @@ window.TJ = window.TJ || {};
       mainkanDari(c.adegan);
     },
     ulangAdegan() { TJ.mesin.lanjutkan(); },
-    hentikan() { token++; resolverKetuk = null; adeganAktif = null; bukaGerbang(); TJ.suara.suasana(null); },
+    hentikan() { token++; resolverKetuk = null; adeganAktif = null; bukaGerbang(); TJ.suara.suasana(null); TJ.suara.musik(null); },
+    // Mode demo: lompat ke adegan tertentu dengan poin & penanda contoh.
+    lompatKe(id, nama, preset) {
+      K.ceritaBaru(nama);
+      Object.assign(K.cerita.poin, preset.poin || {});
+      Object.assign(K.cerita.flag, preset.flag || {});
+      mainkanDari(id);
+    },
+    lihatEnding(kunci, nama) {
+      if (!K.cerita) K.ceritaBaru(nama);
+      if (kunci === "rahasia") { mainkanRahasia(); return; }
+      resolverKetuk = null;
+      mainkanEnding(++token, kunci);
+    },
+    adegan: () => TJ.cerita,
+    tempatAdegan: (a) => a.mode === "chat" ? `Chat ${TJ.kontak[a.kontak]?.nama || ""}` : a.mode === "kunci" ? "Layar HP" : TJ.latar[a.latar]?.label || a.latar || "",
     mainkanRahasia,
     bukaBantuan,
     tentukanEnding,
