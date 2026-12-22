@@ -1,0 +1,22 @@
+// Pengaturan umum game. Ubah di sini, bukan di kode mesin.
+window.TJ = window.TJ || {};
+
+TJ.konfigurasi = {
+  // Mode demo: diamond melimpah dan panel poin bisa dibuka untuk reviewer.
+  modeDemo: true,
+  diamondAwalDemo: 9999,
+  diamondAwalNormal: 50,
+
+  klaimHarian: 10,
+  batasDiamondMiniGameHarian: 100,
+
+  // Isi dengan tautan Saweria asli sebelum rilis. Kosong = tombol menampilkan "segera hadir".
+  tautanSaweria: "",
+
+  kunciSimpan: "terjebak_judol_simpanan_v1",
+
+  // Kecepatan teks (milidetik per huruf) dan jeda mengetik di chat.
+  kecepatanKetik: 22,
+  jedaMengetikMin: 650,
+  jedaMengetikPerHuruf: 18,
+};
