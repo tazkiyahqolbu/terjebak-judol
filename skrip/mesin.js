@@ -24,6 +24,56 @@ window.TJ = window.TJ || {};
 
   function cekToken(t) { if (t !== token) throw BATAL; }
 
+  // Saat pemain membuka daftar chat, alur chat berhenti sampai ia kembali.
+  let gerbang = null;
+  function tungguGerbang() { return gerbang ? gerbang.janji : Promise.resolve(); }
+  function tutupGerbang() { if (!gerbang) { let buka; const janji = new Promise((r) => { buka = r; }); gerbang = { janji, buka }; } }
+  function bukaGerbang() { if (gerbang) { const g = gerbang; gerbang = null; g.buka(); } }
+
+  function gambarKotakMasuk() {
+    const daftar = $("#km-daftar");
+    daftar.innerHTML = "";
+    const aktif = adeganAktif?.mode === "chat" ? adeganAktif.kontak : null;
+    const log = K.cerita?.log || {};
+    const urut = Object.keys(TJ.kontak).filter((id) => id === aktif || (log[id] && log[id].length));
+    urut.sort((x, y) => (y === aktif) - (x === aktif));
+    for (const id of urut) {
+      const k = TJ.kontak[id];
+      const terakhir = (log[id] || []).filter((m) => m.tipe !== "sistem").slice(-1)[0];
+      const baris = document.createElement("button");
+      baris.className = `km-baris ${id === aktif ? "aktif" : "terkunci"}`;
+      baris.appendChild(UI.avatar(k.tokoh ? TJ.tokoh[k.tokoh] : k));
+      const teks = document.createElement("div");
+      teks.className = "km-teks";
+      const pratinjau = id === aktif && !document.querySelector("#v-chat.dibuka") ? "Pesan baru" : terakhir ? (terakhir.tipe === "keluar" ? "Kamu: " : "") + (terakhir.foto ? "Foto" : ganti(terakhir.t)) : "";
+      teks.innerHTML = "<b></b><span></span>";
+      teks.querySelector("b").textContent = k.nama;
+      teks.querySelector("span").textContent = pratinjau;
+      const kanan = document.createElement("div");
+      kanan.className = "km-kanan";
+      kanan.innerHTML = `<small>${id === aktif ? adeganAktif.jam || "" : terakhir?.jam || ""}</small>${id === aktif ? "<i>1</i>" : ""}`;
+      baris.append(teks, kanan);
+      baris.onclick = (e) => {
+        e.stopPropagation();
+        if (id !== aktif) { UI.toast(`Belum ada pesan baru dari ${k.nama}.`); return; }
+        TJ.suara.putar("pilih");
+        tutupKotakMasuk();
+      };
+      daftar.appendChild(baris);
+    }
+  }
+  function bukaKotakMasuk() {
+    tutupGerbang();
+    gambarKotakMasuk();
+    $("#v-chat").classList.remove("dibuka");
+    TJ.suara.putar("transisi");
+  }
+  function tutupKotakMasuk() {
+    $("#v-chat").classList.add("dibuka");
+    const isi = $("#chat-isi"); isi.scrollTop = isi.scrollHeight;
+    setTimeout(bukaGerbang, 350);
+  }
+
   // ---------- ketuk untuk lanjut ----------
   function tungguKetuk() {
     return new Promise((r) => { resolverKetuk = r; });
@@ -133,6 +183,8 @@ window.TJ = window.TJ || {};
     tgl.textContent = `Hari ini · ${a.jam || ""}`;
     isi.appendChild(tgl);
     isi.scrollTop = isi.scrollHeight;
+    tutupLaci();
+    bukaKotakMasuk();
   }
 
   function gambarBalon(m, lama = false) {
@@ -175,6 +227,7 @@ window.TJ = window.TJ || {};
   }
 
   async function pesanMasuk(langkah, t) {
+    await tungguGerbang(); cekToken(t);
     const isi = $("#chat-isi");
     const tunggu = cfg.jedaMengetikMin + Math.min(2600, (langkah.t || "").length * cfg.jedaMengetikPerHuruf);
     const ind = document.createElement("div");
@@ -193,6 +246,7 @@ window.TJ = window.TJ || {};
   }
 
   async function pesanKeluar(teks, t, foto) {
+    await tungguGerbang(); cekToken(t);
     const input = $("#chat-input");
     if (!foto) {
       input.classList.add("mengisi");
@@ -287,12 +341,39 @@ window.TJ = window.TJ || {};
     return mode === "chat" ? $("#chat-pilihan") : mode === "kunci" ? $("#kunci-pilihan") : $("#vn-pilihan");
   }
 
-  function tampilkanOpsi(daftar, judul, t) {
+  // Di chat, pilihan disimpan di laci bawah. Kolom ketik berkedip dan pemain mengetuknya untuk membuka.
+  function bukaLaci() {
+    const w = $("#chat-pilihan");
+    w.classList.add("buka");
+    $("#chat-input").classList.remove("ajak");
+    $("#chat-input").textContent = "Pilih balasanmu";
+    setTimeout(() => { const isi = $("#chat-isi"); isi.scrollTop = isi.scrollHeight; }, 380);
+  }
+  function tutupLaci() {
+    $("#chat-pilihan").classList.remove("buka");
+    $("#chat-input").classList.remove("ajak");
+  }
+
+  async function tampilkanOpsi(daftar, judul, t) {
+    if (adeganAktif.mode === "chat") { await tungguGerbang(); await tunda(900); }
+    else if (adeganAktif.mode === "ketemu") await tunda(450);
+    cekToken(t);
     return new Promise((pilih) => {
       const wadah = wadahPilihan();
       wadah.innerHTML = "";
+      if (adeganAktif.mode === "chat") {
+        const pegangan = document.createElement("button");
+        pegangan.className = "laci-pegangan"; pegangan.setAttribute("aria-label", "Tutup pilihan");
+        pegangan.onclick = (e) => { e.stopPropagation(); tutupLaci(); $("#chat-input").classList.add("ajak"); $("#chat-input").textContent = "Ketuk untuk membalas…"; };
+        wadah.appendChild(pegangan);
+      }
       if (judul) { const j = document.createElement("div"); j.className = "judul-pilihan"; j.textContent = judul; wadah.appendChild(j); }
-      if (adeganAktif.mode === "chat") $("#chat-input").textContent = "Pilih balasan...";
+      if (adeganAktif.mode === "chat") {
+        const input = $("#chat-input");
+        input.textContent = "Ketuk untuk membalas…";
+        input.classList.add("ajak");
+        TJ.suara.putar("ketik");
+      }
       daftar.forEach((o, i) => {
         const b = document.createElement("button");
         b.className = `opsi ${o.aksi ? "aksi" : ""} ${o.premium ? "premium" : ""} ${o._balik ? "balik" : ""}`;
@@ -309,6 +390,7 @@ window.TJ = window.TJ || {};
           TJ.suara.putar("pilih");
           [...wadah.querySelectorAll(".opsi")].forEach((x) => x.classList.add(x === b ? "terpilih" : "pudar"));
           await tunda(320);
+          if (adeganAktif.mode === "chat") { tutupLaci(); await tunda(300); }
           wadah.innerHTML = "";
           if (adeganAktif.mode === "chat") $("#chat-input").textContent = "Ketik pesan";
           pilih(o);
@@ -435,6 +517,7 @@ window.TJ = window.TJ || {};
   async function jalankanLangkah(daftar, t) {
     const mode = adeganAktif.mode;
     for (const l of daftar) {
+      if (mode === "chat") await tungguGerbang();
       cekToken(t);
       if (l.bab) await tampilkanBab(l.bab, t);
       else if (l.n !== undefined || l.notif_ketemu) {
@@ -490,10 +573,24 @@ window.TJ = window.TJ || {};
     $("#pindah-jam").textContent = [a.hari, a.jam].filter(Boolean).join(" · ") || "Beberapa saat kemudian";
     $("#pindah-tempat").textContent = tempat;
     o.classList.remove("tersembunyi");
+    void o.offsetWidth;
+    o.classList.add("tampil");
     TJ.suara.putar("transisi");
-    await Promise.race([tunda(1700), new Promise((r) => { o.onclick = r; })]);
+    await tunda(450);
+    cekToken(t);
+    siapkanLayar(a);
+    await Promise.race([tunda(1400), new Promise((r) => { o.onclick = r; })]);
+    o.classList.remove("tampil");
+    await tunda(450);
     o.classList.add("tersembunyi");
     cekToken(t);
+  }
+
+  function siapkanLayar(a) {
+    if (a.mode === "kunci") siapkanKunci(a);
+    else if (a.mode === "chat") siapkanChat(a);
+    else if (a.mode === "catatan") { UI.tampilkan("v-catatan"); $("#catatan-isi").innerHTML = ""; }
+    else siapkanKetemu(a);
   }
 
   async function mainkanAdegan(a, t) {
@@ -502,16 +599,13 @@ window.TJ = window.TJ || {};
     $("#meter-kp").classList.toggle("tersembunyi", a.mode === "catatan");
     perbaruiMeter();
     await kartuPindah(a, t);
-    if (a.mode === "kunci") siapkanKunci(a);
-    else if (a.mode === "chat") siapkanChat(a);
-    else if (a.mode === "catatan") { UI.tampilkan("v-catatan"); $("#catatan-isi").innerHTML = ""; }
-    else siapkanKetemu(a);
-    await tunda(700);
+    await tunda(500);
     await jalankanLangkah(a.langkah, t);
     if (a.mode === "kunci" || a.mode === "chat") {
       // Beri jeda di akhir adegan supaya pemain sempat membaca.
       if (a.mode === "kunci") $("#kunci-petunjuk").classList.add("tampil");
       else catatBalon({ tipe: "sistem", t: "ketuk untuk lanjut" });
+      if (a.mode === "chat") await tungguGerbang();
       await tungguKetuk();
       if (a.mode === "chat") { const isi = $("#chat-isi"); isi.lastElementChild?.remove(); K.cerita.log[a.kontak]?.pop(); }
     }
@@ -597,7 +691,7 @@ window.TJ = window.TJ || {};
       mainkanDari(c.adegan);
     },
     ulangAdegan() { TJ.mesin.lanjutkan(); },
-    hentikan() { token++; resolverKetuk = null; adeganAktif = null; },
+    hentikan() { token++; resolverKetuk = null; adeganAktif = null; bukaGerbang(); },
     mainkanRahasia,
     bukaBantuan,
     tentukanEnding,
@@ -605,5 +699,7 @@ window.TJ = window.TJ || {};
 
   document.addEventListener("DOMContentLoaded", () => {
     $("#tombol-bantuan").onclick = (e) => { e.stopPropagation(); bukaBantuan(); };
+    $("#chat-kembali").onclick = (e) => { e.stopPropagation(); bukaKotakMasuk(); };
+    $("#chat-input").onclick = (e) => { if ($("#chat-pilihan").querySelector(".opsi") && !$("#chat-pilihan").classList.contains("buka")) { e.stopPropagation(); TJ.suara.putar("pilih"); bukaLaci(); } };
   });
 })();
