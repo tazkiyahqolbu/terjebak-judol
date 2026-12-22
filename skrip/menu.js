@@ -128,6 +128,52 @@ window.TJ = window.TJ || {};
     });
   }
 
+  // ---------- rating & jeda dukungan ----------
+  function kotakRating(wadah) {
+    const lama = K.data.rating;
+    const k = document.createElement("div");
+    k.className = "kartu rating";
+    k.innerHTML = `<h3>${lama ? "Makasih udah kasih nilai!" : "Gimana ceritanya sejauh ini?"}</h3>
+      <div class="rating-bintang">${[1, 2, 3, 4, 5].map((n) => `<button data-n="${n}" aria-label="${n} bintang">★</button>`).join("")}</div>
+      <textarea class="rating-komentar" maxlength="300" placeholder="Ada kesan atau saran? (boleh dikosongkan)"></textarea>
+      <button class="tombol utama kedua rating-kirim" disabled>Kirim nilai</button>`;
+    let nilai = lama?.bintang || 0;
+    const bintang = [...k.querySelectorAll(".rating-bintang button")];
+    const kom = k.querySelector(".rating-komentar"), kirim = k.querySelector(".rating-kirim");
+    if (lama?.komentar) kom.value = lama.komentar;
+    const gambar = () => { bintang.forEach((b) => b.classList.toggle("nyala", +b.dataset.n <= nilai)); kirim.disabled = !nilai; };
+    bintang.forEach((b) => (b.onclick = () => { nilai = +b.dataset.n; TJ.suara.putar("pilih"); gambar(); }));
+    kirim.onclick = () => {
+      K.data.rating = { bintang: nilai, komentar: kom.value.trim().slice(0, 300), waktu: Date.now() };
+      K.simpan();
+      k.querySelector("h3").textContent = "Makasih udah kasih nilai!";
+      kirim.textContent = "Terkirim";
+      TJ.suara.putar("naik");
+      if (cfg.tautanRating) window.open(cfg.tautanRating, "_blank", "noopener");
+      else UI.toast("Makasih! Nilaimu kami simpan.");
+    };
+    gambar();
+    wadah.appendChild(k);
+    return k;
+  }
+
+  // Dipanggil mesin setelah bab tertentu. Selesai (lanjut cerita) saat panel ditutup.
+  function jedaDukung(bab) {
+    const nomor = { prolog: "Prolog", bab1: "Bab 1", bab2: "Bab 2", bab3: "Bab 3", bab4: "Bab 4", bab5: "Bab 5" }[bab] || "bab ini";
+    return UI.bukaPanel((p, tutup) => {
+      p.insertAdjacentHTML("beforeend", `<div class="jeda-label">Jeda sebentar</div><h2>${nomor} selesai</h2>
+        <p class="sub">Terjebak Judol gratis dan tanpa iklan. Kalau ceritanya kena di hati, kamu bisa bantu dengan dua cara ini. Nggak wajib kok.</p>
+        <button class="tombol utama" id="jd-dukung">Dukung lewat Saweria</button>
+        <div class="jd-rating"></div>
+        <button class="tombol tipis" id="jd-lanjut" disabled>Lanjut cerita</button>`);
+      kotakRating(p.querySelector(".jd-rating"));
+      p.querySelector("#jd-dukung").onclick = dukung;
+      const l = p.querySelector("#jd-lanjut");
+      setTimeout(() => { l.disabled = false; }, 1500);
+      l.onclick = () => tutup(true);
+    });
+  }
+
   // ---------- mode demo: pilih bab / adegan / ending ----------
   const PRESET_DEMO = {
     poin: { KP: 7, DM: 4, MR: 6, KL: 5 },
@@ -171,12 +217,15 @@ window.TJ = window.TJ || {};
 
   // ---------- pembuka cerita: beberapa kalimat batin, lalu menulis nama di buku penghuni kos ----------
   const KALIMAT_PEMBUKA = [
-    "Bus terakhir dari kampung nurunin aku di pinggir jalan besar. Jam sembilan malam, gerimis tipis.",
-    "Di tas: baju seadanya, rendang titipan Ibu, dan alamat kos yang Raka kirim lewat chat.",
-    "Raka. Teman sebangku dari SMA. Yang ketawanya paling keras, yang paling duluan minjemin pulpen.",
-    "Katanya kosnya adem. Katanya dia baik-baik aja.",
-    "Waktu itu aku belum tahu, beberapa bulan ke depan bakal kuhabiskan buat narik dia keluar dari sesuatu yang nggak kelihatan.",
+    "Katanya, kota ini nggak pernah benar-benar tidur.",
+    "Bus terakhir nurunin aku di pinggir jalan besar. Gerimis. Lampu jalannya kuning redup, persis kayak di film-film sedih.",
+    "Di tas: baju seadanya, rendang titipan Ibu, dan alamat kos dari seseorang yang dulu duduk sebangku denganku.",
+    "Dia yang ketawanya paling keras se-angkatan. Yang selalu bilang, \"Santai, semua bisa diatur.\"",
+    "Di chat, dia selalu bilang baik-baik aja. Pakai emoji ketawa, kayak payung yang sengaja dibuka lebar biar nggak ada yang lihat bajunya basah.",
+    "Dan aku percaya. Kayak orang yang percaya langit cerah, padahal awan hitam udah ngumpul di balik gedung.",
+    "Waktu itu aku belum tahu, ada orang yang tenggelam tanpa teriak. Airnya naik pelan-pelan, sejengkal demi sejengkal, dan dia kira itu cuma genangan.",
   ];
+
   function bukaPembuka() {
     const o = document.createElement("div");
     o.className = "pembuka";
@@ -212,7 +261,7 @@ window.TJ = window.TJ || {};
         <div class="buku-halaman"><h2>Buku Penghuni Kos Bu Tini</h2>
           <div class="buku-baris"><span>Kamar</span><b>3 (dekat kamar mandi)</b></div>
           <div class="buku-baris"><span>Nama</span><input class="input-nama" id="input-nama" maxlength="16" placeholder="tulis namamu..." autocomplete="off" /></div>
-          <div class="buku-baris"><span>Asal</span><b>sekampung sama Raka</b></div>
+          <div class="buku-baris"><span>Asal</span><b>dari kampung, bawa rendang</b></div>
         </div>
         <button class="tombol utama" id="nama-ok" style="width:100%">Tulis & masuk kos</button>`);
       const inp = p.querySelector("#input-nama");
@@ -260,9 +309,11 @@ window.TJ = window.TJ || {};
       <div class="ending-penutup"></div>
       ${bisaRahasia ? '<button class="tombol utama" id="e-rahasia">Baca "Dari Mata Raka" <span style="opacity:.85">· 60 diamond</span></button>' : ""}
       ${!bisaRahasia && ["pulih", "pahit"].includes(kunci) && !f.cerita_om && !K.data.rahasiaTerbuka.rahasia ? '<div class="kartu"><h3>Ada ending rahasia</h3><ul><li>Petunjuk: ada satu cerita masa lalu yang belum pernah kamu ceritakan ke Raka.</li></ul></div>' : ""}
-      <div class="kartu"><h3>Judi online di Indonesia</h3><ul><li>Fakta dan angka resmi akan diisi dari sumber resmi (misalnya PPATK atau Komdigi) sebelum rilis.</li></ul></div>
-      <div class="kartu"><h3>Butuh bantuan?</h3><ul><li>Layanan konseling dan kesehatan jiwa resmi: <i>[diisi & dicek sebelum rilis]</i></li><li>Cara melapor situs judol dan pinjol ilegal: <i>[diisi & dicek sebelum rilis]</i></li></ul></div>
+      <div class="kartu"><h3>Judi online di Indonesia</h3><ul><li>Sepanjang 2025, ${TJ.fakta.penyetor2025} orang menyetor uang ke judi online.</li><li>Uang yang berputar ${TJ.fakta.perputaran2025}, dari ${TJ.fakta.transaksi2025} transaksi (tahun sebelumnya ${TJ.fakta.perputaran2024}).</li></ul><p class="catatan-kecil">Sumber: ${TJ.fakta.sumber}.</p></div>
+      <h3 class="judul-bantuan">Butuh bantuan?</h3>
+      ${TJ.bantuanHTML()}
       <div class="kartu"><h3>Koleksi ending</h3>${daftarEndingHTML()}</div>
+      <div id="e-rating"></div>
       <button class="tombol utama" id="e-dukung">Dukung pembuat lewat Saweria</button>
       <div class="baris-tombol"><button class="tombol utama kedua" id="e-ulang">Main lagi</button><button class="tombol utama kedua" id="e-menu">Menu</button></div>
       <div class="ending-penutup" style="font-size:14px;opacity:.75;margin-top:6px">Mungkin ada Raka di sekitarmu.</div>`;
@@ -276,6 +327,7 @@ window.TJ = window.TJ || {};
       setTimeout(() => TJ.mesin.mainkanRahasia(), 500);
     };
     isi.querySelector("#e-dukung").onclick = dukung;
+    kotakRating(isi.querySelector("#e-rating"));
     isi.querySelector("#e-ulang").onclick = () => bukaPembuka();
     isi.querySelector("#e-menu").onclick = keMenu;
     $("#v-ending").scrollTop = 0;
@@ -302,5 +354,5 @@ window.TJ = window.TJ || {};
     $("#tombol-poin").onclick = (e) => { e.stopPropagation(); $("#o-poin").classList.toggle("tersembunyi"); UI.perbaruiPoin(); };
   });
 
-  TJ.menu = { bukaMisi, bukaMiniGame, tampilkanEnding, keMenu, perbaruiMenu };
+  TJ.menu = { bukaMisi, bukaMiniGame, tampilkanEnding, keMenu, perbaruiMenu, jedaDukung };
 })();
