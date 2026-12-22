@@ -5,3 +5,8 @@ __pycache__/
 Thumbs.db
 # Gambar mentah dari Gemini (ukuran besar, versi olahan ada di aset/gambar)
 aset/mentah/
+desktop.ini
+*.log
+.vscode/
+.idea/
+node_modules/
