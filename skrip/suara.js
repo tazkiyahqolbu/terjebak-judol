@@ -3,48 +3,81 @@ window.TJ = window.TJ || {};
 
 (function () {
   const cache = {};
-  const volume = { masuk: 0.5, notif: 0.3, kirim: 0.25, lanjut: 0.18, ketik: 0.08, pilih: 0.28, transisi: 0.22, diamond: 0.35, salah: 0.25, iklan: 0.3, judul: 0.3 };
+  const volume = { naik: 0.32, turun: 0.3, kalimat: 0.16, masuk: 0.5, notif: 0.3, kirim: 0.25, lanjut: 0.18, ketik: 0.08, pilih: 0.28, transisi: 0.22, diamond: 0.35, salah: 0.25, iklan: 0.3, judul: 0.3 };
   // Jeda minimum (ms) sebelum suara yang sama boleh diputar lagi, supaya tidak terdengar berulang-ulang.
-  const jedaMin = { masuk: 250, notif: 1500, kirim: 500, transisi: 1200, pilih: 300, diamond: 600, ketik: 120, iklan: 1500 };
+  const jedaMin = { naik: 600, turun: 600, kalimat: 120, masuk: 250, notif: 1500, kirim: 500, transisi: 1200, pilih: 300, diamond: 600, ketik: 120, iklan: 1500 };
   const terakhir = {};
   // Beberapa efek memakai file yang sama dengan nada berbeda (semua tetap file asli Kenney).
   const berkas = { masuk: "kirim" };
+  const berkasLain = { kalimat: "aset/suara/efek_kalimat.ogg" };
   const nada = { masuk: 0.78 };
 
-  // Suara suasana (loop) per tempat. Sumber & lisensi: aset/suara/suasana/sumber.txt
-  const SUASANA = {
-    jangkrik: "jangkrik_malam.mp3", jalan: "jalan_raya.ogg", warung: "warung_ramai.ogg", hujan: "hujan_teras.ogg",
-  };
-  let latarAktif = { nama: null, el: null };
-  function pudar(el, ke, ms, selesai) {
-    const dari = el.volume, mulai = performance.now();
-    const langkah = (k) => {
-      const r = Math.min(1, (k - mulai) / ms);
-      el.volume = Math.max(0, Math.min(1, dari + (ke - dari) * r));
-      if (r < 1) requestAnimationFrame(langkah); else if (selesai) selesai();
-    };
-    requestAnimationFrame(langkah);
+  // Suara suasana & musik latar. Sumber & lisensi: aset/suara/suasana/sumber.txt, aset/suara/musik/sumber.txt
+  const SUASANA = { jangkrik: "jangkrik_malam.mp3", jalan: "jalan_raya.ogg", warung: "warung_ramai.ogg", hujan: "hujan_teras.ogg" };
+  const MUSIK = { pembuka: "piano_cahaya_pertama.mp3", sedih: "ingin_pulang.mp3", hangat: "hal_kecil.ogg" };
+
+  // Diputar lewat Web Audio: loop tanpa celah (ujung & awal di-crossfade), masuk/keluar pelan.
+  let ctx = null;
+  const buffer = {};
+  function konteks() {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    return ctx;
   }
+  document.addEventListener("pointerdown", () => { if (ctx && ctx.state === "suspended") ctx.resume(); });
+  async function muat(url) {
+    if (buffer[url]) return buffer[url];
+    const c = konteks();
+    const mentah = await c.decodeAudioData(await (await fetch(url)).arrayBuffer());
+    const sr = mentah.sampleRate, buang = Math.floor(sr * 0.1), cf = Math.floor(sr * 2.5);
+    const pjg = mentah.length - buang * 2 - cf;
+    const hasil = c.createBuffer(mentah.numberOfChannels, pjg, sr);
+    for (let k = 0; k < mentah.numberOfChannels; k++) {
+      const a = mentah.getChannelData(k), b = hasil.getChannelData(k);
+      for (let n = 0; n < pjg; n++) b[n] = a[n + buang];
+      for (let n = 0; n < cf; n++) {
+        const r = n / cf;
+        b[n] = a[buang + pjg + n] * Math.cos(r * Math.PI / 2) + a[buang + n] * Math.sin(r * Math.PI / 2);
+      }
+    }
+    buffer[url] = hasil;
+    return hasil;
+  }
+  function saluran(folder, peta, opsi) {
+    let aktif = { nama: null, node: null, gain: null };
+    return (nama, vol) => {
+      if (!TJ.keadaan.data.suara) nama = null;
+      const c = ctx;
+      if (aktif.nama === nama) { if (aktif.gain && c) aktif.gain.gain.setTargetAtTime(vol, c.currentTime, 0.8); return; }
+      const lama = aktif;
+      if (lama.gain && c) {
+        lama.gain.gain.cancelScheduledValues(c.currentTime);
+        lama.gain.gain.setTargetAtTime(0, c.currentTime, opsi.keluar);
+        setTimeout(() => { try { lama.node.stop(); } catch (e) {} }, opsi.keluar * 6000);
+      }
+      aktif = { nama, node: null, gain: null };
+      if (!nama || !peta[nama]) return;
+      const ini = aktif;
+      muat(`${folder}/${peta[nama]}`).then((buf) => {
+        if (aktif !== ini) return;
+        const c = konteks();
+        const src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+        const g = c.createGain(); g.gain.value = 0;
+        let ujung = src;
+        if (opsi.lowpass) { const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = opsi.lowpass; src.connect(f); ujung = f; }
+        ujung.connect(g).connect(c.destination);
+        src.start(0, opsi.acak ? Math.random() * buf.duration * 0.5 : 0);
+        g.gain.setTargetAtTime(vol, c.currentTime, opsi.masuk);
+        ini.node = src; ini.gain = g;
+      }).catch(() => {});
+    };
+  }
+  const putarSuasana = saluran("aset/suara/suasana", SUASANA, { lowpass: 3200, masuk: 1.4, keluar: 0.9, acak: true });
+  const putarMusik = saluran("aset/suara/musik", MUSIK, { masuk: 2.2, keluar: 1.5, acak: false });
 
   TJ.suara = {
-    // nama: kunci SUASANA atau null untuk diam. vol: 0..1
-    suasana(nama, vol = 0.18) {
-      if (!TJ.keadaan.data.suara) nama = null;
-      if (latarAktif.nama === nama) { if (latarAktif.el) pudar(latarAktif.el, vol, 800); return; }
-      const lama = latarAktif.el;
-      if (lama) pudar(lama, 0, 1200, () => { lama.pause(); });
-      latarAktif = { nama, el: null };
-      if (!nama || !SUASANA[nama]) return;
-      try {
-        const el = new Audio(`aset/suara/suasana/${SUASANA[nama]}`);
-        el.loop = true; el.volume = 0;
-        const mulai = () => el.play().then(() => pudar(el, vol, 1500));
-        // Browser menahan audio sampai pemain mengetuk; coba lagi di ketukan berikutnya.
-        mulai().catch(() => document.addEventListener("pointerdown", () => { if (latarAktif.el === el) mulai().catch(() => {}); }, { once: true }));
-        latarAktif.el = el;
-      } catch (e) { /* abaikan */ }
-    },
-
+    suasana(nama, vol = 0.08) { putarSuasana(nama, vol); },
+    musik(nama, vol = 0.14) { putarMusik(nama, vol); },
     putar(nama) {
       if (!TJ.keadaan.data.suara) return;
       const kini = performance.now();
@@ -52,7 +85,7 @@ window.TJ = window.TJ || {};
       terakhir[nama] = kini;
       try {
         let a = cache[nama];
-        if (!a) { a = new Audio(`aset/suara/efek_${berkas[nama] || nama}.ogg`); cache[nama] = a; }
+        if (!a) { a = new Audio(berkasLain[nama] || `aset/suara/efek_${berkas[nama] || nama}.ogg`); cache[nama] = a; }
         const klon = a.cloneNode();
         klon.volume = volume[nama] ?? 0.4;
         klon.playbackRate = nama === "ketik" ? 0.95 + Math.random() * 0.15 : (nada[nama] || 1);

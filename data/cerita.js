@@ -23,7 +23,7 @@ const N = (t) => ({ n: t });
 TJ.cerita = [
   // ================= PROLOG =================
   {
-    id: "p1", batin: "Akhirnya pindah juga. Sekos sama Raka, sahabatku dari SMA.", mode: "kunci", jam: "21.47", hari: "Sabtu, 14 September",
+    id: "p1", musik: null, batin: "Akhirnya pindah juga. Sekos sama Raka, sahabatku dari SMA.", mode: "kunci", jam: "21.47", hari: "Sabtu, 14 September",
     langkah: [
       { bab: { nomor: "Prolog", judul: "Notifikasi" } },
       N("Malam pertama di kos baru. Kardus masih numpuk di pojok, kasurnya masih bau plastik."),
@@ -270,7 +270,7 @@ TJ.cerita = [
     ],
   },
   {
-    id: "b2_2", batin: "Malamnya aku mampir ke kamar Raka. Lampunya mati.", mode: "ketemu", latar: "kamar_raka_gelap", jam: "22.40",
+    id: "b2_2", musik: ["sedih", 0.08], batin: "Malamnya aku mampir ke kamar Raka. Lampunya mati.", mode: "ketemu", latar: "kamar_raka_gelap", jam: "22.40",
     langkah: [
       N("Kamar gelap. Cuma layar laptop yang nyala, bikin muka Raka kebiruan. Bungkus mi instan numpuk di pojok. Matanya merah, kayak belum tidur dua hari."),
       R("Lagi rungkad, bro. Sial terus dari kemarin.", "capek"),
@@ -304,7 +304,7 @@ TJ.cerita = [
     ],
   },
   {
-    id: "b2_3", batin: "Subuh-subuh ada chat dari nomor yang nggak kusimpan. Foto profilnya ibu-ibu berkerudung.", mode: "chat", kontak: "ibu", jam: "06.15",
+    id: "b2_3", musik: null, batin: "Subuh-subuh ada chat dari nomor yang nggak kusimpan. Foto profilnya ibu-ibu berkerudung.", mode: "chat", kontak: "ibu", jam: "06.15",
     langkah: [
       I("Assalamualaikum Nak [Nama]. Ini ibunya Raka."),
       I("Raka sehat? Telpon ibu jarang diangkat."),
@@ -361,7 +361,7 @@ TJ.cerita = [
     ],
   },
   {
-    id: "b3_2", batin: "Sorenya aku langsung ke kamar Raka.", mode: "ketemu", latar: "kamar_raka_kosong", jam: "16.45",
+    id: "b3_2", musik: ["sedih", 0.11], batin: "Sorenya aku langsung ke kamar Raka.", mode: "ketemu", latar: "kamar_raka_kosong", jam: "16.45",
     langkah: [
       N("Meja Raka kosong. Laptop yang biasanya nyala sampai subuh udah nggak ada. Raka duduk di lantai, punggungnya nyender ke kasur."),
       R("Gue jual. Buat nutup pinjol yang satunya.", "capek"),
@@ -390,7 +390,7 @@ TJ.cerita = [
     ],
   },
   {
-    id: "b3_3", batin: "Malamnya ada orang lain yang nyari Raka. Kali ini lewat aku.", mode: "chat", kontak: "dinda", jam: "19.10",
+    id: "b3_3", musik: null, batin: "Malamnya ada orang lain yang nyari Raka. Kali ini lewat aku.", mode: "chat", kontak: "dinda", jam: "19.10",
     langkah: [
       D("Halo, kamu temennya Raka kan? Aku Dinda, sepupunya."),
       D("Raka pinjem duit ke aku 2 juta, katanya buat bayar kos."),
@@ -481,7 +481,7 @@ TJ.cerita = [
     ],
   },
   {
-    id: "b4_3", batin: "Lewat tengah malam. Raka belum pulang.", mode: "chat", kontak: "raka", jam: "00.40",
+    id: "b4_3", musik: ["sedih", 0.1], batin: "Lewat tengah malam. Raka belum pulang.", mode: "chat", kontak: "raka", jam: "00.40",
     langkah: [
       N("Raka nggak pulang ke kos. Chatku dari tadi cuma centang satu."),
       R("maaf ya"),
@@ -504,7 +504,7 @@ TJ.cerita = [
     ],
   },
   {
-    id: "b4_4", batin: "Aku nyari dia ke mana-mana. Ketemu di teras minimarket.", mode: "ketemu", latar: "teras_minimarket", jam: "01.15",
+    id: "b4_4", musik: ["sedih", 0.12], batin: "Aku nyari dia ke mana-mana. Ketemu di teras minimarket.", mode: "ketemu", latar: "teras_minimarket", jam: "01.15",
     langkah: [
       { ilustrasi: "minimarket" },
       N("Raka duduk di teras minimarket, meluk lutut. Di sebelahnya ada sebotol air mineral, segelnya belum dibuka."),
@@ -539,7 +539,7 @@ TJ.cerita = [
 
   // ================= BAB 5 =================
   {
-    id: "b5_1", batin: "Paginya ada chat dari Raka.", mode: "chat", kontak: "raka", jam: "07.40",
+    id: "b5_1", musik: null, batin: "Paginya ada chat dari Raka.", mode: "chat", kontak: "raka", jam: "07.40",
     langkah: [
       { bab: { nomor: "Bab 5", judul: "Pulang" } },
       { jika: "f.cari_bantuan", maka: [R("jam 10 gw ada jadwal ketemu konselor kampus. lu bisa anter?")], lain: [R("gw kayaknya mau pulang kampung dulu. kepala gw penuh")] },
@@ -555,7 +555,7 @@ TJ.cerita = [
     ],
   },
   {
-    id: "b5_2", batin: "Malam itu kamar Raka terasa beda. Lampunya nyala.", mode: "ketemu", latar: "kamar_raka_hangat", jam: "19.30",
+    id: "b5_2", musik: ["hangat", 0.12], batin: "Malam itu kamar Raka terasa beda. Lampunya nyala.", mode: "ketemu", latar: "kamar_raka_hangat", jam: "19.30",
     langkah: [
       {
         jika: "f.keluarga_tahu || f.lapor_dinda || p.KL >= 6",
@@ -582,7 +582,7 @@ TJ.cerita = [
     ],
   },
   {
-    id: "b5_3", batin: "Udah larut. Kami masih duduk di lantai, ngobrol.", mode: "ketemu", latar: "kamar_raka_hangat", jam: "23.05",
+    id: "b5_3", musik: ["hangat", 0.09], batin: "Udah larut. Kami masih duduk di lantai, ngobrol.", mode: "ketemu", latar: "kamar_raka_hangat", jam: "23.05",
     langkah: [
       N("Semuanya terasa lebih ringan. Kami makan martabak di lantai kamar."),
       R("Martabak paling enak se-kota nih. Sumpah.", "ketawa"),
@@ -614,7 +614,7 @@ TJ.cerita = [
 // Adegan ending. Dipanggil oleh mesin setelah ending ditentukan.
 TJ.adeganEnding = {
   pulih: {
-    mode: "kunci", jam: "07.02", hari: "Enam bulan kemudian",
+    musik: ["hangat", 0.14], mode: "kunci", jam: "07.02", hari: "Enam bulan kemudian",
     langkah: [
       { notif: { dari: "Raka", ikon: "💬", t: "bro", tokoh: "RAKA" } },
       { notif: { dari: "Raka", ikon: "💬", t: "hari ke-180 nggak main", tokoh: "RAKA" } },
@@ -624,7 +624,7 @@ TJ.adeganEnding = {
     ],
   },
   pahit: {
-    mode: "ketemu", latar: "terminal_bus", jam: "06.30",
+    musik: ["sedih", 0.1], mode: "ketemu", latar: "terminal_bus", jam: "06.30",
     langkah: [
       { ilustrasi: "ending_terminal" }, { ilustrasi: null },
       R("Gue cuti dulu. Kerja di bengkel om gue, bayar utang.", "biasa"),
@@ -640,7 +640,7 @@ TJ.adeganEnding = {
     ],
   },
   menjauh: {
-    mode: "chat", kontak: "raka", jam: "21.00",
+    musik: ["sedih", 0.12], mode: "chat", kontak: "raka", jam: "21.00",
     langkah: [
       K("ka?"),
       K("lu di mana"),
@@ -658,7 +658,7 @@ TJ.adeganEnding = {
     ],
   },
   rahasia: {
-    mode: "catatan",
+    musik: ["pembuka", 0.12], mode: "catatan",
     langkah: [
       { catatan: "Hari pertama dia datang ke kos: Akhirnya ada yang kenal gue sebelum gue jadi kayak gini." },
       { catatan: "Malam di warung nasi padang: Gue pengen dia bilang stop. Tapi gue juga pengen dia bilang mantap." },
