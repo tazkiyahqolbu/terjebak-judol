@@ -412,3 +412,4 @@ body:not(.demo) .demo-saja { display: none !important; }
 @keyframes sobek { 0% { transform: none; } 25% { transform: rotate(-4deg) translateY(4px); } 100% { transform: translate(-40px, 260px) rotate(-38deg); opacity: 0; } }
 @keyframes tanggal-muncul { from { transform: scale(.6); opacity: 0; } }
 #o-pindah { align-content: center; gap: 0; }
+.balon .centang.abu { color: #9a9a9a; }

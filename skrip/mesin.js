@@ -178,7 +178,7 @@ window.TJ = window.TJ || {};
     for (const m of K.cerita.log[a.kontak] || []) gambarBalon(m, true);
     const tgl = document.createElement("div");
     tgl.className = "sistem-chat tanggal";
-    tgl.textContent = `Hari ini · ${a.jam || ""}`;
+    tgl.textContent = "Hari ini";
     isi.appendChild(tgl);
     isi.scrollTop = isi.scrollHeight;
     tutupLaci();
@@ -211,7 +211,7 @@ window.TJ = window.TJ || {};
       }
       const w = document.createElement("span");
       w.className = "waktu";
-      w.innerHTML = `${m.jam || ""}${m.tipe === "keluar" ? ' <span class="centang">✓✓</span>' : ""}`;
+      w.innerHTML = `${m.jam || ""}${m.tipe === "keluar" ? (m.belumDibaca ? ' <span class="centang abu">✓</span>' : ' <span class="centang">✓✓</span>') : ""}`;
       el.appendChild(w);
     }
     isi.appendChild(el);
@@ -529,7 +529,8 @@ window.TJ = window.TJ || {};
           await dialogVN(TJ.tokoh[l.s]?.nama, TJ.tokoh[l.s]?.warna, l.t, false, t);
         } else { tambahNotif({ dari: TJ.tokoh[l.s]?.nama, t: l.t, tokoh: l.s }); await tunda(1700); }
       } else if (l.k !== undefined) {
-        if (mode === "chat") await pesanKeluar(l.k, t);
+        if (mode === "chat" && l.jam) { catatBalon({ tipe: "keluar", t: l.k, jam: l.jam, belumDibaca: l.belumDibaca }); await tunda(500); }
+        else if (mode === "chat") await pesanKeluar(l.k, t);
         else if (mode === "ketemu") await dialogVN(K.cerita.nama, TJ.tokoh.KAMU.warna, l.k, false, t);
       } else if (l.notif) { tambahNotif(l.notif); await tunda(1700); }
       else if (l.foto) {
