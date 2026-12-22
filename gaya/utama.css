@@ -419,3 +419,29 @@ body:not(.demo) .demo-saja { display: none !important; }
 .pindah-batin:empty { display: none; }
 #o-pindah.tampil .pindah-batin { opacity: .92; transform: none; }
 .pindah-batin::before { content: "\201C"; } .pindah-batin::after { content: "\201D"; }
+
+/* Mode demo: pilih bab */
+.demo-bab { display: grid; gap: 14px; max-height: 58vh; overflow-y: auto; padding: 2px 4px 6px 2px; }
+.demo-grup > b { display: block; font: 400 13px var(--judul); letter-spacing: .3px; margin-bottom: 7px; }
+.demo-chip-baris { display: flex; flex-wrap: wrap; gap: 7px; }
+.demo-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 10px; border: 2px solid var(--tinta); border-radius: 9px; background: #fff; box-shadow: 2px 2px 0 var(--tinta); font: 700 12.5px var(--chat); color: var(--tinta); text-align: left; }
+.demo-chip small { font: 800 10.5px var(--chat); opacity: .55; }
+.demo-chip.ending { background: var(--kuning); }
+.demo-chip:active { transform: translate(2px,2px); box-shadow: none; }
+
+/* Pembuka cerita */
+.pembuka { position: absolute; inset: 0; z-index: 60; background: #14110f; display: grid; place-items: center; padding: 40px 34px; cursor: pointer; transition: opacity .7s ease; }
+.pembuka.pudar { opacity: 0; pointer-events: none; }
+.pembuka-teks { max-width: 320px; margin: 0; font: 500 19px/1.7 var(--tangan); color: #efe6d4; text-align: center; opacity: 0; transform: translateY(8px); transition: opacity .8s ease, transform .8s ease; }
+.pembuka-teks.tampil { opacity: 1; transform: none; }
+.pembuka-ketuk { position: absolute; bottom: 38px; left: 0; right: 0; text-align: center; font: 700 11px var(--chat); letter-spacing: 1.5px; text-transform: uppercase; color: #efe6d4; opacity: .35; animation: kedip-pelan 2.4s ease-in-out infinite; }
+.pembuka-lewati { position: absolute; top: 22px; right: 20px; background: none; border: 1.5px solid rgba(239,230,212,.35); color: #efe6d4; border-radius: 999px; padding: 6px 14px; font: 700 12px var(--chat); opacity: .7; }
+@keyframes kedip-pelan { 50% { opacity: .12; } }
+/* Buku penghuni kos (input nama) */
+.buku-pengantar { font-family: var(--tangan); font-size: 15px; }
+.buku-halaman { background: #fffaf0 repeating-linear-gradient(transparent 0 31px, #e3d6bd 31px 32px); border: var(--garis); border-radius: 6px; padding: 14px 16px 10px; margin: 10px 0 16px; box-shadow: 3px 3px 0 var(--tinta); }
+.buku-halaman h2 { font-size: 15px; margin: 0 0 8px; text-align: center; }
+.buku-baris { display: flex; align-items: baseline; gap: 10px; min-height: 32px; font: 700 13px var(--chat); }
+.buku-baris span { width: 52px; opacity: .6; flex: none; }
+.buku-baris b { font: 500 16px var(--tangan); }
+.buku-halaman .input-nama { flex: 1; margin: 0; border: none; border-bottom: 2px dashed var(--tinta); border-radius: 0; background: transparent; font: 600 19px var(--tangan); padding: 2px 2px; box-shadow: none; }

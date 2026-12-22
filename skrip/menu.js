@@ -128,9 +128,93 @@ window.TJ = window.TJ || {};
     });
   }
 
+  // ---------- mode demo: pilih bab / adegan / ending ----------
+  const PRESET_DEMO = {
+    poin: { KP: 7, DM: 4, MR: 6, KL: 5 },
+    flag: { tahu_awal: true, motif_ibu: true, rahasia_ojan: true, janji_sejuta: true, catatan_kalah: true, bukti_teror: true, ketemu_dinda: true, rencana_bareng: true },
+  };
+  const NAMA_ENDING = { pulih: "Pulih", pahit: "Pahit tapi jujur", kambuh: "Kambuh", menjauh: "Menjauh", pelaku: "Jadi pelaku", rahasia: "Catatan rahasia" };
+  function bukaPilihBab() {
+    UI.bukaPanel((p, tutup) => {
+      p.insertAdjacentHTML("beforeend", `<h2>Pilih Bab</h2><p class="sub">Khusus mode demo. Poin diisi contoh (Kedekatan 7) dan jalur premium dibuka, supaya semua adegan bisa dilihat.</p><div class="demo-bab"></div>`);
+      const w = p.querySelector(".demo-bab");
+      const nama = K.cerita?.nama || "Dimas";
+      let bab = "Prolog", grup = null;
+      TJ.mesin.adegan().forEach((a) => {
+        const b = a.langkah.find((l) => l.bab);
+        if (b || !grup) {
+          if (b) bab = `${b.bab.nomor} · ${b.bab.judul}`;
+          grup = document.createElement("div"); grup.className = "demo-grup";
+          grup.innerHTML = `<b></b><div class="demo-chip-baris"></div>`;
+          grup.querySelector("b").textContent = bab;
+          w.appendChild(grup);
+        }
+        const c = document.createElement("button");
+        c.className = "demo-chip";
+        c.innerHTML = `<small></small><span></span>`;
+        c.querySelector("small").textContent = a.jam || "";
+        c.querySelector("span").textContent = TJ.mesin.tempatAdegan(a);
+        c.onclick = () => { tutup(); TJ.mesin.lompatKe(a.id, nama, PRESET_DEMO); };
+        grup.querySelector(".demo-chip-baris").appendChild(c);
+      });
+      const e = document.createElement("div"); e.className = "demo-grup";
+      e.innerHTML = `<b>Ending</b><div class="demo-chip-baris"></div>`;
+      Object.entries(NAMA_ENDING).forEach(([k, n]) => {
+        const c = document.createElement("button"); c.className = "demo-chip ending";
+        c.innerHTML = "<span></span>"; c.querySelector("span").textContent = n;
+        c.onclick = () => { tutup(); TJ.mesin.lihatEnding(k, nama); };
+        e.querySelector(".demo-chip-baris").appendChild(c);
+      });
+      w.appendChild(e);
+    });
+  }
+
+  // ---------- pembuka cerita: beberapa kalimat batin, lalu menulis nama di buku penghuni kos ----------
+  const KALIMAT_PEMBUKA = [
+    "Bus terakhir dari kampung nurunin aku di pinggir jalan besar. Jam sembilan malam, gerimis tipis.",
+    "Di tas: baju seadanya, rendang titipan Ibu, dan alamat kos yang Raka kirim lewat chat.",
+    "Raka. Teman sebangku dari SMA. Yang ketawanya paling keras, yang paling duluan minjemin pulpen.",
+    "Katanya kosnya adem. Katanya dia baik-baik aja.",
+    "Waktu itu aku belum tahu, beberapa bulan ke depan bakal kuhabiskan buat narik dia keluar dari sesuatu yang nggak kelihatan.",
+  ];
+  function bukaPembuka() {
+    const o = document.createElement("div");
+    o.className = "pembuka";
+    o.innerHTML = `<button class="pembuka-lewati">Lewati</button><p class="pembuka-teks"></p><span class="pembuka-ketuk">ketuk untuk lanjut</span>`;
+    document.getElementById("layar").appendChild(o);
+    TJ.suara.musik("pembuka", 0.16);
+    TJ.suara.suasana("hujan", 0.07);
+    const teks = o.querySelector(".pembuka-teks");
+    let i = -1, siap = false;
+    const selesai = () => { o.onclick = null; o.classList.add("pudar"); setTimeout(() => o.remove(), 700); mintaNama(); };
+    const berikut = () => {
+      if (!siap) return;
+      i++;
+      if (i >= KALIMAT_PEMBUKA.length) { selesai(); return; }
+      siap = false;
+      teks.classList.remove("tampil");
+      setTimeout(() => {
+        teks.textContent = KALIMAT_PEMBUKA[i];
+        teks.classList.add("tampil");
+        if (i > 0) TJ.suara.putar("kalimat");
+        setTimeout(() => { siap = true; }, 700);
+      }, i === 0 ? 900 : 450);
+    };
+    o.onclick = berikut;
+    o.querySelector(".pembuka-lewati").onclick = (e) => { e.stopPropagation(); selesai(); };
+    siap = true; berikut();
+  }
+
   function mintaNama() {
     UI.bukaPanel((p, tutup) => {
-      p.insertAdjacentHTML("beforeend", `<h2>Siapa namamu?</h2><p class="sub">Raka akan memanggilmu dengan nama ini.</p><input class="input-nama" id="input-nama" maxlength="16" placeholder="Ketik namamu" autocomplete="off" /><button class="tombol utama" id="nama-ok" style="width:100%">Mulai</button>`);
+      p.classList.add("buku-tamu");
+      p.insertAdjacentHTML("beforeend", `<p class="sub buku-pengantar">Di depan kos, Bu Tini nyodorin buku penghuni sambil senyum. "Tulis namanya dulu ya, Nak."</p>
+        <div class="buku-halaman"><h2>Buku Penghuni Kos Bu Tini</h2>
+          <div class="buku-baris"><span>Kamar</span><b>3 (dekat kamar mandi)</b></div>
+          <div class="buku-baris"><span>Nama</span><input class="input-nama" id="input-nama" maxlength="16" placeholder="tulis namamu..." autocomplete="off" /></div>
+          <div class="buku-baris"><span>Asal</span><b>sekampung sama Raka</b></div>
+        </div>
+        <button class="tombol utama" id="nama-ok" style="width:100%">Tulis & masuk kos</button>`);
       const inp = p.querySelector("#input-nama");
       setTimeout(() => inp.focus(), 300);
       const ok = () => {
@@ -192,7 +276,7 @@ window.TJ = window.TJ || {};
       setTimeout(() => TJ.mesin.mainkanRahasia(), 500);
     };
     isi.querySelector("#e-dukung").onclick = dukung;
-    isi.querySelector("#e-ulang").onclick = () => mintaNama();
+    isi.querySelector("#e-ulang").onclick = () => bukaPembuka();
     isi.querySelector("#e-menu").onclick = keMenu;
     $("#v-ending").scrollTop = 0;
   }
@@ -204,7 +288,8 @@ window.TJ = window.TJ || {};
     setInterval(hujan, 1300);
     for (let i = 0; i < 4; i++) setTimeout(hujan, i * 300);
 
-    $("#m-mulai").onclick = () => mintaNama();
+    $("#m-mulai").onclick = () => bukaPembuka();
+    $("#m-bab").onclick = bukaPilihBab;
     $("#m-lanjut").onclick = () => TJ.mesin.lanjutkan();
     $("#m-misi").onclick = bukaMisi;
     $("#m-mini").onclick = bukaMiniGame;
