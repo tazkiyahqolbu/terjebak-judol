@@ -9,3 +9,4 @@ hal_kecil.mp3            - "Small Things", 3xBlast, OpenGameArt, CC0
 
 Efek ganti kalimat (aset/suara/efek_kalimat.ogg) - Kenney "Interface Sounds" click_001, CC0
 Efek poin naik/turun (efek_naik.ogg, efek_turun.ogg) - Kenney "Interface Sounds" maximize_006 / minimize_006, CC0
+Efek klik tombol (aset/suara/efek_klik.mp3) - "Computer Mouse Click 02" oleh Universfield, Pixabay (Pixabay Content License), dipilih pembuat game
