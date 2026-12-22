@@ -16,7 +16,7 @@ TJ.konfigurasi = {
   kunciSimpan: "terjebak_judol_simpanan_v1",
 
   // Kecepatan teks (milidetik per huruf) dan jeda mengetik di chat.
-  kecepatanKetik: 22,
-  jedaMengetikMin: 650,
-  jedaMengetikPerHuruf: 18,
+  kecepatanKetik: 30,
+  jedaMengetikMin: 1100,
+  jedaMengetikPerHuruf: 32,
 };
