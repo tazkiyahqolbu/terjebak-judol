@@ -188,7 +188,7 @@ TJ.cerita = [
     ],
   },
   {
-    id: "b1_3", batin: "Malamnya grup kos mendadak rame. Bang Ojan lagi pamer.", mode: "chat", kontak: "grup_kos", jam: "20.31",
+    id: "b1_3", batin: "Malamnya grup anak kos mendadak rame. Yang ini nggak ada Bu Tini-nya, jadi Bang Ojan bebas pamer.", mode: "chat", kontak: "grup_anak_kos", jam: "20.31",
     langkah: [
       { foto: "wd_ojan", s: "OJAN" },
       { s: "OJAN", t: "malem ini rezeki anak soleh. siapa mau diajarin, japri 😎" },
@@ -198,7 +198,7 @@ TJ.cerita = [
         pilih: {
           opsi: [
             { t: "Tidak membalas", aksi: true },
-            { t: "bang jangan ngajak ngajak lah. ini grup kos", efek: { KP: -1, DM: -1 }, balas: [{ s: "OJAN", t: "yaelah anak baru udah sok suci" }, { sistem: "Raka japri kamu: \"santai aja napa\"" }] },
+            { t: "bang, jangan ngajak-ngajak lah. ini grup kos, bukan grup slot", efek: { KP: -1, DM: -1 }, balas: [{ s: "OJAN", t: "yaelah anak baru udah sok suci" }, { sistem: "Raka japri kamu: \"santai aja napa\"" }] },
             {
               t: "Japri Bang Ojan: \"bang, emang beneran untung terus?\"", premium: 20, flag: "rahasia_ojan",
               balas: [{ sistem: "Chat pribadi dengan Bang Ojan" }, { s: "OJAN", t: "untung mah kadang. tapi yg pasti tiap ada yg daftar lewat link gw, gw dapet komisi" }, { s: "OJAN", t: "utang gw aja 8 juta. makanya gw nyari orang buat daftar. jangan bilang raka ya" }],
@@ -443,7 +443,7 @@ TJ.cerita = [
     langkah: [
       { bab: { nomor: "Bab 4", judul: "Titik Terendah" } },
       { s: "BU_TINI", t: "Mas Raka, kos sudah telat 2 bulan ya. Tolong segera, Ibu juga butuh 🙏" },
-      { s: "OJAN", t: "wkwk raka lagi seret bu" },
+      { s: "OJAN", t: "siap bu, nanti saya ingetin raka 🙏" },
       { sistem: "Raka keluar dari grup." },
     ],
   },

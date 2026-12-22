@@ -29,6 +29,7 @@ TJ.tokoh = {
 // Kontak chat: siapa yang tampil di kepala ruang chat.
 TJ.kontak = {
   raka: { nama: "Raka", tokoh: "RAKA", status: "online" },
+  grup_anak_kos: { nama: "Penghuni Gang Kelinci", grup: true, warna: "#b0553a", inisial: "GK", status: "Bang Ojan, Raka, Kamar 4, Kamu" },
   grup_kos: { nama: "Kos Bu Tini Lt. 1", grup: true, warna: "#4a7a5c", inisial: "KB", profil: "profil_grup_kos.jpg", status: "Bu Tini, Bang Ojan, Raka, Kamar 4, Kamu" },
   ibu: { nama: "Ibu Raka", tokoh: "IBU", status: "terakhir dilihat baru saja" },
   dinda: { nama: "Kak Dinda", tokoh: "DINDA", status: "online" },
