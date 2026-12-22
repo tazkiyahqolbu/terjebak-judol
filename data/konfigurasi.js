@@ -11,7 +11,7 @@ TJ.konfigurasi = {
   batasDiamondMiniGameHarian: 100,
 
   // Isi dengan tautan Saweria asli sebelum rilis. Kosong = tombol menampilkan "segera hadir".
-  tautanSaweria: "",
+  tautanSaweria: "https://saweria.co/kyea",
 
   // Jeda dukungan (pengganti iklan): muncul sekali per permainan setelah bab ini selesai.
   jedaDukungSetelah: ["bab2", "bab4"],
