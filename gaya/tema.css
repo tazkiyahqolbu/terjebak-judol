@@ -3,7 +3,7 @@
    Layar HP (chat & layar kunci) sengaja tetap terang seperti HP sungguhan. */
 :root {
   --malam: #0e1a2f; --malam-2: #15243f; --malam-3: #1e3152;
-  --emas: #f6c21a; --emas-muda: #ffdb57; --teks: #eef3fb; --teks-redup: #9db0ca;
+  --emas: #e9a93a; --emas-muda: #ffd68a; --teks: #eef3fb; --teks-redup: #9db0ca;
 }
 html, body, #bingkai { background-color: #070d18; }
 #layar { background: var(--malam); }
@@ -22,7 +22,7 @@ html, body, #bingkai { background-color: #070d18; }
 .logo-tagar { color: var(--teks-redup); }
 .logo-tagar::before, .logo-tagar::after { color: var(--emas); }
 .tombol { background: var(--malam-3); color: var(--teks); border-color: #000; box-shadow: 4px 4px 0 #000; }
-.tombol.utama { background: linear-gradient(180deg, var(--emas-muda), var(--emas)); color: #1a1400; }
+.tombol.utama { background: linear-gradient(180deg, var(--emas-muda), var(--emas)); color: #3a2408; }
 .tombol.utama.kedua { background: var(--malam-3); color: var(--teks); }
 .tombol.kotak { background: var(--malam-2); color: var(--teks); box-shadow: 3px 3px 0 #000; }
 .tombol.tipis { color: var(--teks-redup); }
@@ -38,7 +38,7 @@ html, body, #bingkai { background-color: #070d18; }
 /* Kartu pindah & bab */
 #o-pindah { background: var(--malam); }
 .pindah-kartu b { color: var(--teks); }
-.pindah-kartu span { background: var(--emas); color: #1a1400; }
+.pindah-kartu span { background: var(--emas); color: #3a2408; }
 .bab-kartu { background: var(--malam-2); color: var(--teks); border-color: var(--emas); box-shadow: 6px 6px 0 #000; outline: 4px dotted var(--emas-muda); outline-offset: 6px; }
 .bab-kartu small { color: var(--emas-muda); }
 #o-bab { background: rgba(5, 10, 20, .7); }
@@ -53,7 +53,7 @@ html, body, #bingkai { background-color: #070d18; }
 #vn-pilihan .opsi.premium, #kunci-pilihan .opsi.premium { background: #3a3210; border-color: var(--emas); }
 #vn-pilihan .opsi.aksi, #kunci-pilihan .opsi.aksi { background: #1a2c4c; }
 #vn-pilihan .opsi.balik, #kunci-pilihan .opsi.balik { background: #18382a; }
-#vn-pilihan .opsi.terpilih, #kunci-pilihan .opsi.terpilih { background: var(--emas); color: #1a1400; }
+#vn-pilihan .opsi.terpilih, #kunci-pilihan .opsi.terpilih { background: var(--emas); color: #3a2408; }
 .opsi.aksi::before { color: #8fb6ff; }
 .judul-pilihan { background: var(--malam-2); color: var(--emas-muda); border-color: #000; }
 .chat-pilihan .judul-pilihan { background: #fff; color: #333; border-color: #ccc; }
@@ -71,7 +71,7 @@ html, body, #bingkai { background-color: #070d18; }
 .panel .sub, .kartu ul, .kartu-mini small { color: var(--teks-redup); }
 .baris-misi, .kartu, .kartu-mini { background: var(--malam-3); color: var(--teks); border-color: #000; box-shadow: 3px 3px 0 #000; }
 .baris-misi button { background: var(--malam-2); color: var(--teks-redup); }
-.baris-misi button.bisa, .kartu-klaim, .tombol-kecil { background: linear-gradient(180deg, var(--emas-muda), var(--emas)); color: #1a1400; border-color: #000; }
+.baris-misi button.bisa, .kartu-klaim, .tombol-kecil { background: linear-gradient(180deg, var(--emas-muda), var(--emas)); color: #3a2408; border-color: #000; }
 .baris-misi .tanda { border-color: var(--teks-redup); }
 .input-nama { background: var(--malam); color: var(--teks); border-color: var(--emas); box-shadow: 3px 3px 0 #000; }
 .batang { background: var(--malam); border-color: #000; }
@@ -79,30 +79,42 @@ html, body, #bingkai { background-color: #070d18; }
 .toast { background: var(--malam-3); color: var(--teks); border-color: #000; }
 .toast.baik { background: #1f4a33; color: #d9ffe8; }
 .toast.buruk { background: #5a1f24; color: #ffe0e0; }
-.toast.emas { background: var(--emas); color: #1a1400; }
+.toast.emas { background: var(--emas); color: #3a2408; }
 #o-poin { background: var(--malam-2); color: var(--teks); border-color: var(--emas); }
 
 /* Ending & catatan */
 #v-ending { background: var(--malam) radial-gradient(ellipse at 50% 0%, #1d3660 0%, transparent 60%); }
-.ending-nomor { background: var(--emas); color: #1a1400; }
+.ending-nomor { background: var(--emas); color: #3a2408; }
 .ending-judul { color: var(--emas); -webkit-text-stroke: 1.5px #000; text-shadow: 3px 3px 0 #0a1222; }
 .ending-penutup { color: var(--teks); }
 .kartu h3 { color: var(--emas-muda); }
 .koleksi-ending div { background: var(--malam-2); border-color: #2c4064; color: var(--teks-redup); }
-.koleksi-ending div.dapat { background: var(--emas); color: #1a1400; border-color: #000; }
+.koleksi-ending div.dapat { background: var(--emas); color: #3a2408; border-color: #000; }
 
 /* Mini game */
 .mg { background: var(--malam) radial-gradient(ellipse at 50% 0%, #1d3660 0%, transparent 60%); color: var(--teks); }
-.mg-skor { background: var(--emas); color: #1a1400; border-color: #000; }
+.mg-skor { background: var(--emas); color: #3a2408; border-color: #000; }
 .mg-waktu, .pesanan .sabar { background: var(--malam-3); border-color: #000; }
-.mg-hasil .besar { background: var(--emas); color: #1a1400; }
+.mg-hasil .besar { background: var(--emas); color: #3a2408; }
 .mg-petunjuk { color: var(--teks-redup); }
-.mg-hasil .dapat { background: var(--emas); color: #1a1400; border-color: #000; }
+.mg-hasil .dapat { background: var(--emas); color: #3a2408; border-color: #000; }
 .kartu-spam { color: #151515; }
 .pesanan { background: var(--malam-3); border-color: #000; box-shadow: 4px 4px 0 #000; }
-.pesanan .gelembung { background: var(--emas); color: #1a1400; border-color: #000; }
+.pesanan .gelembung { background: var(--emas); color: #3a2408; border-color: #000; }
 .bahan button, .racikan span { background: var(--malam-3); color: var(--teks); border-color: #000; box-shadow: 2px 2px 0 #000; }
 .racikan span { color: #151515; }
-.bahan button.dipilih { background: var(--emas); color: #1a1400; }
+.bahan button.dipilih { background: var(--emas); color: #3a2408; }
 .mg-umpan { color: #151515; border-color: #000; }
 .mg-atas .hud-tombol { color: var(--teks); }
+
+/* Emas mengkilap: gradasi + kilau tipis, bukan kuning rata */
+:root { --emas-kilap: linear-gradient(180deg, #ffe3a3 0%, #f4bf5a 45%, #d9922a 100%); --kilau: inset 0 2px 0 rgba(255, 255, 255, .55), inset 0 -3px 0 rgba(120, 60, 0, .25); }
+.tombol.utama, .pil-diamond, .baris-misi button.bisa, .kartu-klaim, .tombol-kecil, .mg-hasil .dapat, .mg-skor, .toast.emas, .koleksi-ending div.dapat, .bahan button.dipilih { background: var(--emas-kilap); box-shadow: var(--kilau), 3px 3px 0 #000; }
+.tombol.utama { text-shadow: 0 1px 0 rgba(255, 255, 255, .45); }
+.neon { background: linear-gradient(180deg, #fff1c9 0%, #ffd27a 40%, #e39a2c 75%, #b8701a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1.5px #2a1a06; text-shadow: none; filter: drop-shadow(3px 3px 0 #050a14); }
+.logo-kecil, .vn-label, .pindah-kartu span, .ending-nomor, .mg-hasil .besar, .pesanan .gelembung { background: var(--emas-kilap); color: #3a2408; }
+.meter-isi i.isi { background: linear-gradient(180deg, #ffe3a3, #e2a03a); }
+.logo { outline-color: #ffd68a; }
+@keyframes bohlam { 50% { outline-color: #c98a2c; } }
+.vn-kotak, .bab-kartu, .panel, .input-nama { border-color: #d9a24a; }
+.ending-judul { background: linear-gradient(180deg, #fff1c9, #e39a2c); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(2px 2px 0 #050a14); }
