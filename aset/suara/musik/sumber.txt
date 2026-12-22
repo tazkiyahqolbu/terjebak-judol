@@ -1,0 +1,11 @@
+Sumber musik latar (semua CC0, bebas dipakai termasuk komersial):
+
+piano_cahaya_pertama.mp3 - "First Light Particles", Yoiyami, OpenGameArt, CC0
+  https://opengameart.org/content/first-light-particles-%E2%80%93-cc0-atmospheric-pianoambient-track
+ingin_pulang.mp3         - "I Want to go Home", Eldritch Grim, OpenGameArt, CC0
+  https://opengameart.org/content/i-want-to-go-home
+hal_kecil.ogg            - "Small Things", 3xBlast, OpenGameArt, CC0
+  https://opengameart.org/content/small-things
+
+Efek ganti kalimat (aset/suara/efek_kalimat.ogg) - Kenney "Interface Sounds" click_001, CC0
+Efek poin naik/turun (efek_naik.ogg, efek_turun.ogg) - Kenney "Interface Sounds" maximize_006 / minimize_006, CC0
