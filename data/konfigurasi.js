@@ -17,6 +17,12 @@ TJ.konfigurasi = {
   jedaDukungSetelah: ["bab2", "bab4"],
   // Tautan formulir penilaian (misalnya Google Form). Kosong = rating hanya disimpan di HP pemain.
   tautanRating: "",
+  // Rating dikirim diam-diam ke Google Form pembuat (tanpa membuka halaman lain)
+  formRating: {
+    aksi: "https://docs.google.com/forms/d/e/1FAIpQLSfsMdqKXnoBUuvFEs6Q0zLM8vYTybJwKxw6ZDYX_fhNfx9QTg/formResponse",
+    bintang: "entry.1558814934",
+    komentar: "entry.82341258",
+  },
 
   kunciSimpan: "terjebak_judol_simpanan_v1",
 

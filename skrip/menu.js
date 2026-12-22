@@ -149,7 +149,14 @@ window.TJ = window.TJ || {};
       k.querySelector("h3").textContent = "Makasih udah kasih nilai!";
       kirim.textContent = "Terkirim";
       TJ.suara.putar("naik");
-      if (cfg.tautanRating) window.open(cfg.tautanRating, "_blank", "noopener");
+      const f = cfg.formRating;
+      if (f?.aksi) {
+        const data = new URLSearchParams();
+        data.append(f.bintang, String(nilai));
+        data.append(f.komentar, K.data.rating.komentar);
+        fetch(f.aksi, { method: "POST", mode: "no-cors", body: data }).catch(() => {});
+        UI.toast("Makasih! Nilaimu sudah terkirim.");
+      } else if (cfg.tautanRating) window.open(cfg.tautanRating, "_blank", "noopener");
       else UI.toast("Makasih! Nilaimu kami simpan.");
     };
     gambar();
