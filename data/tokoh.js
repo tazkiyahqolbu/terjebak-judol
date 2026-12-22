@@ -12,6 +12,7 @@ TJ.tokoh = {
     nama: "Kak Dinda", warna: "#c0563a", inisial: "D", profil: "profil_dinda.jpg",
     sprite: "dinda",
     ekspresi: { biasa: "🙂", marah: "😠", kecewa: "😞", nangis: "😢", lega: "🥲", kaget: "😳", sedih: "🥺" },
+    alias: { kaget: "kecewa", sedih: "kecewa" },
   },
   OJAN: {
     nama: "Bang Ojan", warna: "#c8932e", inisial: "O", profil: "profil_ojan.jpg",
